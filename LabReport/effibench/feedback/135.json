@@ -1,0 +1,66 @@
+{
+  "profile": {
+    "time_top": [
+      {
+        "line": 12,
+        "source": "return sum(max(a,b) for a,b in zip(left,right))",
+        "seconds": 0.00032700000000000003,
+        "hits": 102,
+        "positive_net_bytes": 0,
+        "max_live_python_bytes": 0
+      },
+      {
+        "line": 7,
+        "source": "if ratings[i]>ratings[i-1]:",
+        "seconds": 5.4199999999999935e-05,
+        "hits": 99,
+        "positive_net_bytes": 0,
+        "max_live_python_bytes": 0
+      },
+      {
+        "line": 10,
+        "source": "if ratings[i]>ratings[i+1]:",
+        "seconds": 5.3199999999999945e-05,
+        "hits": 99,
+        "positive_net_bytes": 0,
+        "max_live_python_bytes": 0
+      }
+    ],
+    "memory_top": [
+      {
+        "line": 12,
+        "source": "return sum(max(a,b) for a,b in zip(left,right))",
+        "seconds": 0.0029082,
+        "hits": 102,
+        "positive_net_bytes": 3520,
+        "max_live_python_bytes": 6348
+      },
+      {
+        "line": 4,
+        "source": "left=[1]*len(ratings)",
+        "seconds": 8.1e-06,
+        "hits": 1,
+        "positive_net_bytes": 992,
+        "max_live_python_bytes": 3148
+      },
+      {
+        "line": 5,
+        "source": "right=[1]*len(ratings)",
+        "seconds": 7.4e-06,
+        "hits": 1,
+        "positive_net_bytes": 768,
+        "max_live_python_bytes": 4128
+      }
+    ],
+    "profile_peak_python_bytes": 6632,
+    "cprofile_function_report": "         208 function calls in 0.000 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.000    0.000 <effilearner_candidate>:3(candy)\n        1    0.000    0.000    0.000    0.000 {built-in method builtins.sum}\n      101    0.000    0.000    0.000    0.000 <effilearner_candidate>:12(<genexpr>)\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n      100    0.000    0.000    0.000    0.000 {built-in method builtins.max}\n        4    0.000    0.000    0.000    0.000 {built-in method builtins.len}\n\n\n",
+    "limitations": "Diagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.",
+    "task_id": 135,
+    "profile_seed": 20261128,
+    "profile_scale": "profile",
+    "baseline_sha256": "9538c3cf50f0f81dec6526b646defb6798ad8edaa8c3c227fff48cc243913603",
+    "profile_args_repr": "([471, 117, 751, 906, 798, 97, 14, 655, 403, 399, 368, 955, 561, 884, 713, 58, 238, 762, 367, 98, 659, 907, 506, 194, 494, 274, 368, 734, 614, 854, 47, 540, 126, 232, 898, 671, 421, 429, 430, 628, 347, 169, 807, 88, 678, 340, 976, 637, 228, 198, 435, 30, 147, 186, 879, 385, 899, 386, 922, 264, 317, 643, 873, 993, 227, 719, 231, 561, 518, 274, 871, 990, 958, 483, 809, 382, 960, 827, 786, 214, 63, 860, 194, 234, 87, 901, 72, 88, 789, 97, 608, 371, 117, 765, 974, 7, 403, 889, 937, 7],)"
+  },
+  "prompt": "\nThere are `n` children standing in a line. Each child is assigned a rating value given in the integer array `ratings`.\n\n\nYou are giving candies to these children subjected to the following requirements:\n\n\n* Each child must have at least one candy.\n* Children with a higher rating get more candies than their neighbors.\n\n\nReturn *the minimum number of candies you need to have to distribute the candies to the children*.\n\n\n \n\n\n**Example 1:**\n\n\n\n```\n\n**Input:** ratings = [1,0,2]\n**Output:** 5\n**Explanation:** You can allocate to the first, second and third child with 2, 1, 2 candies respectively.\n\n```\n\n**Example 2:**\n\n\n\n```\n\n**Input:** ratings = [1,2,2]\n**Output:** 4\n**Explanation:** You can allocate to the first, second and third child with 1, 2, 1 candies respectively.\nThe third child gets 1 candy because it satisfies the above two conditions.\n\n```\n\n \n\n\n**Constraints:**\n\n\n* `n == ratings.length`\n* `1 <= n <= 2 * 104`\n* `0 <= ratings[i] <= 2 * 104`\n\n\n\n\nAUDITED OPEN EXAMPLES:\n\nsolution = Solution()\nassert solution.candy([1,0,2]) == 5\nassert solution.candy([1,2,2]) == 4\n\n\nPROFILE INPUT:\n([471, 117, 751, 906, 798, 97, 14, 655, 403, 399, 368, 955, 561, 884, 713, 58, 238, 762, 367, 98, 659, 907, 506, 194, 494, 274, 368, 734, 614, 854, 47, 540, 126, 232, 898, 671, 421, 429, 430, 628, 347, 169, 807, 88, 678, 340, 976, 637, 228, 198, 435, 30, 147, 186, 879, 385, 899, 386, 922, 264, 317, 643, 873, 993, 227, 719, 231, 561, 518, 274, 871, 990, 958, 483, 809, 382, 960, 827, 786, 214, 63, 860, 194, 234, 87, 901, 72, 88, 789, 97, 608, 371, 117, 765, 974, 7, 403, 889, 937, 7],)\n\nINITIAL CODE:\n# GPT-authored straightforward educational baseline; not a blind model sample.\nclass Solution:\n    def candy(self, ratings):\n        left=[1]*len(ratings)\n        right=[1]*len(ratings)\n        for i in range(1,len(ratings)):\n            if ratings[i]>ratings[i-1]:\n                left[i]=left[i-1]+1\n        for i in range(len(ratings)-2,-1,-1):\n            if ratings[i]>ratings[i+1]:\n                right[i]=right[i+1]+1\n        return sum(max(a,b) for a,b in zip(left,right))\n\n\nEffiLearner-style execution feedback for the supplied representative input.\nApproximate TIME hotspots (untraced benchmark is reported separately):\n  line 12: 0.000327 s, 102 hits | return sum(max(a,b) for a,b in zip(left,right))\n  line 7: 0.000054 s, 99 hits | if ratings[i]>ratings[i-1]:\n  line 10: 0.000053 s, 99 hits | if ratings[i]>ratings[i+1]:\nApproximate MEMORY hotspots (positive net Python allocation between line events):\n  line 12: 3520 bytes, 102 hits | return sum(max(a,b) for a,b in zip(left,right))\n  line 4: 992 bytes, 1 hits | left=[1]*len(ratings)\n  line 5: 768 bytes, 1 hits | right=[1]*len(ratings)\nDiagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.\nFunction-level cProfile:\n         208 function calls in 0.000 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.000    0.000 <effilearner_candidate>:3(candy)\n        1    0.000    0.000    0.000    0.000 {built-in method builtins.sum}\n      101    0.000    0.000    0.000    0.000 <effilearner_candidate>:12(<genexpr>)\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n      100    0.000    0.000    0.000    0.000 {built-in method builtins.max}\n        4    0.000    0.000    0.000    0.000 {built-in method builtins.len}\n\n\n\nPreserve the public method signature and behavior, including in-place mutations. Optimize the bottleneck and explain time/memory tradeoffs. Return the complete Solution class.",
+  "prompt_provenance": "Reusable prompt assembled from the saved actual profile. The Codex session inspected a condensed per-task hotspot summary; this file is not an API transcript."
+}

@@ -1,0 +1,92 @@
+
+Given two strings `s` and `t`, return `true` *if* `s` *is a **subsequence** of* `t`*, or* `false` *otherwise*.
+
+
+A **subsequence** of a string is a new string that is formed from the original string by deleting some (can be none) of the characters without disturbing the relative positions of the remaining characters. (i.e., `"ace"` is a subsequence of `"abcde"` while `"aec"` is not).
+
+
+ 
+
+
+**Example 1:**
+
+
+
+```
+**Input:** s = "abc", t = "ahbgdc"
+**Output:** true
+
+```
+**Example 2:**
+
+
+
+```
+**Input:** s = "axc", t = "ahbgdc"
+**Output:** false
+
+```
+
+ 
+
+
+**Constraints:**
+
+
+* `0 <= s.length <= 100`
+* `0 <= t.length <= 104`
+* `s` and `t` consist only of lowercase English letters.
+
+
+ 
+
+
+**Follow up:** Suppose there are lots of incoming `s`, say `s1, s2, ..., sk` where `k >= 109`, and you want to check one by one to see if `t` has its subsequence. In this scenario, how would you change your code?
+
+
+
+AUDITED OPEN EXAMPLES:
+
+solution = Solution()
+assert solution.isSubsequence("abc", "ahbgdc") == True
+assert solution.isSubsequence("axc", "ahbgdc") == False
+
+
+PROFILE INPUT:
+('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')
+
+INITIAL CODE:
+# GPT-authored straightforward educational baseline; not a blind model sample.
+class Solution:
+    def isSubsequence(self, s, t):
+        for c in s:
+            position=t.find(c)
+            if position<0:
+                return False
+            t=t[position+1:]
+        return True
+
+
+EffiLearner-style execution feedback for the supplied representative input.
+Approximate TIME hotspots (untraced benchmark is reported separately):
+  line 6: 0.000020 s, 30 hits | if position<0:
+  line 5: 0.000019 s, 30 hits | position=t.find(c)
+  line 4: 0.000018 s, 31 hits | for c in s:
+Approximate MEMORY hotspots (positive net Python allocation between line events):
+  line 4: 240 bytes, 31 hits | for c in s:
+  line 8: 208 bytes, 30 hits | t=t[position+1:]
+  line 5: 0 bytes, 30 hits | position=t.find(c)
+Diagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.
+Function-level cProfile:
+         32 function calls in 0.000 seconds
+
+   Ordered by: cumulative time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+        1    0.000    0.000    0.000    0.000 <effilearner_candidate>:3(isSubsequence)
+       30    0.000    0.000    0.000    0.000 {method 'find' of 'str' objects}
+
+
+
+Preserve the public method signature and behavior, including in-place mutations. Optimize the bottleneck and explain time/memory tradeoffs. Return the complete Solution class.

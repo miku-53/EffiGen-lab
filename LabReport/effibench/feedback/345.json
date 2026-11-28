@@ -1,0 +1,66 @@
+{
+  "profile": {
+    "time_top": [
+      {
+        "line": 5,
+        "source": "values=[c for c in s if c in vowels]",
+        "seconds": 7.669999999999998e-05,
+        "hits": 101,
+        "positive_net_bytes": 0,
+        "max_live_python_bytes": 0
+      },
+      {
+        "line": 10,
+        "source": "result=result+c",
+        "seconds": 4.919999999999996e-05,
+        "hits": 100,
+        "positive_net_bytes": 0,
+        "max_live_python_bytes": 0
+      },
+      {
+        "line": 8,
+        "source": "if c in vowels:",
+        "seconds": 4.869999999999996e-05,
+        "hits": 100,
+        "positive_net_bytes": 0,
+        "max_live_python_bytes": 0
+      }
+    ],
+    "memory_top": [
+      {
+        "line": 4,
+        "source": "vowels='aeiouAEIOU'",
+        "seconds": 6.2e-06,
+        "hits": 1,
+        "positive_net_bytes": 192,
+        "max_live_python_bytes": 1332
+      },
+      {
+        "line": 5,
+        "source": "values=[c for c in s if c in vowels]",
+        "seconds": 0.0005524000000000004,
+        "hits": 101,
+        "positive_net_bytes": 68,
+        "max_live_python_bytes": 1972
+      },
+      {
+        "line": 7,
+        "source": "for c in s:",
+        "seconds": 0.0005195000000000008,
+        "hits": 101,
+        "positive_net_bytes": 16,
+        "max_live_python_bytes": 2926
+      }
+    ],
+    "profile_peak_python_bytes": 3034,
+    "cprofile_function_report": "         48 function calls in 0.000 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.000    0.000 <effilearner_candidate>:3(reverseVowels)\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n       46    0.000    0.000    0.000    0.000 {method 'pop' of 'list' objects}\n\n\n",
+    "limitations": "Diagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.",
+    "task_id": 345,
+    "profile_seed": 20261128,
+    "profile_scale": "profile",
+    "baseline_sha256": "cf2d3f24be85026731837e2db7e7f1b09003c5cfb172bf205960724bf2f46ccf",
+    "profile_args_repr": "('BFFhDuhgaFegiiDgBiDuCeaoCiaiuggogiiBghFuFigigaeoFagaouCuohagiFeiCuChCBuFFCFgBhaDuiuCFaFCiFogDCaagheu',)"
+  },
+  "prompt": "\nGiven a string `s`, reverse only all the vowels in the string and return it.\n\n\nThe vowels are `'a'`, `'e'`, `'i'`, `'o'`, and `'u'`, and they can appear in both lower and upper cases, more than once.\n\n\n \n\n\n**Example 1:**\n\n\n\n```\n**Input:** s = \"hello\"\n**Output:** \"holle\"\n\n```\n**Example 2:**\n\n\n\n```\n**Input:** s = \"leetcode\"\n**Output:** \"leotcede\"\n\n```\n\n \n\n\n**Constraints:**\n\n\n* `1 <= s.length <= 3 * 105`\n* `s` consist of **printable ASCII** characters.\n\n\n\n\nAUDITED OPEN EXAMPLES:\n\nsolution = Solution()\nassert solution.reverseVowels(\"hello\") == \"holle\"\nassert solution.reverseVowels(\"leetcode\") == \"leotcede\"\nassert solution.reverseVowels(\"aA\") == \"Aa\"\nassert solution.reverseVowels(\"Example\") == \"examplE\"\nassert solution.reverseVowels(\"No vowels\") == \"Ne vowols\"\nassert solution.reverseVowels(\"AEIOUaeiou\") == \"uoieaUOIEA\"\n\n\nPROFILE INPUT:\n('BFFhDuhgaFegiiDgBiDuCeaoCiaiuggogiiBghFuFigigaeoFagaouCuohagiFeiCuChCBuFFCFgBhaDuiuCFaFCiFogDCaagheu',)\n\nINITIAL CODE:\n# GPT-authored straightforward educational baseline; not a blind model sample.\nclass Solution:\n    def reverseVowels(self, s):\n        vowels='aeiouAEIOU'\n        values=[c for c in s if c in vowels]\n        result=''\n        for c in s:\n            if c in vowels:\n                c=values.pop()\n            result=result+c\n        return result\n\n\nEffiLearner-style execution feedback for the supplied representative input.\nApproximate TIME hotspots (untraced benchmark is reported separately):\n  line 5: 0.000077 s, 101 hits | values=[c for c in s if c in vowels]\n  line 10: 0.000049 s, 100 hits | result=result+c\n  line 8: 0.000049 s, 100 hits | if c in vowels:\nApproximate MEMORY hotspots (positive net Python allocation between line events):\n  line 4: 192 bytes, 1 hits | vowels='aeiouAEIOU'\n  line 5: 68 bytes, 101 hits | values=[c for c in s if c in vowels]\n  line 7: 16 bytes, 101 hits | for c in s:\nDiagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.\nFunction-level cProfile:\n         48 function calls in 0.000 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.000    0.000 <effilearner_candidate>:3(reverseVowels)\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n       46    0.000    0.000    0.000    0.000 {method 'pop' of 'list' objects}\n\n\n\nPreserve the public method signature and behavior, including in-place mutations. Optimize the bottleneck and explain time/memory tradeoffs. Return the complete Solution class.",
+  "prompt_provenance": "Reusable prompt assembled from the saved actual profile. The Codex session inspected a condensed per-task hotspot summary; this file is not an API transcript."
+}

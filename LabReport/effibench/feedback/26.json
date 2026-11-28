@@ -1,0 +1,66 @@
+{
+  "profile": {
+    "time_top": [
+      {
+        "line": 6,
+        "source": "if x not in unique:",
+        "seconds": 3.739999999999999e-05,
+        "hits": 60,
+        "positive_net_bytes": 0,
+        "max_live_python_bytes": 0
+      },
+      {
+        "line": 5,
+        "source": "for x in nums:",
+        "seconds": 3.429999999999997e-05,
+        "hits": 61,
+        "positive_net_bytes": 0,
+        "max_live_python_bytes": 0
+      },
+      {
+        "line": 7,
+        "source": "unique.append(x)",
+        "seconds": 1.13e-05,
+        "hits": 19,
+        "positive_net_bytes": 0,
+        "max_live_python_bytes": 0
+      }
+    ],
+    "memory_top": [
+      {
+        "line": 4,
+        "source": "unique = []",
+        "seconds": 7.2e-06,
+        "hits": 1,
+        "positive_net_bytes": 192,
+        "max_live_python_bytes": 1980
+      },
+      {
+        "line": 5,
+        "source": "for x in nums:",
+        "seconds": 0.0003831999999999999,
+        "hits": 61,
+        "positive_net_bytes": 16,
+        "max_live_python_bytes": 2452
+      },
+      {
+        "line": 7,
+        "source": "unique.append(x)",
+        "seconds": 0.0001234,
+        "hits": 19,
+        "positive_net_bytes": 8,
+        "max_live_python_bytes": 2452
+      }
+    ],
+    "profile_peak_python_bytes": 3032,
+    "cprofile_function_report": "         23 function calls in 0.000 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n        1    0.000    0.000    0.000    0.000 <effilearner_candidate>:3(removeDuplicates)\n       19    0.000    0.000    0.000    0.000 {method 'append' of 'list' objects}\n        2    0.000    0.000    0.000    0.000 {built-in method builtins.len}\n\n\n",
+    "limitations": "Diagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.",
+    "task_id": 26,
+    "profile_seed": 20261128,
+    "profile_scale": "profile",
+    "baseline_sha256": "ef75a284d11902eb8057aab9d5a90e9a9d87323f5d1edde03c024805a2d8d05a",
+    "profile_args_repr": "([0, 0, 0, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 8, 8, 8, 9, 10, 10, 11, 11, 11, 11, 11, 12, 12, 12, 12, 13, 13, 13, 13, 14, 15, 15, 15, 16, 16, 17, 17, 19, 19, 19, 19],)"
+  },
+  "prompt": "\nGiven an integer array `nums` sorted in **non-decreasing order**, remove the duplicates [**in-place**](https://en.wikipedia.org/wiki/In-place_algorithm) such that each unique element appears only **once**. The **relative order** of the elements should be kept the **same**. Then return *the number of unique elements in* `nums`.\n\n\nConsider the number of unique elements of `nums` to be `k`, to get accepted, you need to do the following things:\n\n\n* Change the array `nums` such that the first `k` elements of `nums` contain the unique elements in the order they were present in `nums` initially. The remaining elements of `nums` are not important as well as the size of `nums`.\n* Return `k`.\n\n\n**Custom Judge:**\n\n\nThe judge will test your solution with the following code:\n\n\n\n```\n\nint[] nums = [...]; // Input array\nint[] expectedNums = [...]; // The expected answer with correct length\n\nint k = removeDuplicates(nums); // Calls your implementation\n\nassert k == expectedNums.length;\nfor (int i = 0; i < k; i++) {\n    assert nums[i] == expectedNums[i];\n}\n\n```\n\nIf all assertions pass, then your solution will be **accepted**.\n\n\n \n\n\n**Example 1:**\n\n\n\n```\n\n**Input:** nums = [1,1,2]\n**Output:** 2, nums = [1,2,_]\n**Explanation:** Your function should return k = 2, with the first two elements of nums being 1 and 2 respectively.\nIt does not matter what you leave beyond the returned k (hence they are underscores).\n\n```\n\n**Example 2:**\n\n\n\n```\n\n**Input:** nums = [0,0,1,1,1,2,2,3,3,4]\n**Output:** 5, nums = [0,1,2,3,4,_,_,_,_,_]\n**Explanation:** Your function should return k = 5, with the first five elements of nums being 0, 1, 2, 3, and 4 respectively.\nIt does not matter what you leave beyond the returned k (hence they are underscores).\n\n```\n\n \n\n\n**Constraints:**\n\n\n* `1 <= nums.length <= 3 * 104`\n* `-100 <= nums[i] <= 100`\n* `nums` is sorted in **non-decreasing** order.\n\n\n\n\nAUDITED OPEN EXAMPLES:\n\nsolution = Solution()\nassert solution.removeDuplicates([1, 1, 2]) == 2  # Because the first two elements after removing duplicates should be 1 and 2 respectively.\nassert solution.removeDuplicates([0, 0, 1, 1, 1, 2, 2, 3, 3, 4]) == 5  # Because the first five elements after removing duplicates should be 0, 1, 2, 3, and 4 respectively.\n\n\nPROFILE INPUT:\n([0, 0, 0, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 8, 8, 8, 9, 10, 10, 11, 11, 11, 11, 11, 12, 12, 12, 12, 13, 13, 13, 13, 14, 15, 15, 15, 16, 16, 17, 17, 19, 19, 19, 19],)\n\nINITIAL CODE:\n# GPT-authored straightforward educational baseline; not a blind model sample.\nclass Solution:\n    def removeDuplicates(self, nums):\n        unique = []\n        for x in nums:\n            if x not in unique:\n                unique.append(x)\n        nums[:len(unique)] = unique\n        return len(unique)\n\n\nEffiLearner-style execution feedback for the supplied representative input.\nApproximate TIME hotspots (untraced benchmark is reported separately):\n  line 6: 0.000037 s, 60 hits | if x not in unique:\n  line 5: 0.000034 s, 61 hits | for x in nums:\n  line 7: 0.000011 s, 19 hits | unique.append(x)\nApproximate MEMORY hotspots (positive net Python allocation between line events):\n  line 4: 192 bytes, 1 hits | unique = []\n  line 5: 16 bytes, 61 hits | for x in nums:\n  line 7: 8 bytes, 19 hits | unique.append(x)\nDiagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.\nFunction-level cProfile:\n         23 function calls in 0.000 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n        1    0.000    0.000    0.000    0.000 <effilearner_candidate>:3(removeDuplicates)\n       19    0.000    0.000    0.000    0.000 {method 'append' of 'list' objects}\n        2    0.000    0.000    0.000    0.000 {built-in method builtins.len}\n\n\n\nPreserve the public method signature and behavior, including in-place mutations. Optimize the bottleneck and explain time/memory tradeoffs. Return the complete Solution class.",
+  "prompt_provenance": "Reusable prompt assembled from the saved actual profile. The Codex session inspected a condensed per-task hotspot summary; this file is not an API transcript."
+}

@@ -1,0 +1,100 @@
+
+You are given an integer array `height` of length `n`. There are `n` vertical lines drawn such that the two endpoints of the `ith` line are `(i, 0)` and `(i, height[i])`.
+
+
+Find two lines that together with the x-axis form a container, such that the container contains the most water.
+
+
+Return *the maximum amount of water a container can store*.
+
+
+**Notice** that you may not slant the container.
+
+
+ 
+
+
+**Example 1:**
+
+
+![](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/0000-0099/0011.Container%20With%20Most%20Water/images/question_11.jpg)
+
+```
+
+**Input:** height = [1,8,6,2,5,4,8,3,7]
+**Output:** 49
+**Explanation:** The above vertical lines are represented by array [1,8,6,2,5,4,8,3,7]. In this case, the max area of water (blue section) the container can contain is 49.
+
+```
+
+**Example 2:**
+
+
+
+```
+
+**Input:** height = [1,1]
+**Output:** 1
+
+```
+
+ 
+
+
+**Constraints:**
+
+
+* `n == height.length`
+* `2 <= n <= 105`
+* `0 <= height[i] <= 104`
+
+
+
+
+AUDITED OPEN EXAMPLES:
+
+solution = Solution()
+assert solution.maxArea([1,8,6,2,5,4,8,3,7]) == 49
+assert solution.maxArea([1,1]) == 1
+
+
+PROFILE INPUT:
+([7552, 1877, 1564, 235, 6454, 6395, 5897, 8986, 932, 3815, 5877, 1571, 8105, 3112, 7905, 4395, 5903, 9839, 756, 8645, 2022, 3715, 6738, 6871, 6883, 5560, 2709, 1415, 5447, 3661, 3169, 6961, 486, 2361, 2985, 6166, 6189, 4234, 5088, 3642, 3697, 8981, 8290, 4391, 7739, 6118, 3432, 1014, 3113, 3759, 1393, 1160, 1409, 1560, 9740, 5951, 1885, 119, 6452, 118],)
+
+INITIAL CODE:
+# GPT-authored straightforward educational baseline; not a blind model sample.
+class Solution:
+    def maxArea(self, height):
+        best = 0
+        for i in range(len(height)):
+            for j in range(i+1, len(height)):
+                area = min(height[i], height[j]) * (j-i)
+                best = max(best, area)
+        return best
+
+
+EffiLearner-style execution feedback for the supplied representative input.
+Approximate TIME hotspots (untraced benchmark is reported separately):
+  line 7: 0.001090 s, 1770 hits | area = min(height[i], height[j]) * (j-i)
+  line 8: 0.000954 s, 1770 hits | best = max(best, area)
+  line 6: 0.000840 s, 1830 hits | for j in range(i+1, len(height)):
+Approximate MEMORY hotspots (positive net Python allocation between line events):
+  line 4: 192 bytes, 1 hits | best = 0
+  line 5: 0 bytes, 61 hits | for i in range(len(height)):
+  line 6: 0 bytes, 1830 hits | for j in range(i+1, len(height)):
+Diagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.
+Function-level cProfile:
+         3603 function calls in 0.001 seconds
+
+   Ordered by: cumulative time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.001    0.001 <effilearner_candidate>:3(maxArea)
+     1770    0.000    0.000    0.000    0.000 {built-in method builtins.min}
+     1770    0.000    0.000    0.000    0.000 {built-in method builtins.max}
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+       61    0.000    0.000    0.000    0.000 {built-in method builtins.len}
+
+
+
+Preserve the public method signature and behavior, including in-place mutations. Optimize the bottleneck and explain time/memory tradeoffs. Return the complete Solution class.

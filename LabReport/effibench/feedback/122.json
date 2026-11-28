@@ -1,0 +1,66 @@
+{
+  "profile": {
+    "time_top": [
+      {
+        "line": 10,
+        "source": "dp[i][1]=max(dp[i-1][1],dp[i-1][0]-prices[i])",
+        "seconds": 6.799999999999999e-05,
+        "hits": 99,
+        "positive_net_bytes": 0,
+        "max_live_python_bytes": 0
+      },
+      {
+        "line": 9,
+        "source": "dp[i][0]=max(dp[i-1][0],dp[i-1][1]+prices[i])",
+        "seconds": 6.7e-05,
+        "hits": 99,
+        "positive_net_bytes": 0,
+        "max_live_python_bytes": 0
+      },
+      {
+        "line": 6,
+        "source": "dp=[[0,0] for _ in prices]",
+        "seconds": 6.0599999999999955e-05,
+        "hits": 101,
+        "positive_net_bytes": 0,
+        "max_live_python_bytes": 0
+      }
+    ],
+    "memory_top": [
+      {
+        "line": 6,
+        "source": "dp=[[0,0] for _ in prices]",
+        "seconds": 0.0005674000000000001,
+        "hits": 101,
+        "positive_net_bytes": 1632,
+        "max_live_python_bytes": 6300
+      },
+      {
+        "line": 4,
+        "source": "if not prices:",
+        "seconds": 6.2e-06,
+        "hits": 1,
+        "positive_net_bytes": 192,
+        "max_live_python_bytes": 2348
+      },
+      {
+        "line": 7,
+        "source": "dp[0][1]=-prices[0]",
+        "seconds": 1.18e-05,
+        "hits": 1,
+        "positive_net_bytes": 0,
+        "max_live_python_bytes": 6404
+      }
+    ],
+    "profile_peak_python_bytes": 10432,
+    "cprofile_function_report": "         201 function calls in 0.000 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.000    0.000 <effilearner_candidate>:3(maxProfit)\n      198    0.000    0.000    0.000    0.000 {built-in method builtins.max}\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n        1    0.000    0.000    0.000    0.000 {built-in method builtins.len}\n\n\n",
+    "limitations": "Diagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.",
+    "task_id": 122,
+    "profile_seed": 20261128,
+    "profile_scale": "profile",
+    "baseline_sha256": "c0197598c574e4eff15efb7208dbfe509d6cc4d72c6da7b1f86bb3b11809ece7",
+    "profile_args_repr": "([7551, 1876, 1563, 234, 6453, 6394, 5896, 8985, 931, 3814, 5876, 1570, 8104, 3111, 7904, 4394, 5902, 9838, 755, 8644, 2021, 3714, 6737, 6870, 6882, 5559, 2708, 1414, 5446, 3660, 3168, 6960, 485, 2360, 2984, 6165, 6188, 4233, 5087, 3641, 3696, 8980, 8289, 4390, 7738, 6117, 3431, 1013, 3112, 3758, 1392, 1159, 1408, 1559, 9739, 5950, 1884, 118, 6451, 117, 4843, 9918, 6609, 9932, 9122, 6058, 5297, 2699, 729, 3606, 1690, 8931, 3418, 9118, 9928, 3579, 6192, 8818, 9494, 6840, 9960, 6530, 7908, 780, 6060, 5298, 779, 9209, 6581, 7054, 7510, 965, 583, 7054, 7704, 3037, 1022, 6585, 8102, 949],)"
+  },
+  "prompt": "\nYou are given an integer array `prices` where `prices[i]` is the price of a given stock on the `ith` day.\n\n\nOn each day, you may decide to buy and/or sell the stock. You can only hold **at most one** share of the stock at any time. However, you can buy it then immediately sell it on the **same day**.\n\n\nFind and return *the **maximum** profit you can achieve*.\n\n\n \n\n\n**Example 1:**\n\n\n\n```\n\n**Input:** prices = [7,1,5,3,6,4]\n**Output:** 7\n**Explanation:** Buy on day 2 (price = 1) and sell on day 3 (price = 5), profit = 5-1 = 4.\nThen buy on day 4 (price = 3) and sell on day 5 (price = 6), profit = 6-3 = 3.\nTotal profit is 4 + 3 = 7.\n\n```\n\n**Example 2:**\n\n\n\n```\n\n**Input:** prices = [1,2,3,4,5]\n**Output:** 4\n**Explanation:** Buy on day 1 (price = 1) and sell on day 5 (price = 5), profit = 5-1 = 4.\nTotal profit is 4.\n\n```\n\n**Example 3:**\n\n\n\n```\n\n**Input:** prices = [7,6,4,3,1]\n**Output:** 0\n**Explanation:** There is no way to make a positive profit, so we never buy the stock to achieve the maximum profit of 0.\n\n```\n\n \n\n\n**Constraints:**\n\n\n* `1 <= prices.length <= 3 * 104`\n* `0 <= prices[i] <= 104`\n\n\n\n\nAUDITED OPEN EXAMPLES:\n\nsolution = Solution()\n# Test case from the task description\nassert solution.maxProfit([7,1,5,3,6,4]) == 7\nassert solution.maxProfit([1,2,3,4,5]) == 4\nassert solution.maxProfit([7,6,4,3,1]) == 0\n\n\nPROFILE INPUT:\n([7551, 1876, 1563, 234, 6453, 6394, 5896, 8985, 931, 3814, 5876, 1570, 8104, 3111, 7904, 4394, 5902, 9838, 755, 8644, 2021, 3714, 6737, 6870, 6882, 5559, 2708, 1414, 5446, 3660, 3168, 6960, 485, 2360, 2984, 6165, 6188, 4233, 5087, 3641, 3696, 8980, 8289, 4390, 7738, 6117, 3431, 1013, 3112, 3758, 1392, 1159, 1408, 1559, 9739, 5950, 1884, 118, 6451, 117, 4843, 9918, 6609, 9932, 9122, 6058, 5297, 2699, 729, 3606, 1690, 8931, 3418, 9118, 9928, 3579, 6192, 8818, 9494, 6840, 9960, 6530, 7908, 780, 6060, 5298, 779, 9209, 6581, 7054, 7510, 965, 583, 7054, 7704, 3037, 1022, 6585, 8102, 949],)\n\nINITIAL CODE:\n# GPT-authored straightforward educational baseline; not a blind model sample.\nclass Solution:\n    def maxProfit(self, prices):\n        if not prices:\n            return 0\n        dp=[[0,0] for _ in prices]\n        dp[0][1]=-prices[0]\n        for i in range(1,len(prices)):\n            dp[i][0]=max(dp[i-1][0],dp[i-1][1]+prices[i])\n            dp[i][1]=max(dp[i-1][1],dp[i-1][0]-prices[i])\n        return dp[-1][0]\n\n\nEffiLearner-style execution feedback for the supplied representative input.\nApproximate TIME hotspots (untraced benchmark is reported separately):\n  line 10: 0.000068 s, 99 hits | dp[i][1]=max(dp[i-1][1],dp[i-1][0]-prices[i])\n  line 9: 0.000067 s, 99 hits | dp[i][0]=max(dp[i-1][0],dp[i-1][1]+prices[i])\n  line 6: 0.000061 s, 101 hits | dp=[[0,0] for _ in prices]\nApproximate MEMORY hotspots (positive net Python allocation between line events):\n  line 6: 1632 bytes, 101 hits | dp=[[0,0] for _ in prices]\n  line 4: 192 bytes, 1 hits | if not prices:\n  line 7: 0 bytes, 1 hits | dp[0][1]=-prices[0]\nDiagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.\nFunction-level cProfile:\n         201 function calls in 0.000 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.000    0.000 <effilearner_candidate>:3(maxProfit)\n      198    0.000    0.000    0.000    0.000 {built-in method builtins.max}\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n        1    0.000    0.000    0.000    0.000 {built-in method builtins.len}\n\n\n\nPreserve the public method signature and behavior, including in-place mutations. Optimize the bottleneck and explain time/memory tradeoffs. Return the complete Solution class.",
+  "prompt_provenance": "Reusable prompt assembled from the saved actual profile. The Codex session inspected a condensed per-task hotspot summary; this file is not an API transcript."
+}
