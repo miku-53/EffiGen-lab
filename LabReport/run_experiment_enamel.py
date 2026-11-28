@@ -23,9 +23,11 @@ ENAMEL 每题字段（dataset/enamel.csv）：
 只用它的数据集 + datautils（输入生成器的辅助函数），跑自己的 subprocess 计时，Windows 可用。
 """
 
+import base64
 import csv
 import json
 import os
+import pickle
 import re
 import subprocess
 import sys
@@ -55,8 +57,8 @@ LID_PERF = 2
 N_CORRECT = 3          # 正确性用几个用例
 N_PERF = 3             # 性能 / 最慢用例用几个大输入
 
-# 题单写死，保证可复现；ENAMEL 共 142 题，这里默认先跑前 15 题验证
-TASK_IDS = [f"HumanEval/{i}" for i in range(15)]
+# 题单写死，保证可复现；按组长要求跑前 30 题
+TASK_IDS = [f"HumanEval/{i}" for i in range(30)]
 
 # ================= 2. 读取 .env 与 API 配置 =================
 def _load_env():
@@ -212,9 +214,11 @@ _CAND_TEMPLATE = '''\
 
 import time as _t
 import json as _j
+import pickle as _p
+import base64 as _b
 
-_inputs = _j.loads({inputs_json!r})
-_answers = _j.loads({answers_json!r})
+_inputs = _p.loads(_b.b64decode({inputs_b64!r}))
+_answers = _p.loads(_b.b64decode({answers_b64!r}))
 _reps = {n_reps}
 
 _results = []
@@ -241,11 +245,14 @@ def run_candidate(problem, code, inputs, answers, n_reps):
     失败（超时/报错）返回 None。
     """
     solution = build_solution(problem["prompt"], code, problem["entry_point"])
+    # 输入/答案可能包含 set、tuple 等 JSON 不支持的对象，改用 pickle+base64 传递
+    inputs_b64 = base64.b64encode(pickle.dumps(inputs)).decode("ascii")
+    answers_b64 = base64.b64encode(pickle.dumps(answers)).decode("ascii")
     script = _CAND_TEMPLATE.format(
         solution=solution,
         checker=problem["checker"],
-        inputs_json=json.dumps(inputs),
-        answers_json=json.dumps(answers),
+        inputs_b64=inputs_b64,
+        answers_b64=answers_b64,
         n_reps=n_reps,
         entry_point=problem["entry_point"],
     )
@@ -307,7 +314,7 @@ def save_artifacts(task_id, record):
     os.makedirs(SOLUTIONS_DIR, exist_ok=True)
     safe = re.sub(r"[^0-9A-Za-z_.-]", "_", str(task_id))
     with open(os.path.join(SOLUTIONS_DIR, f"{safe}.json"), "w", encoding="utf-8") as f:
-        json.dump(record, f, ensure_ascii=False, indent=2)
+        json.dump(record, f, ensure_ascii=False, indent=2, default=str)
 
 def main():
     _get_client()  # 先检查 key
@@ -445,24 +452,27 @@ def main():
         opt_code = extract_code(call_llm(build_perf_prompt(current_code, slowest_input)))
         record["optimized_code"] = opt_code
 
+        opt_passed = False
         if opt_code.strip():
             opt_correct = run_candidate(problem, opt_code, correct_inputs, correct_answers, n_reps=1)
             if opt_correct is not None and all(r["ok"] for r in opt_correct):
                 opt_perf = run_candidate(problem, opt_code, perf_inputs, ref_answers, n_reps=CAND_TIMING_RUNS)
                 if opt_perf is not None:
                     opt_time = trimmed_mean([min(r["times"]) for r in opt_perf])
-                else:
-                    opt_time = float(TIMEOUT)  # 优化解超时，视为极慢
                     record["optimized_time"] = round(opt_time, 6)
+                    opt_passed = True
+                    print(f"  优化后耗时：{opt_time:.6f}s")
+                    # 只有通过且更快时才采用优化解
                     if opt_time < best_time:
                         best_time = opt_time
                         best_code = opt_code
                         final_source = "optimized"
-                    print(f"  优化后耗时：{opt_time:.6f}s")
+                else:
+                    print("  [X] 优化后在大输入上超时，回退到当前最优解")
             else:
-                print("  [X] 优化后未通过测试，回退到原代码")
+                print("  [X] 优化后未通过测试，回退到当前最优解")
         else:
-            print("  [X] 优化返回为空，回退到原代码")
+            print("  [X] 优化返回为空，回退到当前最优解")
 
         final_time = best_time if best_time > 0 else 0.0
         speedup = round(ref_time / final_time, 6) if (ref_time > 0 and final_time > 0) else 0.0
@@ -481,7 +491,7 @@ def main():
         print(f"  采用 {src_label}，{sp_note}")
         rows.append([
             task_id, round(ref_time, 5), True, round(base_time, 5),
-            bool(opt_code.strip()), round(record.get("optimized_time", 0), 5),
+            opt_passed, round(record.get("optimized_time", 0), 5),
             round(final_time, 5), speedup, repr(slowest_input)[:100],
         ])
 

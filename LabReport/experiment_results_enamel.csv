@@ -1,0 +1,31 @@
+Task_ID,Ref_Time,Baseline_Passed,Baseline_Time,Optimized_Passed,Optimized_Time,Final_Time,Speedup,Slowest_Input
+HumanEval/0,0.00037,True,0.00098,True,0.00033,0.00033,1.147318,"[[2812.4727365894923, 2812.8042712654237, 2813.1404741539195, 2813.4699647972006, 2813.8158992114795"
+HumanEval/1,0.00066,True,0.0008,True,0.00077,0.00067,0.988008,['(  ()  (  ()  ))  (())  (( () ( ((( ())()  )  ))((  )) )  ()  ( (( () ( ((  ( )  ) () ) ) ))()(( (
+HumanEval/2,0.0,True,0.0,True,0.0,0.0,0.2625,[453664.684317076]
+HumanEval/3,0.00071,True,0.00068,True,0.0006,0.0006,1.178367,"[[130881645, 77993106, -145157670, 56143618, -13669339, -61072148, -3059561, 152675136, 13603451, -1"
+HumanEval/4,0.00144,True,0.00132,True,0.0008,0.00077,1.874798,"[[42.0786885302617, -82.3205857049386, 37.548504780486866, 97.99922188143194, -65.43680263338298, 45"
+HumanEval/5,1e-05,True,7e-05,True,1e-05,1e-05,1.733338,"[[-48598, 834834, 500504, -72363, 854062, 891643, -370927, 748933, -346718, -686119, -368070, -34406"
+HumanEval/6,0.00086,True,0.00072,True,0.00061,0.00055,1.55412,['(()(())) (()) ((()((((())())))(()))()(((()(((())()))))()((((())(((()((()))((((((())((()((()(()()))
+HumanEval/7,9e-05,True,6e-05,True,6e-05,6e-05,1.354561,[['ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo
+HumanEval/8,0.00635,False,0,False,0,0,0,
+HumanEval/9,0.0005,True,0.00032,True,0.00028,0.00028,1.794854,"[[-80444884, -80440390, -80440561, -80440354, -80445450, -80445577, -80445329, -80454762, -80454037,"
+HumanEval/10,0.00426,True,0.02963,True,0.00528,0.00417,1.021016,['wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+HumanEval/11,0.00013,True,0.00119,True,8e-05,8e-05,1.644853,['11110110110110000011101110010001111010101100001000111000011000100100000101100100011001101101101110
+HumanEval/12,0.00016,True,0.00021,True,8e-05,8e-05,2.0625,"[['wojjejka', 'ousbyu', 'jsesfd', 'gio', 'sycxy', 'irizwbv', 'tka', 'bt', 'otkrwox', 'rmfm', 'brkkvg"
+HumanEval/13,0.0,True,0.0,True,0.0,0.0,2.014277,"[1860498, 1149851]"
+HumanEval/14,0.00011,True,6e-05,True,6e-05,5e-05,2.13985,['owojjejkakousbyukjsesfdfgioisycxymirizwbvetkacbtvmotkrwoxugrmfmqbrkkvgazehkfeamkmcerdavyvnsmtczyda
+HumanEval/15,0.00143,True,0.00103,True,2e-05,2e-05,85.430483,[11216]
+HumanEval/16,0.00018,True,0.00018,True,5e-05,5e-05,3.74804,['DTCttjtubuDPLcXOutKiKkgkmrCqLWfUXyqIqZScRjNvbecNRyCMuISDUOmIzlyGdJvuQmaZjouljazuyeiJgaRXQBKzNfYWgb
+HumanEval/17,0.00157,True,0.0012,True,0.00145,0.00111,1.41575,['o| .| o| o| o| o o| o| o o| o| .| .| o .| o| o| .| o .| o o o o o| o| o| .| o .| o| o| .| o| .| o 
+HumanEval/18,0.02145,True,0.17152,True,9e-05,9e-05,229.467882,['TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+HumanEval/19,0.00243,True,0.00351,True,0.00176,0.00176,1.383116,['seven seven four four two four five zero five seven nine zero five four nine two nine two one two 
+HumanEval/20,0.00105,True,0.00072,True,0.00035,0.00035,3.027554,"[[0.0001839540760717462, 0.000313104280297849, 0.00034490182957558346, 0.0003888401510394601, 0.0004"
+HumanEval/21,0.00127,True,0.00086,True,0.00087,0.00082,1.551772,"[[0.45366413798121397, 0.7154960739786326, 0.8840861238688673, 0.29996580506828907, 0.31150915585212"
+HumanEval/22,0.00055,True,0.00047,True,0.00047,0.00038,1.44741,"[['set()', False, 'p', -297087155, 'set()', 654526007, 'DD', -642430353, -465122126.80309516, 'NLt',"
+HumanEval/23,0.0,True,2e-05,True,0.0,0.0,0.22,['DTCttjtubuDPLcXOutKiKkgkmrCqLWfUXyqIqZScRjNvbecNRyCMuISDUOmIzlyGdJvuQmaZjouljazuyeiJgaRXQBKzNfYWgb
+HumanEval/24,0.00014,True,3.44954,True,0.00017,0.00017,0.821025,[259877503]
+HumanEval/25,0.00025,True,0.00045,True,3e-05,3e-05,8.560141,[194128489]
+HumanEval/26,0.00056,True,0.00091,True,0.00085,0.00077,0.72908,"[[175324581, 643205979, 734471463, -277266328, -940039586, -757617374, 563571004, -86663705, -306835"
+HumanEval/27,0.00033,True,0.0003,True,0.00029,0.00029,1.158703,['DTCttjtubuDPLcXOutKiKkgkmrCqLWfUXyqIqZScRjNvbecNRyCMuISDUOmIzlyGdJvuQmaZjouljazuyeiJgaRXQBKzNfYWgb
+HumanEval/28,0.0002,True,0.00016,True,0.00016,0.00016,1.227601,"[['TCttjtub', 'DPLcXO', 'tKiKkg', 'mrC', 'LWfUX', 'qIqZScR', 'Nvb', 'cN', 'CMuISDU', 'Izly', 'dJvuQm"
+HumanEval/29,0.00092,True,0.00057,True,0.00053,0.00053,1.719579,"[['DTCttjtubuPLcXOutKiK', 'DkCttjtubumrCqLWfUXy', 'DTCttjtubuIqZScRjNvb', 'NTCttjtubuRyCMuISDUO', 'D"

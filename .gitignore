@@ -10,4 +10,6 @@ venv/
 
 # 实验运行产生的输出和临时文件
 *.csv
+!LabReport/experiment_results_enamel.csv
+LabReport/solutions_enamel/
 temp_*.py
