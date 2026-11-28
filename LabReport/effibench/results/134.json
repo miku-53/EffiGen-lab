@@ -1,0 +1,577 @@
+{
+  "task_id": 134,
+  "name": "Gas Station",
+  "seed": 20261201,
+  "versions": {
+    "canonical": {
+      "raw_official": {
+        "small_test_cases": {
+          "status": "ok",
+          "assertions": 2
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "official": {
+        "small_test_cases": {
+          "status": "ok",
+          "assertions": 2
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "code_sha256": "175337882c971ecebd6292e5e0b9b17dc046e2cd4da6914c1cfb5983382288d6",
+      "holdout_cases": 83,
+      "holdout_failures": [],
+      "passed": true,
+      "seconds": 5.386e-05,
+      "samples_seconds": [
+        [
+          5.36e-05,
+          5.43e-05,
+          5.35e-05,
+          5.42e-05,
+          5.32e-05,
+          5.36e-05,
+          5.35e-05,
+          5.31e-05,
+          5.38e-05,
+          5.37e-05,
+          5.32e-05,
+          5.36e-05
+        ],
+        [
+          6.06e-05,
+          5.24e-05,
+          5.3e-05,
+          5.28e-05,
+          5.29e-05,
+          5.3e-05,
+          5.18e-05,
+          5.32e-05,
+          5.22e-05,
+          5.64e-05,
+          5.48e-05,
+          5.49e-05
+        ],
+        [
+          5.41e-05,
+          5.37e-05,
+          5.38e-05,
+          5.46e-05,
+          5.39e-05,
+          5.57e-05,
+          5.51e-05,
+          5.48e-05,
+          5.37e-05,
+          5.44e-05,
+          5.57e-05,
+          5.42e-05
+        ]
+      ],
+      "peak_python_bytes": 124,
+      "peak_samples_bytes": [
+        124,
+        124,
+        124,
+        124,
+        124,
+        124,
+        124,
+        124,
+        124
+      ]
+    },
+    "baseline": {
+      "raw_official": {
+        "small_test_cases": {
+          "status": "ok",
+          "assertions": 2
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "official": {
+        "small_test_cases": {
+          "status": "ok",
+          "assertions": 2
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "code_sha256": "6e747acba3d35e347f2805f8213e852f305d5ac0a970a2c07fb3683a3fba17f5",
+      "holdout_cases": 83,
+      "holdout_failures": [],
+      "passed": true,
+      "seconds": 0.022965866666666668,
+      "samples_seconds": [
+        [
+          0.0227851,
+          0.0225077,
+          0.0239224,
+          0.022986,
+          0.0228205,
+          0.02302,
+          0.0228019,
+          0.0229803,
+          0.0226422,
+          0.0231154,
+          0.0230093,
+          0.0229433
+        ],
+        [
+          0.0230541,
+          0.022742,
+          0.0229964,
+          0.0229344,
+          0.0227314,
+          0.022734,
+          0.0227588,
+          0.0228117,
+          0.0230398,
+          0.0229123,
+          0.0232743,
+          0.023455
+        ],
+        [
+          0.0228547,
+          0.0248953,
+          0.0230648,
+          0.0226146,
+          0.0224533,
+          0.0229602,
+          0.0237716,
+          0.022797,
+          0.0224494,
+          0.0224312,
+          0.0240174,
+          0.0236312
+        ]
+      ],
+      "peak_python_bytes": 268,
+      "peak_samples_bytes": [
+        268,
+        268,
+        268,
+        268,
+        268,
+        268,
+        268,
+        268,
+        268
+      ]
+    },
+    "optimized": {
+      "raw_official": {
+        "small_test_cases": {
+          "status": "ok",
+          "assertions": 2
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "official": {
+        "small_test_cases": {
+          "status": "ok",
+          "assertions": 2
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "code_sha256": "16112adb41f08b92a47afd0811e3089651bba0f7a52abad5b4f003e8c37bc81b",
+      "holdout_cases": 83,
+      "holdout_failures": [],
+      "passed": true,
+      "seconds": 5.763666666666666e-05,
+      "samples_seconds": [
+        [
+          6.03e-05,
+          6.05e-05,
+          5.97e-05,
+          5.78e-05,
+          6.03e-05,
+          6.21e-05,
+          5.93e-05,
+          5.92e-05,
+          5.89e-05,
+          5.67e-05,
+          5.7e-05,
+          5.77e-05
+        ],
+        [
+          5.71e-05,
+          5.6e-05,
+          5.45e-05,
+          5.63e-05,
+          5.55e-05,
+          5.66e-05,
+          5.85e-05,
+          5.46e-05,
+          5.49e-05,
+          5.68e-05,
+          0.0001765,
+          5.83e-05
+        ],
+        [
+          5.65e-05,
+          5.77e-05,
+          5.52e-05,
+          5.51e-05,
+          5.56e-05,
+          5.76e-05,
+          6.44e-05,
+          5.89e-05,
+          5.76e-05,
+          6.1e-05,
+          5.55e-05,
+          5.82e-05
+        ]
+      ],
+      "peak_python_bytes": 156,
+      "peak_samples_bytes": [
+        156,
+        156,
+        156,
+        156,
+        156,
+        156,
+        156,
+        156,
+        156
+      ]
+    }
+  },
+  "performance_input_shapes": [
+    [
+      {
+        "list_len": 700,
+        "first_type": "int"
+      },
+      {
+        "list_len": 700,
+        "first_type": "int"
+      }
+    ],
+    [
+      {
+        "list_len": 700,
+        "first_type": "int"
+      },
+      {
+        "list_len": 700,
+        "first_type": "int"
+      }
+    ],
+    [
+      {
+        "list_len": 700,
+        "first_type": "int"
+      },
+      {
+        "list_len": 700,
+        "first_type": "int"
+      }
+    ]
+  ],
+  "selection": {
+    "task_id": 134,
+    "name": "Gas Station",
+    "seed": 20261129,
+    "versions": {
+      "canonical": {
+        "raw_official": {
+          "small_test_cases": {
+            "status": "ok",
+            "assertions": 2
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "official": {
+          "small_test_cases": {
+            "status": "ok",
+            "assertions": 2
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "code_sha256": "175337882c971ecebd6292e5e0b9b17dc046e2cd4da6914c1cfb5983382288d6",
+        "holdout_cases": 83,
+        "holdout_failures": [],
+        "passed": true,
+        "seconds": 5.645333333333334e-05,
+        "samples_seconds": [
+          [
+            6.02e-05,
+            6.07e-05,
+            5.5e-05,
+            5.51e-05,
+            5.59e-05,
+            5.56e-05,
+            5.46e-05,
+            5.23e-05,
+            5.61e-05,
+            6.49e-05,
+            5.92e-05,
+            5.66e-05
+          ],
+          [
+            5.57e-05,
+            5.44e-05,
+            5.44e-05,
+            5.33e-05,
+            5.43e-05,
+            5.46e-05,
+            5.69e-05,
+            5.55e-05,
+            5.51e-05,
+            5.35e-05,
+            5.35e-05,
+            5.94e-05
+          ],
+          [
+            5.47e-05,
+            5.48e-05,
+            6.09e-05,
+            5.49e-05,
+            5.45e-05,
+            5.9e-05,
+            5.68e-05,
+            5.7e-05,
+            5.85e-05,
+            6.16e-05,
+            6.14e-05,
+            5.87e-05
+          ]
+        ],
+        "peak_python_bytes": 124,
+        "peak_samples_bytes": [
+          124,
+          124,
+          124,
+          124,
+          124,
+          124,
+          124,
+          124,
+          124
+        ]
+      },
+      "baseline": {
+        "raw_official": {
+          "small_test_cases": {
+            "status": "ok",
+            "assertions": 2
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "official": {
+          "small_test_cases": {
+            "status": "ok",
+            "assertions": 2
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "code_sha256": "6e747acba3d35e347f2805f8213e852f305d5ac0a970a2c07fb3683a3fba17f5",
+        "holdout_cases": 83,
+        "holdout_failures": [],
+        "passed": true,
+        "seconds": 0.023785363333333333,
+        "samples_seconds": [
+          [
+            0.0233221,
+            0.0233669,
+            0.0231629,
+            0.0234777,
+            0.0243413,
+            0.0237185,
+            0.0239235,
+            0.0237268,
+            0.0244134,
+            0.0243341,
+            0.0242447,
+            0.0242193
+          ],
+          [
+            0.0238527,
+            0.0233801,
+            0.0231982,
+            0.0229834,
+            0.0233762,
+            0.0251422,
+            0.0241798,
+            0.0246055,
+            0.0241603,
+            0.0243262,
+            0.0243724,
+            0.0237529
+          ],
+          [
+            0.0246008,
+            0.0241574,
+            0.0236104,
+            0.023223,
+            0.0231303,
+            0.0242143,
+            0.0235928,
+            0.0233266,
+            0.0238437,
+            0.0231725,
+            0.0230996,
+            0.0234107
+          ]
+        ],
+        "peak_python_bytes": 268,
+        "peak_samples_bytes": [
+          268,
+          268,
+          268,
+          268,
+          268,
+          268,
+          268,
+          268,
+          268
+        ]
+      },
+      "optimized": {
+        "raw_official": {
+          "small_test_cases": {
+            "status": "ok",
+            "assertions": 2
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "official": {
+          "small_test_cases": {
+            "status": "ok",
+            "assertions": 2
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "code_sha256": "16112adb41f08b92a47afd0811e3089651bba0f7a52abad5b4f003e8c37bc81b",
+        "holdout_cases": 83,
+        "holdout_failures": [],
+        "passed": true,
+        "seconds": 5.9883333333333337e-05,
+        "samples_seconds": [
+          [
+            6.01e-05,
+            6.2e-05,
+            5.91e-05,
+            5.94e-05,
+            6.31e-05,
+            6.05e-05,
+            6e-05,
+            6.08e-05,
+            6.57e-05,
+            6.36e-05,
+            5.74e-05,
+            5.94e-05
+          ],
+          [
+            5.87e-05,
+            5.88e-05,
+            5.79e-05,
+            5.67e-05,
+            5.71e-05,
+            5.68e-05,
+            6.3e-05,
+            5.9e-05,
+            5.85e-05,
+            6.13e-05,
+            6.17e-05,
+            6.37e-05
+          ],
+          [
+            6.12e-05,
+            6.03e-05,
+            6.12e-05,
+            5.99e-05,
+            5.79e-05,
+            5.96e-05,
+            5.67e-05,
+            6.19e-05,
+            6.3e-05,
+            5.8e-05,
+            5.73e-05,
+            5.84e-05
+          ]
+        ],
+        "peak_python_bytes": 156,
+        "peak_samples_bytes": [
+          156,
+          156,
+          156,
+          156,
+          156,
+          156,
+          156,
+          156,
+          156
+        ]
+      }
+    },
+    "performance_input_shapes": [
+      [
+        {
+          "list_len": 700,
+          "first_type": "int"
+        },
+        {
+          "list_len": 700,
+          "first_type": "int"
+        }
+      ],
+      [
+        {
+          "list_len": 700,
+          "first_type": "int"
+        },
+        {
+          "list_len": 700,
+          "first_type": "int"
+        }
+      ],
+      [
+        {
+          "list_len": 700,
+          "first_type": "int"
+        },
+        {
+          "list_len": 700,
+          "first_type": "int"
+        }
+      ]
+    ]
+  },
+  "category": "greedy"
+}

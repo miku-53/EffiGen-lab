@@ -1,0 +1,553 @@
+{
+  "task_id": 55,
+  "name": "Jump Game",
+  "seed": 20261201,
+  "versions": {
+    "canonical": {
+      "raw_official": {
+        "small_test_cases": {
+          "status": "ok",
+          "assertions": 2
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "official": {
+        "small_test_cases": {
+          "status": "ok",
+          "assertions": 2
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "code_sha256": "110a69d249aee67068b0dd9fd668b2c64b33b7f291a8af70d5b8b8f549314857",
+      "holdout_cases": 83,
+      "holdout_failures": [],
+      "passed": true,
+      "seconds": 8.931333333333334e-05,
+      "samples_seconds": [
+        [
+          0.0001043,
+          8.95e-05,
+          8.78e-05,
+          8.86e-05,
+          8.75e-05,
+          8.84e-05,
+          9.25e-05,
+          8.49e-05,
+          8.94e-05,
+          9.17e-05,
+          8.85e-05,
+          8.5e-05
+        ],
+        [
+          8.48e-05,
+          8.62e-05,
+          8.49e-05,
+          9.43e-05,
+          8.81e-05,
+          8.49e-05,
+          8.57e-05,
+          8.78e-05,
+          9.12e-05,
+          8.73e-05,
+          9.44e-05,
+          8.88e-05
+        ],
+        [
+          9.59e-05,
+          0.0001414,
+          9.12e-05,
+          8.71e-05,
+          9.5e-05,
+          9.16e-05,
+          9.32e-05,
+          8.63e-05,
+          9.19e-05,
+          9.25e-05,
+          8.66e-05,
+          8.5e-05
+        ]
+      ],
+      "peak_python_bytes": 372,
+      "peak_samples_bytes": [
+        372,
+        372,
+        372,
+        372,
+        372,
+        372,
+        372,
+        372,
+        372
+      ]
+    },
+    "baseline": {
+      "raw_official": {
+        "small_test_cases": {
+          "status": "ok",
+          "assertions": 2
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "official": {
+        "small_test_cases": {
+          "status": "ok",
+          "assertions": 2
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "code_sha256": "8e1315575788af4900e1f3691719f8db1545b92c8a5d120cbb4be849dd922c10",
+      "holdout_cases": 83,
+      "holdout_failures": [],
+      "passed": true,
+      "seconds": 0.01094913,
+      "samples_seconds": [
+        [
+          0.0115641,
+          0.0118416,
+          0.0110106,
+          0.0106489,
+          0.010684,
+          0.0109155,
+          0.0109198,
+          0.0109134,
+          0.0109023,
+          0.0116441,
+          0.0116059,
+          0.0113648
+        ],
+        [
+          0.0111334,
+          0.0108257,
+          0.0109554,
+          0.0105812,
+          0.0112353,
+          0.0109465,
+          0.0104674,
+          0.0109041,
+          0.0107272,
+          0.0106996,
+          0.0106136,
+          0.0107545
+        ],
+        [
+          0.0108768,
+          0.0108111,
+          0.0111534,
+          0.0113278,
+          0.0108934,
+          0.0108948,
+          0.0105526,
+          0.0109903,
+          0.0108487,
+          0.0104944,
+          0.010739,
+          0.0110481
+        ]
+      ],
+      "peak_python_bytes": 5920,
+      "peak_samples_bytes": [
+        5920,
+        5920,
+        5920,
+        5920,
+        5920,
+        5920,
+        5920,
+        5920,
+        5920
+      ]
+    },
+    "optimized": {
+      "raw_official": {
+        "small_test_cases": {
+          "status": "ok",
+          "assertions": 2
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "official": {
+        "small_test_cases": {
+          "status": "ok",
+          "assertions": 2
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "code_sha256": "319c155a92789ff0ef392a3f1797aea4c49b4ae67163c730bc47cc856e23d209",
+      "holdout_cases": 83,
+      "holdout_failures": [],
+      "passed": true,
+      "seconds": 8.148e-05,
+      "samples_seconds": [
+        [
+          8.37e-05,
+          8.54e-05,
+          7.86e-05,
+          8.12e-05,
+          8.17e-05,
+          7.69e-05,
+          8.52e-05,
+          7.87e-05,
+          7.91e-05,
+          7.85e-05,
+          8.14e-05,
+          7.58e-05
+        ],
+        [
+          7.3e-05,
+          7.48e-05,
+          8.26e-05,
+          7.99e-05,
+          7.86e-05,
+          7.6e-05,
+          8.62e-05,
+          8.45e-05,
+          8.09e-05,
+          7.97e-05,
+          7.97e-05,
+          8.06e-05
+        ],
+        [
+          8.36e-05,
+          7.87e-05,
+          7.68e-05,
+          8.2e-05,
+          8.76e-05,
+          8.81e-05,
+          8.25e-05,
+          9.38e-05,
+          8.71e-05,
+          8.46e-05,
+          8.35e-05,
+          8.44e-05
+        ]
+      ],
+      "peak_python_bytes": 296,
+      "peak_samples_bytes": [
+        296,
+        296,
+        296,
+        296,
+        296,
+        296,
+        296,
+        296,
+        296
+      ]
+    }
+  },
+  "performance_input_shapes": [
+    [
+      {
+        "list_len": 700,
+        "first_type": "int"
+      }
+    ],
+    [
+      {
+        "list_len": 700,
+        "first_type": "int"
+      }
+    ],
+    [
+      {
+        "list_len": 700,
+        "first_type": "int"
+      }
+    ]
+  ],
+  "selection": {
+    "task_id": 55,
+    "name": "Jump Game",
+    "seed": 20261129,
+    "versions": {
+      "canonical": {
+        "raw_official": {
+          "small_test_cases": {
+            "status": "ok",
+            "assertions": 2
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "official": {
+          "small_test_cases": {
+            "status": "ok",
+            "assertions": 2
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "code_sha256": "110a69d249aee67068b0dd9fd668b2c64b33b7f291a8af70d5b8b8f549314857",
+        "holdout_cases": 83,
+        "holdout_failures": [],
+        "passed": true,
+        "seconds": 0.00010901333333333333,
+        "samples_seconds": [
+          [
+            0.0001104,
+            0.000136,
+            0.0001333,
+            0.0001131,
+            0.0001287,
+            0.0001098,
+            0.000131,
+            0.0001063,
+            9.37e-05,
+            0.0001149,
+            0.0001066,
+            0.0001093
+          ],
+          [
+            0.0001298,
+            0.0001109,
+            0.0001131,
+            0.0001431,
+            0.0001263,
+            0.0001506,
+            0.0001212,
+            0.0001127,
+            0.000125,
+            0.0001293,
+            0.0001225,
+            0.0001047
+          ],
+          [
+            8.77e-05,
+            9.48e-05,
+            8.37e-05,
+            8.58e-05,
+            8.44e-05,
+            8.86e-05,
+            8.46e-05,
+            8.51e-05,
+            8.96e-05,
+            8.65e-05,
+            8.6e-05,
+            0.0001004
+          ]
+        ],
+        "peak_python_bytes": 372,
+        "peak_samples_bytes": [
+          372,
+          372,
+          372,
+          372,
+          372,
+          372,
+          372,
+          372,
+          372
+        ]
+      },
+      "baseline": {
+        "raw_official": {
+          "small_test_cases": {
+            "status": "ok",
+            "assertions": 2
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "official": {
+          "small_test_cases": {
+            "status": "ok",
+            "assertions": 2
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "code_sha256": "8e1315575788af4900e1f3691719f8db1545b92c8a5d120cbb4be849dd922c10",
+        "holdout_cases": 83,
+        "holdout_failures": [],
+        "passed": true,
+        "seconds": 0.010849063333333334,
+        "samples_seconds": [
+          [
+            0.01079,
+            0.0105985,
+            0.010878,
+            0.0107002,
+            0.0108139,
+            0.0109535,
+            0.0109963,
+            0.0107398,
+            0.0107986,
+            0.0105378,
+            0.0107959,
+            0.0111989
+          ],
+          [
+            0.0108993,
+            0.0107732,
+            0.0107561,
+            0.0106296,
+            0.0107074,
+            0.0106502,
+            0.011081,
+            0.0107624,
+            0.0109527,
+            0.0107983,
+            0.0107686,
+            0.0107973
+          ],
+          [
+            0.0108844,
+            0.0107456,
+            0.0106591,
+            0.0105559,
+            0.0107541,
+            0.0110644,
+            0.0109758,
+            0.010939,
+            0.0112101,
+            0.0111745,
+            0.0111548,
+            0.01119
+          ]
+        ],
+        "peak_python_bytes": 5920,
+        "peak_samples_bytes": [
+          5920,
+          5920,
+          5920,
+          5920,
+          5920,
+          5920,
+          5920,
+          5920,
+          5920
+        ]
+      },
+      "optimized": {
+        "raw_official": {
+          "small_test_cases": {
+            "status": "ok",
+            "assertions": 2
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "official": {
+          "small_test_cases": {
+            "status": "ok",
+            "assertions": 2
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "code_sha256": "319c155a92789ff0ef392a3f1797aea4c49b4ae67163c730bc47cc856e23d209",
+        "holdout_cases": 83,
+        "holdout_failures": [],
+        "passed": true,
+        "seconds": 7.794666666666667e-05,
+        "samples_seconds": [
+          [
+            8.29e-05,
+            7.84e-05,
+            8.24e-05,
+            7.97e-05,
+            8.11e-05,
+            7.71e-05,
+            7.72e-05,
+            7.46e-05,
+            7.46e-05,
+            7.57e-05,
+            7.69e-05,
+            9.15e-05
+          ],
+          [
+            7.9e-05,
+            7.86e-05,
+            7.99e-05,
+            7.84e-05,
+            7.97e-05,
+            7.92e-05,
+            7.73e-05,
+            7.92e-05,
+            7.82e-05,
+            7.69e-05,
+            7.62e-05,
+            7.71e-05
+          ],
+          [
+            7.67e-05,
+            7.71e-05,
+            7.64e-05,
+            7.55e-05,
+            7.84e-05,
+            7.86e-05,
+            7.7e-05,
+            7.71e-05,
+            7.6e-05,
+            7.69e-05,
+            7.73e-05,
+            7.59e-05
+          ]
+        ],
+        "peak_python_bytes": 296,
+        "peak_samples_bytes": [
+          296,
+          296,
+          296,
+          296,
+          296,
+          296,
+          296,
+          296,
+          296
+        ]
+      }
+    },
+    "performance_input_shapes": [
+      [
+        {
+          "list_len": 700,
+          "first_type": "int"
+        }
+      ],
+      [
+        {
+          "list_len": 700,
+          "first_type": "int"
+        }
+      ],
+      [
+        {
+          "list_len": 700,
+          "first_type": "int"
+        }
+      ]
+    ]
+  },
+  "category": "greedy"
+}

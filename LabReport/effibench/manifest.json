@@ -1,0 +1,130 @@
+{
+  "source": "User-supplied EffiBench dataset.json",
+  "original_count": 1000,
+  "original_sha256": "2bbf3ca1fafa12a06eccec70e10758f32945248c5dba7867686e44cb06804d80",
+  "subset_count": 20,
+  "selection": "Purposive educational subset: 7 greedy, 7 dynamic programming, 6 two-pointer/sliding-window; not a random or unbiased benchmark sample. Baselines are deliberately straightforward GPT-authored implementations.",
+  "tasks": [
+    {
+      "problem_idx": 55,
+      "task_name": "Jump Game",
+      "category": "greedy",
+      "method": "canJump"
+    },
+    {
+      "problem_idx": 121,
+      "task_name": "Best Time to Buy and Sell Stock",
+      "category": "greedy",
+      "method": "maxProfit"
+    },
+    {
+      "problem_idx": 122,
+      "task_name": "Best Time to Buy and Sell Stock II",
+      "category": "greedy",
+      "method": "maxProfit"
+    },
+    {
+      "problem_idx": 134,
+      "task_name": "Gas Station",
+      "category": "greedy",
+      "method": "canCompleteCircuit"
+    },
+    {
+      "problem_idx": 135,
+      "task_name": "Candy",
+      "category": "greedy",
+      "method": "candy"
+    },
+    {
+      "problem_idx": 455,
+      "task_name": "Assign Cookies",
+      "category": "greedy",
+      "method": "findContentChildren"
+    },
+    {
+      "problem_idx": 860,
+      "task_name": "Lemonade Change",
+      "category": "greedy",
+      "method": "lemonadeChange"
+    },
+    {
+      "problem_idx": 62,
+      "task_name": "Unique Paths",
+      "category": "dynamic_programming",
+      "method": "uniquePaths"
+    },
+    {
+      "problem_idx": 72,
+      "task_name": "Edit Distance",
+      "category": "dynamic_programming",
+      "method": "minDistance"
+    },
+    {
+      "problem_idx": 198,
+      "task_name": "House Robber",
+      "category": "dynamic_programming",
+      "method": "rob"
+    },
+    {
+      "problem_idx": 213,
+      "task_name": "House Robber II",
+      "category": "dynamic_programming",
+      "method": "rob"
+    },
+    {
+      "problem_idx": 64,
+      "task_name": "Minimum Path Sum",
+      "category": "dynamic_programming",
+      "method": "minPathSum"
+    },
+    {
+      "problem_idx": 322,
+      "task_name": "Coin Change",
+      "category": "dynamic_programming",
+      "method": "coinChange"
+    },
+    {
+      "problem_idx": 1143,
+      "task_name": "Longest Common Subsequence",
+      "category": "dynamic_programming",
+      "method": "longestCommonSubsequence"
+    },
+    {
+      "problem_idx": 3,
+      "task_name": "Longest Substring Without Repeating Characters",
+      "category": "two_pointers",
+      "method": "lengthOfLongestSubstring"
+    },
+    {
+      "problem_idx": 11,
+      "task_name": "Container With Most Water",
+      "category": "two_pointers",
+      "method": "maxArea"
+    },
+    {
+      "problem_idx": 26,
+      "task_name": "Remove Duplicates from Sorted Array",
+      "category": "two_pointers",
+      "method": "removeDuplicates"
+    },
+    {
+      "problem_idx": 345,
+      "task_name": "Reverse Vowels of a String",
+      "category": "two_pointers",
+      "method": "reverseVowels"
+    },
+    {
+      "problem_idx": 80,
+      "task_name": "Remove Duplicates from Sorted Array II",
+      "category": "two_pointers",
+      "method": "removeDuplicates"
+    },
+    {
+      "problem_idx": 392,
+      "task_name": "Is Subsequence",
+      "category": "two_pointers",
+      "method": "isSubsequence"
+    }
+  ],
+  "generation_mode": "Interactive Codex session, GPT-6 family; no API invoked; exact serving model parameters/temperature are not exposed or asserted."
+}
