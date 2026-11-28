@@ -1,0 +1,37 @@
+{
+  "task_id": "HumanEval/2",
+  "correct_inputs": [
+    [
+      98.82564940879364
+    ],
+    [
+      33.23356286778231
+    ],
+    [
+      87.50597843857295
+    ]
+  ],
+  "perf_inputs": [
+    [
+      453664.684317076
+    ],
+    [
+      487572.6368652604
+    ],
+    [
+      710393.732257866
+    ]
+  ],
+  "ref_time": 0.0,
+  "baseline_code": "def truncate_number(number: float) -> float:\n    \"\"\" Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the decimal part of the number.\n    >>> truncate_number(3.5)\n    0.5\n    \"\"\"\n    return number - int(number)\n",
+  "baseline_time": 0.0,
+  "rd0_code": "def truncate_number(number: float) -> float:\n    \"\"\" Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the decimal part of the number.\n    >>> truncate_number(3.5)\n    0.5\n    \"\"\"\n    return number % 1\n",
+  "rd0_time": 0.0,
+  "slowest_input": [
+    453664.684317076
+  ],
+  "optimized_code": "def truncate_number(number: float) -> float:\n    \"\"\" Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the decimal part of the number.\n    >>> truncate_number(3.5)\n    0.5\n    \"\"\"\n    return number - int(number)\n",
+  "final_source": "rd0",
+  "final_time": 0.0,
+  "speedup": 0.37501
+}
