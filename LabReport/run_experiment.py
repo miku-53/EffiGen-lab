@@ -32,8 +32,15 @@ from openai import OpenAI
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 # 每题生成代码/优化代码的保存目录（便于复查、复现、做 PPT 小案例）
 SOLUTIONS_DIR = os.path.join(SCRIPT_DIR, "solutions")
-# 数据集路径（HumanEval 的 jsonl 放在子目录里）
-DATASET_FILE = os.path.join(SCRIPT_DIR, "HumanEval.jsonl", "human-eval-v2-20210705.jsonl")
+# 数据集路径：兼容两种仓库布局，避免数据集位置变动后脚本找不到文件
+#   1) 新布局：数据集在仓库根目录 HumanEval.jsonl/ 下（组长把 LabReport/HumanEval.jsonl 移到了根目录）
+#   2) 旧布局：数据集在 LabReport/HumanEval.jsonl/ 下
+_REPO_ROOT = os.path.dirname(SCRIPT_DIR)
+_DATASET_CANDIDATES = [
+    os.path.join(_REPO_ROOT, "HumanEval.jsonl", "human-eval-v2-20210705.jsonl"),
+    os.path.join(SCRIPT_DIR, "HumanEval.jsonl", "human-eval-v2-20210705.jsonl"),
+]
+DATASET_FILE = next((p for p in _DATASET_CANDIDATES if os.path.exists(p)), _DATASET_CANDIDATES[0])
 # 结果 CSV 路径
 RESULT_CSV = os.path.join(SCRIPT_DIR, "experiment_results.csv")
 
