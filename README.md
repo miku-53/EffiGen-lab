@@ -41,12 +41,12 @@ python -m venv venv
 # 2. 装依赖
 .\venv\Scripts\python.exe -m pip install -r requirements.txt
 
-# 3. 配置 API Key（只有跑 PerfCodeGen / 优化需要；EffiLearner 重放不需要）
-#    在 LabReport\.env 写入：
-#      DEEPSEEK_API_KEY="sk-你的key"
-#      DEEPSEEK_BASE_URL="https://api.deepseek.com"
-#      MODEL_NAME="deepseek-flash"
-#      TEMPERATURE=0
+# 3. 配置 API Key（只有跑 PerfCodeGen / 优化 / EffiLearner生成需要；EffiLearner 重放不需要）
+#    复制 LabReport\.env.example 为 LabReport\.env，填入真实 key。
+#
+#    支持任意 OpenAI 兼容 API（DeepSeek / OpenAI / Kimi / Qwen / GLM 等），
+#    只需改 .env 里的 BASE_URL 和 MODEL_NAME，代码不用动。
+#    详见 LabReport\.env.example（里面列好了五家 API 的现成配置）。
 ```
 
 > 注意：用 `venv\Scripts\python.exe`，不要用系统 `python`（openai 装在 venv 里）。

@@ -11,7 +11,7 @@ from pathlib import Path
 from openai import OpenAI
 
 BASE = Path(__file__).resolve().parent
-DATASET = BASE / 'dataset_200.json'          # 改成 dataset_20.json 只跑 20 题
+DATASET = BASE / 'dataset_20.json'           # cases.py 目前只支持这 20 题；跑 200 题需扩展 cases.py
 BASELINE_DIR = BASE / 'baseline'
 OPTIMIZED_DIR = BASE / 'optimized'
 FEEDBACK_DIR = BASE / 'feedback'
