@@ -1,6 +1,13 @@
 # 王二锋 · EffiLearner 风格 20 题交互式方法复现
 
-本目录是王二锋负责部分。已归档由当前 Codex/GPT 会话生成的 20 对初始/优化代码、真实 profile、正确性记录、E=12 计时样本和 Python 分配峰值。**不依赖 API、Key、DeepSeek 或 openai 包**。
+本目录是王二锋负责部分。默认用 DeepSeek 生成初始代码和逐行反馈后的优化代码。先安装仓库根目录的 `requirements.txt`，在 `LabReport/.env` 配置 `DEEPSEEK_API_KEY`。默认模型为 `deepseek-flash`，请求温度为 0。
+
+```powershell
+python LabReport/effibench/run_effilearner.py --tasks 1143
+python LabReport/effibench/run_effilearner.py --mode deepseek
+```
+
+DeepSeek 结果默认写入 `deepseek_results/`，记录候选代码、实际剖析、校验、计时和模型配置。原 `results/` 归档包含 Codex/GPT 会话生成的 20 对代码和测量结果，可用 `--mode replay` 离线重放。
 
 这是一轮教学性方法复现：选定朴素基线、目的性题单、构造性能输入，不能当作原论文完整复现、模型盲测或与另一组跨模型/跨数据集性能排名。
 
@@ -13,7 +20,7 @@
 py -3 LabReport/effibench/tests/test_effilearner.py
 
 # 2. 单题完整重放：两个种子阶段、三版本正确性/12次计时/内存
-py -3 LabReport/effibench/run_effilearner.py --tasks 1143 --output LabReport/effibench/smoke_results
+py -3 LabReport/effibench/run_effilearner.py --mode replay --tasks 1143 --output LabReport/effibench/smoke_results
 
 # 3. 20题完整重放，输出到新目录以保留归档结果
 py -3 LabReport/effibench/run_effilearner.py --mode replay --output LabReport/effibench/replay_results
@@ -22,7 +29,7 @@ py -3 LabReport/effibench/run_effilearner.py --mode replay --output LabReport/ef
 py -3 LabReport/effibench/run_effilearner.py --mode profile
 ```
 
-同目录 `运行实验.cmd` 能在此电脑使用 Codex 自带 Python 运行；其他电脑若没有该路径则尝试 py -3。按需在命令行传 --tasks 1143 做单题。每个 worker 默认超时 120 秒，失败会保留 error；错误数据不会作为“0耗时”参与计算。耗时受电脑影响，不承诺固定总运行时长。
+同目录的 `运行实验.cmd` 使用当前环境的 Python 和默认 DeepSeek 模式。按需传 `--tasks 1143` 做单题。每个 worker 默认超时 120 秒，失败会保留 error；耗时受电脑影响。
 
 ## 目录
 
