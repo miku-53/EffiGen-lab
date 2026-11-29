@@ -1,0 +1,260 @@
+{
+  "task_id": 960,
+  "name": "Delete Columns to Make Sorted III",
+  "versions": {
+    "reference": {
+      "passed": true,
+      "checked": 103,
+      "sha256": "46a93c70eff22b2a330a0046921bc2cf2c88e5b766f87b60b42e8215aec63b10",
+      "selection": {
+        "seconds": 0.0017467733333333335,
+        "samples_seconds": [
+          [
+            0.002073,
+            0.0020222,
+            0.0020548,
+            0.0020257,
+            0.0020206,
+            0.0020465,
+            0.0021234,
+            0.0020033,
+            0.0019906,
+            0.002016,
+            0.002047,
+            0.0019954
+          ],
+          [
+            0.0017201,
+            0.0017193,
+            0.0017299,
+            0.001753,
+            0.0017019,
+            0.001743,
+            0.001722,
+            0.0017566,
+            0.0017301,
+            0.0017207,
+            0.0017103,
+            0.0017452
+          ],
+          [
+            0.0014552,
+            0.0014715,
+            0.0014838,
+            0.0015351,
+            0.001457,
+            0.0014743,
+            0.0014982,
+            0.0014965,
+            0.0014414,
+            0.0014845,
+            0.0014818,
+            0.0015023
+          ]
+        ],
+        "peak_python_bytes": 1688,
+        "peak_samples_bytes": [
+          1752,
+          1752,
+          1752,
+          1688,
+          1688,
+          1688,
+          1632,
+          1632,
+          1632
+        ]
+      },
+      "evaluation": {
+        "seconds": 0.0019960866666666665,
+        "samples_seconds": [
+          [
+            0.0020622,
+            0.0020462,
+            0.0025725,
+            0.0020686,
+            0.0020359,
+            0.0020259,
+            0.0020938,
+            0.0021006,
+            0.0020621,
+            0.0020041,
+            0.0020523,
+            0.0020369
+          ],
+          [
+            0.0015129,
+            0.001568,
+            0.0015509,
+            0.0015563,
+            0.0015571,
+            0.0015597,
+            0.0015641,
+            0.0015378,
+            0.0015065,
+            0.0015395,
+            0.0015579,
+            0.0015833
+          ],
+          [
+            0.0023489,
+            0.0023976,
+            0.0024046,
+            0.0023328,
+            0.0023787,
+            0.0023252,
+            0.0025049,
+            0.0025618,
+            0.002381,
+            0.0023499,
+            0.002369,
+            0.0023265
+          ]
+        ],
+        "peak_python_bytes": 1744,
+        "peak_samples_bytes": [
+          1744,
+          1744,
+          1744,
+          1648,
+          1648,
+          1648,
+          1792,
+          1792,
+          1792
+        ]
+      }
+    },
+    "baseline": {
+      "passed": true,
+      "checked": 103,
+      "sha256": "b392d0bbcedf3e10e132bc46f3d67667d7c3076c6ca0203026bb25d7da063c98",
+      "selection": {
+        "seconds": 0.0022390733333333334,
+        "samples_seconds": [
+          [
+            0.0026407,
+            0.0026282,
+            0.0025991,
+            0.0025733,
+            0.0026069,
+            0.0025872,
+            0.0026194,
+            0.0025896,
+            0.0025909,
+            0.0025567,
+            0.0026031,
+            0.0026129
+          ],
+          [
+            0.0021637,
+            0.0022029,
+            0.0022895,
+            0.0022273,
+            0.0022361,
+            0.0021748,
+            0.0022053,
+            0.0023221,
+            0.0022266,
+            0.002225,
+            0.002205,
+            0.0022186
+          ],
+          [
+            0.0018558,
+            0.0018564,
+            0.0018973,
+            0.0019412,
+            0.0019456,
+            0.0019053,
+            0.0018961,
+            0.0018895,
+            0.0019224,
+            0.0018786,
+            0.0018674,
+            0.0018963
+          ]
+        ],
+        "peak_python_bytes": 1736,
+        "peak_samples_bytes": [
+          1800,
+          1800,
+          1800,
+          1736,
+          1736,
+          1736,
+          1680,
+          1680,
+          1680
+        ]
+      },
+      "evaluation": {
+        "seconds": 0.0025403166666666667,
+        "samples_seconds": [
+          [
+            0.0026434,
+            0.0025868,
+            0.0025986,
+            0.0026131,
+            0.0025625,
+            0.0026045,
+            0.0025911,
+            0.0026049,
+            0.0026556,
+            0.0026693,
+            0.0027473,
+            0.0026524
+          ],
+          [
+            0.0020378,
+            0.0019803,
+            0.0019828,
+            0.0019544,
+            0.0019687,
+            0.0019691,
+            0.0019918,
+            0.0019918,
+            0.0019813,
+            0.0019872,
+            0.0020069,
+            0.0019882
+          ],
+          [
+            0.0029693,
+            0.003003,
+            0.0030325,
+            0.0030282,
+            0.0030212,
+            0.0029955,
+            0.0030167,
+            0.0030168,
+            0.0029992,
+            0.00303,
+            0.0030211,
+            0.00301
+          ]
+        ],
+        "peak_python_bytes": 1792,
+        "peak_samples_bytes": [
+          1792,
+          1792,
+          1792,
+          1696,
+          1696,
+          1696,
+          1840,
+          1840,
+          1840
+        ]
+      },
+      "feedback": "EffiLearner-style execution feedback for the supplied representative input.\nApproximate TIME hotspots (untraced benchmark is reported separately):\n  line 11: 0.034003 s, 15958 hits | if all(strs[r][i] <= strs[r][j] for r in range(n)):\n  line 10: 0.001768 s, 5150 hits | for i in range(j):\n  line 9: 0.000038 s, 101 hits | for j in range(1, m):\nApproximate MEMORY hotspots (positive net Python allocation between line events):\n  line 11: 349304 bytes, 15958 hits | if all(strs[r][i] <= strs[r][j] for r in range(n)):\n  line 7: 776 bytes, 1 hits | dp = [1] * m\n  line 5: 192 bytes, 1 hits | n = len(strs)\nDiagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.\nFunction-level cProfile:\n         21013 function calls in 0.007 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.003    0.003    0.007    0.007 <candidate>:4(minDeletionSize)\n     5050    0.001    0.000    0.003    0.000 {built-in method builtins.all}\n    15958    0.002    0.000    0.002    0.000 <candidate>:11(<genexpr>)\n        1    0.000    0.000    0.000    0.000 {built-in method builtins.max}\n        2    0.000    0.000    0.000    0.000 {built-in method builtins.len}\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n\n\n\nPreserve the public method signature and behavior, including in-place mutations. Optimize the bottleneck and explain time/memory tradeoffs. Return the complete Solution class."
+    },
+    "optimized": {
+      "passed": false,
+      "error": "KeyError: 'Solution'"
+    }
+  },
+  "status": "ok",
+  "final_source": "baseline",
+  "detail": null
+}

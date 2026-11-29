@@ -1,0 +1,379 @@
+{
+  "task_id": 785,
+  "name": "Is Graph Bipartite",
+  "versions": {
+    "reference": {
+      "passed": true,
+      "checked": 102,
+      "sha256": "9464ad423ff735e8faf71826b9343be1568c16369e7b92cf8ca878c1552d9290",
+      "selection": {
+        "seconds": 6.52e-06,
+        "samples_seconds": [
+          [
+            9.1e-06,
+            7.4e-06,
+            6.7e-06,
+            6.5e-06,
+            7.1e-06,
+            7.6e-06,
+            6.5e-06,
+            6.9e-06,
+            6.5e-06,
+            6.5e-06,
+            7.7e-06,
+            7.4e-06
+          ],
+          [
+            5.7e-06,
+            4.9e-06,
+            5.5e-06,
+            6e-06,
+            5e-06,
+            8.5e-06,
+            9.2e-06,
+            7e-06,
+            6e-06,
+            9.6e-06,
+            6.8e-06,
+            5.2e-06
+          ],
+          [
+            9.7e-06,
+            5.8e-06,
+            6.2e-06,
+            6e-06,
+            5.9e-06,
+            5.7e-06,
+            6.3e-06,
+            5.8e-06,
+            5.3e-06,
+            6.5e-06,
+            6.2e-06,
+            6e-06
+          ]
+        ],
+        "peak_python_bytes": 1544,
+        "peak_samples_bytes": [
+          1840,
+          1840,
+          1840,
+          1544,
+          1544,
+          1544,
+          1464,
+          1464,
+          1464
+        ]
+      },
+      "evaluation": {
+        "seconds": 8.026666666666665e-06,
+        "samples_seconds": [
+          [
+            5.9e-06,
+            6.5e-06,
+            5.5e-06,
+            5.8e-06,
+            5.5e-06,
+            6e-06,
+            5.6e-06,
+            8.3e-06,
+            6.7e-06,
+            5.8e-06,
+            6.2e-06,
+            6.7e-06
+          ],
+          [
+            8.2e-06,
+            7.9e-06,
+            7.6e-06,
+            8.6e-06,
+            8.4e-06,
+            7.2e-06,
+            8e-06,
+            1.33e-05,
+            1.01e-05,
+            8.1e-06,
+            9.2e-06,
+            7.8e-06
+          ],
+          [
+            9.9e-06,
+            9.8e-06,
+            9.1e-06,
+            9.7e-06,
+            9.7e-06,
+            9.9e-06,
+            9.6e-06,
+            1.05e-05,
+            9.5e-06,
+            9.6e-06,
+            8.9e-06,
+            9.4e-06
+          ]
+        ],
+        "peak_python_bytes": 2456,
+        "peak_samples_bytes": [
+          1592,
+          1592,
+          1592,
+          2456,
+          2456,
+          2456,
+          3056,
+          3056,
+          3056
+        ]
+      }
+    },
+    "baseline": {
+      "passed": true,
+      "checked": 102,
+      "sha256": "8d250bc32af3537563730f1be34fa0cd4281dcff665254e8d23ee55ac6643862",
+      "selection": {
+        "seconds": 9.64e-06,
+        "samples_seconds": [
+          [
+            1.64e-05,
+            1.23e-05,
+            1.08e-05,
+            1.62e-05,
+            1.35e-05,
+            1.24e-05,
+            1.21e-05,
+            1.06e-05,
+            1.01e-05,
+            9.7e-06,
+            9.7e-06,
+            1.11e-05
+          ],
+          [
+            7.8e-06,
+            7.4e-06,
+            7.1e-06,
+            6.8e-06,
+            6.8e-06,
+            7.3e-06,
+            6.7e-06,
+            6.2e-06,
+            6.7e-06,
+            6.5e-06,
+            9.6e-06,
+            1.02e-05
+          ],
+          [
+            1.07e-05,
+            1.02e-05,
+            9e-06,
+            9.6e-06,
+            9.2e-06,
+            9.2e-06,
+            9.8e-06,
+            1.08e-05,
+            9.9e-06,
+            9.6e-06,
+            9.7e-06,
+            9.8e-06
+          ]
+        ],
+        "peak_python_bytes": 1792,
+        "peak_samples_bytes": [
+          1792,
+          1792,
+          1792,
+          1736,
+          1736,
+          1736,
+          2512,
+          2512,
+          2512
+        ]
+      },
+      "evaluation": {
+        "seconds": 8.346666666666666e-06,
+        "samples_seconds": [
+          [
+            8.3e-06,
+            6.9e-06,
+            6.9e-06,
+            6.5e-06,
+            1.04e-05,
+            9.6e-06,
+            7.1e-06,
+            6.8e-06,
+            7.2e-06,
+            6.7e-06,
+            6.3e-06,
+            6.6e-06
+          ],
+          [
+            8.1e-06,
+            8e-06,
+            7.6e-06,
+            8.2e-06,
+            8.6e-06,
+            7.5e-06,
+            9e-06,
+            8.8e-06,
+            8.6e-06,
+            7.9e-06,
+            7.8e-06,
+            8e-06
+          ],
+          [
+            9.1e-06,
+            9.1e-06,
+            9.9e-06,
+            9.7e-06,
+            9.3e-06,
+            9.4e-06,
+            8.9e-06,
+            8.8e-06,
+            8.7e-06,
+            1.39e-05,
+            1.1e-05,
+            1.1e-05
+          ]
+        ],
+        "peak_python_bytes": 1760,
+        "peak_samples_bytes": [
+          1736,
+          1736,
+          1736,
+          1784,
+          1784,
+          1784,
+          1760,
+          1760,
+          1760
+        ]
+      },
+      "feedback": "EffiLearner-style execution feedback for the supplied representative input.\nApproximate TIME hotspots (untraced benchmark is reported separately):\n  line 22: 0.000007 s, 15 hits | queue.append(neighbor)\n  line 21: 0.000007 s, 15 hits | color[neighbor] = 1 - color[node]\n  line 20: 0.000006 s, 16 hits | if color[neighbor] == -1:\nApproximate MEMORY hotspots (positive net Python allocation between line events):\n  line 7: 760 bytes, 1 hits | color = [-1] * n\n  line 14: 728 bytes, 1 hits | queue = deque([start])\n  line 6: 192 bytes, 1 hits | n = len(graph)\nDiagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.\nFunction-level cProfile:\n         19 function calls in 0.000 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.000    0.000 <candidate>:5(isBipartite)\n       15    0.000    0.000    0.000    0.000 {method 'append' of 'collections.deque' objects}\n        1    0.000    0.000    0.000    0.000 {built-in method builtins.len}\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n        1    0.000    0.000    0.000    0.000 {method 'popleft' of 'collections.deque' objects}\n\n\n\nPreserve the public method signature and behavior, including in-place mutations. Optimize the bottleneck and explain time/memory tradeoffs. Return the complete Solution class."
+    },
+    "optimized": {
+      "passed": true,
+      "checked": 102,
+      "sha256": "68abed33ed4ff1ee94bfc60718d15661dc97186606e47d43798b2e7d1a749957",
+      "selection": {
+        "seconds": 8.313333333333334e-06,
+        "samples_seconds": [
+          [
+            1.32e-05,
+            1.17e-05,
+            9.9e-06,
+            9.1e-06,
+            9.3e-06,
+            8.7e-06,
+            9.2e-06,
+            8.9e-06,
+            9.5e-06,
+            9.5e-06,
+            9.4e-06,
+            1.03e-05
+          ],
+          [
+            6.5e-06,
+            6.4e-06,
+            5.8e-06,
+            6e-06,
+            6.1e-06,
+            7.2e-06,
+            6.4e-06,
+            6.1e-06,
+            6.1e-06,
+            6.4e-06,
+            6.1e-06,
+            6.2e-06
+          ],
+          [
+            9.2e-06,
+            9.7e-06,
+            9.1e-06,
+            9.3e-06,
+            8.7e-06,
+            8.5e-06,
+            9e-06,
+            1.01e-05,
+            8.6e-06,
+            8.8e-06,
+            8.8e-06,
+            9.1e-06
+          ]
+        ],
+        "peak_python_bytes": 646,
+        "peak_samples_bytes": [
+          659,
+          659,
+          659,
+          460,
+          460,
+          460,
+          646,
+          646,
+          646
+        ]
+      },
+      "evaluation": {
+        "seconds": 7.3833333333333335e-06,
+        "samples_seconds": [
+          [
+            5.3e-06,
+            5.6e-06,
+            5.4e-06,
+            5e-06,
+            5.8e-06,
+            6.1e-06,
+            6.1e-06,
+            4.9e-06,
+            6e-06,
+            5.2e-06,
+            5.3e-06,
+            5.5e-06
+          ],
+          [
+            8e-06,
+            7.8e-06,
+            7.4e-06,
+            6.9e-06,
+            7.8e-06,
+            7.4e-06,
+            8.2e-06,
+            8.1e-06,
+            7e-06,
+            8.5e-06,
+            8e-06,
+            7.7e-06
+          ],
+          [
+            8.7e-06,
+            9.3e-06,
+            8.6e-06,
+            1e-05,
+            8.8e-06,
+            8.5e-06,
+            1.01e-05,
+            8.7e-06,
+            8.7e-06,
+            8.9e-06,
+            8.7e-06,
+            8.4e-06
+          ]
+        ],
+        "peak_python_bytes": 530,
+        "peak_samples_bytes": [
+          396,
+          396,
+          396,
+          530,
+          530,
+          530,
+          591,
+          591,
+          591
+        ]
+      }
+    }
+  },
+  "status": "ok",
+  "final_source": "optimized",
+  "detail": null
+}

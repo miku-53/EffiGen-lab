@@ -1,0 +1,12 @@
+{
+  "task_id": 1200,
+  "name": "Minimum Absolute Difference",
+  "versions": {
+    "reference": {
+      "passed": false,
+      "error": "incorrect example case 4"
+    }
+  },
+  "status": "reference_failed",
+  "detail": "incorrect example case 4"
+}

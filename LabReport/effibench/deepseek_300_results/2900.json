@@ -1,0 +1,12 @@
+{
+  "task_id": 2900,
+  "name": "Longest Unequal Adjacent Groups Subsequence I",
+  "versions": {
+    "reference": {
+      "passed": false,
+      "error": "incorrect example case 2"
+    }
+  },
+  "status": "reference_failed",
+  "detail": "incorrect example case 2"
+}

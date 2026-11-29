@@ -1,0 +1,4 @@
+{
+  "code": "from typing import List\n\nclass Solution:\n    def canAttendMeetings(self, intervals: List[List[int]]) -> bool:\n        intervals.sort(key=lambda x: x[0])\n        \n        for i in range(1, len(intervals)):\n            if intervals[i][0] < intervals[i - 1][1]:\n                return False\n        \n        return True",
+  "prompt": "\nGiven an array of meeting time `intervals` where `intervals[i] = [starti, endi]`, determine if a person could attend all meetings.\n\n\n \n\n\n**Example 1:**\n\n\n\n```\n**Input:** intervals = [[0,30],[5,10],[15,20]]\n**Output:** false\n\n```\n**Example 2:**\n\n\n\n```\n**Input:** intervals = [[7,10],[2,4]]\n**Output:** true\n\n```\n\n \n\n\n**Constraints:**\n\n\n* `0 <= intervals.length <= 104`\n* `intervals[i].length == 2`\n* `0 <= starti < endi <= 106`\n\n\n\n\nImplement class Solution with signature canAttendMeetings(self, intervals: List[List[int]]). Return complete Python code only."
+}

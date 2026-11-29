@@ -1,0 +1,379 @@
+{
+  "task_id": 2371,
+  "name": "Minimize Maximum Value in a Grid",
+  "versions": {
+    "reference": {
+      "passed": true,
+      "checked": 102,
+      "sha256": "1e406190de112ae92f9939411f2089d63c033ee215f4b08152f93cd4bbfb06a5",
+      "selection": {
+        "seconds": 4.4326666666666664e-05,
+        "samples_seconds": [
+          [
+            5.07e-05,
+            4.76e-05,
+            4.76e-05,
+            4.91e-05,
+            4.64e-05,
+            4.8e-05,
+            4.72e-05,
+            4.78e-05,
+            4.69e-05,
+            4.57e-05,
+            4.79e-05,
+            4.66e-05
+          ],
+          [
+            4.4e-05,
+            4.43e-05,
+            4.22e-05,
+            4.4e-05,
+            4.38e-05,
+            4.35e-05,
+            4.42e-05,
+            4.52e-05,
+            4.46e-05,
+            4.45e-05,
+            4.18e-05,
+            4.48e-05
+          ],
+          [
+            3.93e-05,
+            4.11e-05,
+            4.06e-05,
+            3.89e-05,
+            4.12e-05,
+            3.89e-05,
+            4.05e-05,
+            4.98e-05,
+            4.05e-05,
+            4.17e-05,
+            4.19e-05,
+            4.91e-05
+          ]
+        ],
+        "peak_python_bytes": 9568,
+        "peak_samples_bytes": [
+          10472,
+          10472,
+          10472,
+          9568,
+          9568,
+          9568,
+          8728,
+          8728,
+          8728
+        ]
+      },
+      "evaluation": {
+        "seconds": 4.2313333333333334e-05,
+        "samples_seconds": [
+          [
+            4.52e-05,
+            4.52e-05,
+            4.16e-05,
+            4.53e-05,
+            4.31e-05,
+            4.56e-05,
+            4.36e-05,
+            4.4e-05,
+            4.33e-05,
+            4.42e-05,
+            4.48e-05,
+            4.16e-05
+          ],
+          [
+            4.45e-05,
+            4.18e-05,
+            4.42e-05,
+            4.37e-05,
+            4.27e-05,
+            4.8e-05,
+            4.49e-05,
+            4.37e-05,
+            4.41e-05,
+            4.39e-05,
+            4.21e-05,
+            4.31e-05
+          ],
+          [
+            4.01e-05,
+            3.91e-05,
+            4.05e-05,
+            3.88e-05,
+            4e-05,
+            3.99e-05,
+            3.91e-05,
+            3.86e-05,
+            3.97e-05,
+            3.85e-05,
+            3.83e-05,
+            3.84e-05
+          ]
+        ],
+        "peak_python_bytes": 9448,
+        "peak_samples_bytes": [
+          9584,
+          9584,
+          9584,
+          9448,
+          9448,
+          9448,
+          8408,
+          8408,
+          8408
+        ]
+      }
+    },
+    "baseline": {
+      "passed": true,
+      "checked": 102,
+      "sha256": "5114730851687544bccb48c13e1c996c7cdffc6beb1d447015800c01d6fdf159",
+      "selection": {
+        "seconds": 4.2743333333333335e-05,
+        "samples_seconds": [
+          [
+            5.04e-05,
+            4.81e-05,
+            4.75e-05,
+            4.51e-05,
+            4.77e-05,
+            4.77e-05,
+            4.57e-05,
+            4.66e-05,
+            4.49e-05,
+            4.53e-05,
+            4.79e-05,
+            4.52e-05
+          ],
+          [
+            4.38e-05,
+            4.1e-05,
+            4.32e-05,
+            4.26e-05,
+            4.21e-05,
+            4.21e-05,
+            4.07e-05,
+            4.19e-05,
+            4.48e-05,
+            4.04e-05,
+            4.41e-05,
+            4.12e-05
+          ],
+          [
+            4.06e-05,
+            3.98e-05,
+            3.74e-05,
+            3.9e-05,
+            3.93e-05,
+            3.97e-05,
+            4.01e-05,
+            3.92e-05,
+            3.88e-05,
+            3.77e-05,
+            3.88e-05,
+            4.04e-05
+          ]
+        ],
+        "peak_python_bytes": 9416,
+        "peak_samples_bytes": [
+          10320,
+          10320,
+          10320,
+          9416,
+          9416,
+          9416,
+          8576,
+          8576,
+          8576
+        ]
+      },
+      "evaluation": {
+        "seconds": 4.182e-05,
+        "samples_seconds": [
+          [
+            4.38e-05,
+            4.44e-05,
+            4.25e-05,
+            4.29e-05,
+            4.11e-05,
+            4.55e-05,
+            4.27e-05,
+            4.22e-05,
+            4.39e-05,
+            4.08e-05,
+            4.38e-05,
+            4.36e-05
+          ],
+          [
+            4.21e-05,
+            4.31e-05,
+            4.57e-05,
+            4.46e-05,
+            4.2e-05,
+            4.19e-05,
+            4.31e-05,
+            4.2e-05,
+            4.41e-05,
+            5.24e-05,
+            4.34e-05,
+            4.22e-05
+          ],
+          [
+            3.69e-05,
+            3.85e-05,
+            4.64e-05,
+            3.72e-05,
+            3.89e-05,
+            3.68e-05,
+            3.93e-05,
+            3.77e-05,
+            4.57e-05,
+            4.02e-05,
+            3.81e-05,
+            3.89e-05
+          ]
+        ],
+        "peak_python_bytes": 9304,
+        "peak_samples_bytes": [
+          9432,
+          9432,
+          9432,
+          9304,
+          9304,
+          9304,
+          8256,
+          8256,
+          8256
+        ]
+      },
+      "feedback": "EffiLearner-style execution feedback for the supplied representative input.\nApproximate TIME hotspots (untraced benchmark is reported separately):\n  line 17: 0.000074 s, 110 hits | value = max(row_max[r], col_max[c]) + 1\n  line 9: 0.000060 s, 110 hits | cells.append((grid[r][c], r, c))\n  line 19: 0.000059 s, 110 hits | row_max[r] = value\nApproximate MEMORY hotspots (positive net Python allocation between line events):\n  line 12: 1836 bytes, 12 hits | ans = [[0] * n for _ in range(m)]\n  line 9: 360 bytes, 110 hits | cells.append((grid[r][c], r, c))\n  line 5: 192 bytes, 1 hits | m, n = len(grid), len(grid[0])\nDiagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.\nFunction-level cProfile:\n         226 function calls in 0.000 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.000    0.000 <candidate>:4(minScore)\n      110    0.000    0.000    0.000    0.000 {built-in method builtins.max}\n        1    0.000    0.000    0.000    0.000 {method 'sort' of 'list' objects}\n      110    0.000    0.000    0.000    0.000 {method 'append' of 'list' objects}\n        1    0.000    0.000    0.000    0.000 <candidate>:12(<listcomp>)\n        2    0.000    0.000    0.000    0.000 {built-in method builtins.len}\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n\n\n\nPreserve the public method signature and behavior, including in-place mutations. Optimize the bottleneck and explain time/memory tradeoffs. Return the complete Solution class."
+    },
+    "optimized": {
+      "passed": true,
+      "checked": 102,
+      "sha256": "91914e2e2d702fe1a687c81f78417ae6b4cd8eed2557f5da9a57a12ede0daf22",
+      "selection": {
+        "seconds": 4.355666666666666e-05,
+        "samples_seconds": [
+          [
+            4.92e-05,
+            4.99e-05,
+            4.55e-05,
+            4.35e-05,
+            4.5e-05,
+            4.74e-05,
+            4.38e-05,
+            4.52e-05,
+            4.37e-05,
+            4.42e-05,
+            4.38e-05,
+            4.61e-05
+          ],
+          [
+            4.13e-05,
+            4.85e-05,
+            4.45e-05,
+            6.22e-05,
+            0.0001126,
+            4.42e-05,
+            5.11e-05,
+            4.14e-05,
+            4.82e-05,
+            5.44e-05,
+            4.02e-05,
+            4.14e-05
+          ],
+          [
+            3.71e-05,
+            4.32e-05,
+            3.97e-05,
+            3.61e-05,
+            3.8e-05,
+            3.83e-05,
+            3.56e-05,
+            3.83e-05,
+            3.61e-05,
+            3.77e-05,
+            3.87e-05,
+            3.53e-05
+          ]
+        ],
+        "peak_python_bytes": 6240,
+        "peak_samples_bytes": [
+          6792,
+          6792,
+          6792,
+          6240,
+          6240,
+          6240,
+          5688,
+          5688,
+          5688
+        ]
+      },
+      "evaluation": {
+        "seconds": 4.0096666666666665e-05,
+        "samples_seconds": [
+          [
+            3.87e-05,
+            3.81e-05,
+            4.39e-05,
+            4.14e-05,
+            4.76e-05,
+            4.15e-05,
+            3.95e-05,
+            4.24e-05,
+            4.2e-05,
+            3.93e-05,
+            4.03e-05,
+            3.85e-05
+          ],
+          [
+            4.13e-05,
+            4.46e-05,
+            3.8e-05,
+            4.46e-05,
+            4.72e-05,
+            4.12e-05,
+            4.66e-05,
+            4.54e-05,
+            3.92e-05,
+            4.54e-05,
+            4.03e-05,
+            4.12e-05
+          ],
+          [
+            4.6e-05,
+            4.29e-05,
+            4.03e-05,
+            3.52e-05,
+            3.51e-05,
+            3.53e-05,
+            3.37e-05,
+            3.62e-05,
+            3.33e-05,
+            3.55e-05,
+            3.76e-05,
+            3.38e-05
+          ]
+        ],
+        "peak_python_bytes": 6128,
+        "peak_samples_bytes": [
+          6192,
+          6192,
+          6192,
+          6128,
+          6128,
+          6128,
+          5464,
+          5464,
+          5464
+        ]
+      }
+    }
+  },
+  "status": "ok",
+  "final_source": "baseline",
+  "detail": null
+}

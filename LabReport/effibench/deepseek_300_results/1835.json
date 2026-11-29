@@ -1,0 +1,12 @@
+{
+  "task_id": 1835,
+  "name": "Find XOR Sum of All Pairs Bitwise AND",
+  "versions": {
+    "reference": {
+      "passed": false,
+      "error": "NameError: name 'xor' is not defined"
+    }
+  },
+  "status": "reference_failed",
+  "detail": "NameError: name 'xor' is not defined"
+}

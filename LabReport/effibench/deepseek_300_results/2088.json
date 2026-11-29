@@ -1,0 +1,379 @@
+{
+  "task_id": 2088,
+  "name": "Count Fertile Pyramids in a Land",
+  "versions": {
+    "reference": {
+      "passed": true,
+      "checked": 103,
+      "sha256": "1562adfe56c29285de85a73339b2cf50d735cf17efa28f02263a219f71bfc7a3",
+      "selection": {
+        "seconds": 0.00012312333333333334,
+        "samples_seconds": [
+          [
+            0.0001363,
+            0.0001347,
+            0.0001343,
+            0.0001325,
+            0.0001318,
+            0.0001323,
+            0.0001319,
+            0.0001323,
+            0.0001347,
+            0.0001341,
+            0.0001339,
+            0.0001344
+          ],
+          [
+            0.0001239,
+            0.0001262,
+            0.0001271,
+            0.000125,
+            0.0001264,
+            0.0001254,
+            0.000125,
+            0.0001262,
+            0.0001273,
+            0.0001336,
+            0.0001238,
+            0.0001243
+          ],
+          [
+            0.0001094,
+            0.0001085,
+            0.0001111,
+            0.0001101,
+            0.0001102,
+            0.0001106,
+            0.0001113,
+            0.0001108,
+            0.0001099,
+            0.0001094,
+            0.000109,
+            0.0001114
+          ]
+        ],
+        "peak_python_bytes": 4688,
+        "peak_samples_bytes": [
+          4744,
+          4744,
+          4744,
+          4688,
+          4688,
+          4688,
+          3976,
+          3976,
+          3976
+        ]
+      },
+      "evaluation": {
+        "seconds": 0.00011598666666666667,
+        "samples_seconds": [
+          [
+            0.000131,
+            0.0001298,
+            0.0001307,
+            0.0001304,
+            0.00013,
+            0.0001308,
+            0.0001304,
+            0.0001297,
+            0.0001318,
+            0.0001299,
+            0.0001312,
+            0.0001436
+          ],
+          [
+            0.0001138,
+            0.0001115,
+            0.0001172,
+            0.0001118,
+            0.0001123,
+            0.0001154,
+            0.0001142,
+            0.0001129,
+            0.0001143,
+            0.0001142,
+            0.000113,
+            0.0001135
+          ],
+          [
+            0.0001032,
+            0.0001032,
+            0.0001039,
+            0.0001021,
+            0.0001014,
+            0.0001034,
+            0.0001126,
+            0.000104,
+            0.0001016,
+            0.0001026,
+            0.0001016,
+            0.0001164
+          ]
+        ],
+        "peak_python_bytes": 3976,
+        "peak_samples_bytes": [
+          4688,
+          4688,
+          4688,
+          3976,
+          3976,
+          3976,
+          3760,
+          3760,
+          3760
+        ]
+      }
+    },
+    "baseline": {
+      "passed": true,
+      "checked": 103,
+      "sha256": "df12431432f5eb123e9cd02a0814711ca24871849e80b9b4432b9839305e4722",
+      "selection": {
+        "seconds": 0.00014669333333333333,
+        "samples_seconds": [
+          [
+            0.000161,
+            0.0001601,
+            0.0001597,
+            0.0001685,
+            0.0001585,
+            0.0001604,
+            0.0001591,
+            0.0001612,
+            0.0001599,
+            0.0001593,
+            0.0001588,
+            0.0001607
+          ],
+          [
+            0.0001484,
+            0.0001453,
+            0.0001481,
+            0.0001473,
+            0.000146,
+            0.000165,
+            0.0001466,
+            0.0001554,
+            0.0001453,
+            0.0001474,
+            0.0001471,
+            0.0001466
+          ],
+          [
+            0.0001326,
+            0.0001341,
+            0.000131,
+            0.0001343,
+            0.0001324,
+            0.0001311,
+            0.0001319,
+            0.0001323,
+            0.0001308,
+            0.0001344,
+            0.0001319,
+            0.0001282
+          ]
+        ],
+        "peak_python_bytes": 5424,
+        "peak_samples_bytes": [
+          5488,
+          5488,
+          5488,
+          5424,
+          5424,
+          5424,
+          4688,
+          4688,
+          4688
+        ]
+      },
+      "evaluation": {
+        "seconds": 0.00013803666666666666,
+        "samples_seconds": [
+          [
+            0.0001548,
+            0.0001565,
+            0.0001518,
+            0.000153,
+            0.0001625,
+            0.0001544,
+            0.0001561,
+            0.0001566,
+            0.0001538,
+            0.0001536,
+            0.0001568,
+            0.0001558
+          ],
+          [
+            0.0001382,
+            0.0001393,
+            0.0001369,
+            0.0001366,
+            0.000138,
+            0.0001349,
+            0.0001375,
+            0.0001393,
+            0.0001371,
+            0.0001355,
+            0.0001383,
+            0.0001363
+          ],
+          [
+            0.0001204,
+            0.0001232,
+            0.0001203,
+            0.0001188,
+            0.0001224,
+            0.0001194,
+            0.0001216,
+            0.0001229,
+            0.0001216,
+            0.0001232,
+            0.0001225,
+            0.0001217
+          ]
+        ],
+        "peak_python_bytes": 4688,
+        "peak_samples_bytes": [
+          5424,
+          5424,
+          5424,
+          4688,
+          4688,
+          4688,
+          4464,
+          4464,
+          4464
+        ]
+      },
+      "feedback": "EffiLearner-style execution feedback for the supplied representative input.\nApproximate TIME hotspots (untraced benchmark is reported separately):\n  line 27: 0.003976 s, 1 hits | return count_down(grid) + count_down(grid[::-1])\n  line 12: 0.000330 s, 800 hits | if mat[i][j] == 0:\n  line 11: 0.000287 s, 840 hits | for j in range(n):\nApproximate MEMORY hotspots (positive net Python allocation between line events):\n  line 7: 12460 bytes, 44 hits | dp = [[0] * n for _ in range(m)]\n  line 27: 4496 bytes, 1 hits | return count_down(grid) + count_down(grid[::-1])\n  line 5: 472 bytes, 1 hits | def count_down(mat: List[List[int]]) -> int:\nDiagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.\nFunction-level cProfile:\n         400 function calls in 0.000 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.000    0.000 <candidate>:4(countPyramids)\n        2    0.000    0.000    0.000    0.000 <candidate>:5(count_down)\n      386    0.000    0.000    0.000    0.000 {built-in method builtins.min}\n        2    0.000    0.000    0.000    0.000 typing.py:373(inner)\n        2    0.000    0.000    0.000    0.000 <candidate>:7(<listcomp>)\n        1    0.000    0.000    0.000    0.000 typing.py:1394(__hash__)\n        4    0.000    0.000    0.000    0.000 {built-in method builtins.len}\n        1    0.000    0.000    0.000    0.000 {built-in method builtins.hash}\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n\n\n\nPreserve the public method signature and behavior, including in-place mutations. Optimize the bottleneck and explain time/memory tradeoffs. Return the complete Solution class."
+    },
+    "optimized": {
+      "passed": true,
+      "checked": 103,
+      "sha256": "8e6951948f86d125a479092dd6e5e438dada1e995360a550fb1854b84b091ecf",
+      "selection": {
+        "seconds": 7.716e-05,
+        "samples_seconds": [
+          [
+            8.53e-05,
+            8.53e-05,
+            8.56e-05,
+            8.2e-05,
+            8.15e-05,
+            8.96e-05,
+            7.95e-05,
+            8.14e-05,
+            8e-05,
+            8.39e-05,
+            8.4e-05,
+            8.6e-05
+          ],
+          [
+            7.99e-05,
+            7.83e-05,
+            7.89e-05,
+            7.88e-05,
+            7.65e-05,
+            7.87e-05,
+            7.5e-05,
+            7.83e-05,
+            7.8e-05,
+            7.66e-05,
+            7.72e-05,
+            7.49e-05
+          ],
+          [
+            7.2e-05,
+            6.84e-05,
+            6.65e-05,
+            7.15e-05,
+            7.12e-05,
+            6.98e-05,
+            7.1e-05,
+            7.12e-05,
+            6.89e-05,
+            6.94e-05,
+            7.92e-05,
+            7.01e-05
+          ]
+        ],
+        "peak_python_bytes": 816,
+        "peak_samples_bytes": [
+          792,
+          792,
+          792,
+          816,
+          816,
+          816,
+          816,
+          816,
+          816
+        ]
+      },
+      "evaluation": {
+        "seconds": 7.279333333333334e-05,
+        "samples_seconds": [
+          [
+            8.11e-05,
+            7.99e-05,
+            8.06e-05,
+            7.9e-05,
+            7.92e-05,
+            8.03e-05,
+            8.76e-05,
+            7.84e-05,
+            7.91e-05,
+            7.72e-05,
+            8.23e-05,
+            8.75e-05
+          ],
+          [
+            7.65e-05,
+            7.29e-05,
+            7.01e-05,
+            7.55e-05,
+            7.52e-05,
+            7.34e-05,
+            7.34e-05,
+            7.4e-05,
+            7.34e-05,
+            7.49e-05,
+            7.16e-05,
+            7.22e-05
+          ],
+          [
+            6.39e-05,
+            6.32e-05,
+            6.12e-05,
+            6.55e-05,
+            6.58e-05,
+            6.43e-05,
+            6.42e-05,
+            6.16e-05,
+            6.46e-05,
+            6.51e-05,
+            6.31e-05,
+            6.44e-05
+          ]
+        ],
+        "peak_python_bytes": 816,
+        "peak_samples_bytes": [
+          816,
+          816,
+          816,
+          816,
+          816,
+          816,
+          816,
+          816,
+          816
+        ]
+      }
+    }
+  },
+  "status": "ok",
+  "final_source": "optimized",
+  "detail": null
+}

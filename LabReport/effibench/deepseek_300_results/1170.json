@@ -1,0 +1,12 @@
+{
+  "task_id": 1170,
+  "name": "Compare Strings by Frequency of the Smallest Character",
+  "versions": {
+    "reference": {
+      "passed": false,
+      "error": "NameError: name 'ascii_lowercase' is not defined"
+    }
+  },
+  "status": "reference_failed",
+  "detail": "NameError: name 'ascii_lowercase' is not defined"
+}

@@ -1,0 +1,379 @@
+{
+  "task_id": 781,
+  "name": "Rabbits in Forest",
+  "versions": {
+    "reference": {
+      "passed": true,
+      "checked": 102,
+      "sha256": "3b8e12135656bee43fec888358fe89001e9b50b98ca768699146ddcf94884724",
+      "selection": {
+        "seconds": 0.00011744333333333333,
+        "samples_seconds": [
+          [
+            0.0001293,
+            0.0001255,
+            0.0001207,
+            0.000122,
+            0.0001208,
+            0.0001197,
+            0.000119,
+            0.0001315,
+            0.0001203,
+            0.0001171,
+            0.0001182,
+            0.0001196
+          ],
+          [
+            0.0001149,
+            0.0001168,
+            0.0001152,
+            0.0001128,
+            0.0001155,
+            0.0001116,
+            0.0001169,
+            0.0001194,
+            0.0001151,
+            0.0001263,
+            0.0001143,
+            0.0001144
+          ],
+          [
+            0.0001134,
+            0.0001171,
+            0.0001158,
+            0.0001137,
+            0.0001134,
+            0.0001163,
+            0.0001229,
+            0.0001143,
+            0.0001128,
+            0.0001132,
+            0.0001128,
+            0.0001292
+          ]
+        ],
+        "peak_python_bytes": 39184,
+        "peak_samples_bytes": [
+          38896,
+          38896,
+          38896,
+          39248,
+          39248,
+          39248,
+          39184,
+          39184,
+          39184
+        ]
+      },
+      "evaluation": {
+        "seconds": 0.00011553,
+        "samples_seconds": [
+          [
+            0.0001193,
+            0.000118,
+            0.0001147,
+            0.000117,
+            0.0001138,
+            0.0001173,
+            0.0001163,
+            0.0001255,
+            0.000119,
+            0.0001183,
+            0.0001167,
+            0.0001148
+          ],
+          [
+            0.0001118,
+            0.0001145,
+            0.0001125,
+            0.0001132,
+            0.0001134,
+            0.0001122,
+            0.0001091,
+            0.0001123,
+            0.0001152,
+            0.0001147,
+            0.0001177,
+            0.0001145
+          ],
+          [
+            0.0001128,
+            0.0001273,
+            0.0001183,
+            0.0001184,
+            0.000114,
+            0.0001129,
+            0.0001153,
+            0.0001148,
+            0.0001161,
+            0.0001178,
+            0.0001152,
+            0.0001174
+          ]
+        ],
+        "peak_python_bytes": 38864,
+        "peak_samples_bytes": [
+          39248,
+          39248,
+          39248,
+          38864,
+          38864,
+          38864,
+          38768,
+          38768,
+          38768
+        ]
+      }
+    },
+    "baseline": {
+      "passed": true,
+      "checked": 102,
+      "sha256": "f91050f7fc3de242d0079b18dbca090866e0d2360e323cbd13813ab8a3f3777a",
+      "selection": {
+        "seconds": 0.00010923000000000001,
+        "samples_seconds": [
+          [
+            0.0001202,
+            0.0001159,
+            0.0001121,
+            0.0001112,
+            0.0001125,
+            0.0001132,
+            0.0001121,
+            0.0001112,
+            0.000112,
+            0.0001142,
+            0.0001115,
+            0.0001104
+          ],
+          [
+            0.0001079,
+            0.0001086,
+            0.0001064,
+            0.0001098,
+            0.000107,
+            0.0001066,
+            0.0001089,
+            0.0001116,
+            0.0001172,
+            0.0001084,
+            0.0001082,
+            0.000107
+          ],
+          [
+            0.000108,
+            0.0001044,
+            0.000106,
+            0.000107,
+            0.0001062,
+            0.0001037,
+            0.0001082,
+            0.0001096,
+            0.000107,
+            0.0001045,
+            0.0001067,
+            0.000109
+          ]
+        ],
+        "peak_python_bytes": 28176,
+        "peak_samples_bytes": [
+          28176,
+          28176,
+          28176,
+          28176,
+          28176,
+          28176,
+          28176,
+          28176,
+          28176
+        ]
+      },
+      "evaluation": {
+        "seconds": 0.00010903,
+        "samples_seconds": [
+          [
+            0.0001091,
+            0.0001096,
+            0.0001101,
+            0.0001115,
+            0.0001124,
+            0.0001098,
+            0.000109,
+            0.000113,
+            0.0001104,
+            0.0001116,
+            0.000111,
+            0.0001094
+          ],
+          [
+            0.0001144,
+            0.0001087,
+            0.0001052,
+            0.0001115,
+            0.0001088,
+            0.0001077,
+            0.0001154,
+            0.000106,
+            0.0001069,
+            0.0001103,
+            0.0001066,
+            0.0001052
+          ],
+          [
+            0.0001088,
+            0.000108,
+            0.0001079,
+            0.0001061,
+            0.0001063,
+            0.0001078,
+            0.0001062,
+            0.0001085,
+            0.0001088,
+            0.0001093,
+            0.0001084,
+            0.0001092
+          ]
+        ],
+        "peak_python_bytes": 28176,
+        "peak_samples_bytes": [
+          28176,
+          28176,
+          28176,
+          28176,
+          28176,
+          28176,
+          28176,
+          28176,
+          28176
+        ]
+      },
+      "feedback": "EffiLearner-style execution feedback for the supplied representative input.\nApproximate TIME hotspots (untraced benchmark is reported separately):\n  line 11: 0.000260 s, 621 hits | groups = (freq + group_size - 1) // group_size\n  line 12: 0.000252 s, 621 hits | total += groups * group_size\n  line 9: 0.000245 s, 622 hits | for answer, freq in counts.items():\nApproximate MEMORY hotspots (positive net Python allocation between line events):\n  line 6: 18920 bytes, 1 hits | counts = Counter(answers)\n  line 9: 40 bytes, 622 hits | for answer, freq in counts.items():\n  line 7: 0 bytes, 1 hits | total = 0\nDiagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.\nFunction-level cProfile:\n         9 function calls in 0.000 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.000    0.000 <candidate>:5(numRabbits)\n        1    0.000    0.000    0.000    0.000 __init__.py:587(__init__)\n        1    0.000    0.000    0.000    0.000 __init__.py:660(update)\n        1    0.000    0.000    0.000    0.000 {built-in method _collections._count_elements}\n        1    0.000    0.000    0.000    0.000 {built-in method builtins.isinstance}\n        1    0.000    0.000    0.000    0.000 <frozen abc>:117(__instancecheck__)\n        1    0.000    0.000    0.000    0.000 {built-in method _abc._abc_instancecheck}\n        1    0.000    0.000    0.000    0.000 {method 'items' of 'dict' objects}\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n\n\n\nPreserve the public method signature and behavior, including in-place mutations. Optimize the bottleneck and explain time/memory tradeoffs. Return the complete Solution class."
+    },
+    "optimized": {
+      "passed": true,
+      "checked": 102,
+      "sha256": "3beae2dd91282ba50b2a5b9a15915c61e066d477000eb7c7eda30c1ddf7f6ab2",
+      "selection": {
+        "seconds": 7.472333333333333e-05,
+        "samples_seconds": [
+          [
+            7.97e-05,
+            7.72e-05,
+            7.83e-05,
+            7.59e-05,
+            7.65e-05,
+            8.56e-05,
+            7.65e-05,
+            7.82e-05,
+            7.73e-05,
+            7.71e-05,
+            7.75e-05,
+            7.79e-05
+          ],
+          [
+            7.42e-05,
+            7.36e-05,
+            7.13e-05,
+            7.48e-05,
+            7.41e-05,
+            7.36e-05,
+            7.19e-05,
+            7.41e-05,
+            8.57e-05,
+            7.45e-05,
+            7.24e-05,
+            7.3e-05
+          ],
+          [
+            7.33e-05,
+            7.25e-05,
+            7.05e-05,
+            7.34e-05,
+            7.17e-05,
+            7.19e-05,
+            8.07e-05,
+            7.1e-05,
+            7.27e-05,
+            7.15e-05,
+            8.02e-05,
+            7.11e-05
+          ]
+        ],
+        "peak_python_bytes": 14016,
+        "peak_samples_bytes": [
+          14144,
+          14144,
+          14144,
+          13760,
+          13760,
+          13760,
+          14016,
+          14016,
+          14016
+        ]
+      },
+      "evaluation": {
+        "seconds": 7.08e-05,
+        "samples_seconds": [
+          [
+            7.34e-05,
+            7.24e-05,
+            7.17e-05,
+            7.89e-05,
+            7.22e-05,
+            7.24e-05,
+            7.43e-05,
+            7.27e-05,
+            7.29e-05,
+            7.11e-05,
+            8.89e-05,
+            7.38e-05
+          ],
+          [
+            6.91e-05,
+            6.99e-05,
+            6.91e-05,
+            6.86e-05,
+            6.77e-05,
+            6.77e-05,
+            6.86e-05,
+            7.05e-05,
+            7.02e-05,
+            6.92e-05,
+            6.7e-05,
+            6.96e-05
+          ],
+          [
+            7.05e-05,
+            7e-05,
+            7.19e-05,
+            6.86e-05,
+            6.9e-05,
+            6.89e-05,
+            7.27e-05,
+            7.1e-05,
+            6.99e-05,
+            6.79e-05,
+            6.97e-05,
+            7.01e-05
+          ]
+        ],
+        "peak_python_bytes": 13888,
+        "peak_samples_bytes": [
+          14208,
+          14208,
+          14208,
+          13824,
+          13824,
+          13824,
+          13888,
+          13888,
+          13888
+        ]
+      }
+    }
+  },
+  "status": "ok",
+  "final_source": "optimized",
+  "detail": null
+}

@@ -1,0 +1,135 @@
+{
+  "task_id": 1293,
+  "name": "Shortest Path in a Grid with Obstacles Elimination",
+  "versions": {
+    "reference": {
+      "passed": true,
+      "checked": 102,
+      "sha256": "b2e28ac9648132accc0de1cbaddb448da03059583d70db88769c4e2ecc65220b",
+      "selection": {
+        "seconds": 1.5466666666666668e-06,
+        "samples_seconds": [
+          [
+            3e-06,
+            1.7e-06,
+            1.4e-06,
+            1.8e-06,
+            1.5e-06,
+            1.2e-06,
+            1.2e-06,
+            1.4e-06,
+            1.3e-06,
+            1.3e-06,
+            1.3e-06,
+            1.4e-06
+          ],
+          [
+            2.3e-06,
+            2.1e-06,
+            1.6e-06,
+            2.1e-06,
+            1.5e-06,
+            1.5e-06,
+            1.4e-06,
+            1.5e-06,
+            1.3e-06,
+            1.8e-06,
+            2.5e-06,
+            1.7e-06
+          ],
+          [
+            1.7e-06,
+            1.9e-06,
+            1.9e-06,
+            1.4e-06,
+            1.5e-06,
+            1.3e-06,
+            1.5e-06,
+            1.4e-06,
+            1.3e-06,
+            1.3e-06,
+            1.2e-06,
+            1.3e-06
+          ]
+        ],
+        "peak_python_bytes": 0,
+        "peak_samples_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "evaluation": {
+        "seconds": 1.32e-06,
+        "samples_seconds": [
+          [
+            1.4e-06,
+            1.7e-06,
+            1.2e-06,
+            1.3e-06,
+            1.3e-06,
+            1.2e-06,
+            1.3e-06,
+            1.2e-06,
+            1.3e-06,
+            1.3e-06,
+            1.1e-06,
+            1.2e-06
+          ],
+          [
+            1.4e-06,
+            1.3e-06,
+            1.5e-06,
+            1.6e-06,
+            1.2e-06,
+            1.3e-06,
+            1.3e-06,
+            1.2e-06,
+            1.1e-06,
+            1.3e-06,
+            1.4e-06,
+            1.3e-06
+          ],
+          [
+            1.6e-06,
+            1.4e-06,
+            1.3e-06,
+            1.4e-06,
+            1.2e-06,
+            1.5e-06,
+            1.3e-06,
+            1.3e-06,
+            1.5e-06,
+            1.2e-06,
+            1.4e-06,
+            1.4e-06
+          ]
+        ],
+        "peak_python_bytes": 0,
+        "peak_samples_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "baseline": {
+      "passed": false,
+      "error": "incorrect official case 78"
+    }
+  },
+  "status": "baseline_failed",
+  "detail": "incorrect official case 78"
+}

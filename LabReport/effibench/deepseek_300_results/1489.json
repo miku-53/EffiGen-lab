@@ -1,0 +1,12 @@
+{
+  "task_id": 1489,
+  "name": "Find Critical and Pseudo",
+  "versions": {
+    "reference": {
+      "passed": false,
+      "error": "incorrect official case 2"
+    }
+  },
+  "status": "reference_failed",
+  "detail": "incorrect official case 2"
+}
