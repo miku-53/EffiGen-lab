@@ -58,7 +58,7 @@ N_CORRECT = 3          # 正确性用几个用例
 N_PERF = 3             # 性能 / 最慢用例用几个大输入
 
 # 题单写死，保证可复现；按组长要求跑前 30 题
-TASK_IDS = [f"HumanEval/{i}" for i in range(30)]
+TASK_IDS = [f"HumanEval/{i}" for i in range(164)]
 
 # ================= 2. 读取 .env 与 API 配置 =================
 def _load_env():
