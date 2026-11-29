@@ -82,22 +82,17 @@ def memory(function,cases):
     return {'peak_python_bytes':statistics.median(peaks),'peak_samples_bytes':peaks}
 
 def main(request):
-    tasks=json.loads(Path(request.get('dataset', BASE/'dataset_20.json')).read_text(encoding='utf-8'))
+    tasks=json.loads((BASE/'dataset_20.json').read_text(encoding='utf-8'))
     task=next(t for t in tasks if t['problem_idx']==request['task'])
     method=next(n.name for n in ast.walk(ast.parse(task['canonical_solution'])) if isinstance(n,ast.FunctionDef))
     if request['mode']=='profile':
-        code=request.get('codes', {}).get('baseline')
-        if code is None:
-            code=(BASE/'baseline'/f"{task['problem_idx']}.py").read_text(encoding='utf-8-sig')
+        code=(BASE/'baseline'/f"{task['problem_idx']}.py").read_text(encoding='utf-8-sig')
         result=line_feedback(code,method,make_case(task['problem_idx'],20261128,'profile'),return_profile=True)
         result.update(task_id=task['problem_idx'],profile_seed=20261128,profile_scale='profile',profile_args_repr=repr(make_case(task['problem_idx'],20261128,'profile')),baseline_sha256=hashlib.sha256(code.encode()).hexdigest())
         return {'profile':result,'prompt':task['markdown_description']+'\n\nOPEN EXAMPLES (raw dataset; audited corrections are recorded separately):\n'+task['small_test_cases']+'\n\nPROFILE INPUT:\n'+result['profile_args_repr']+'\n\nINITIAL CODE:\n'+code+'\n\n'+render_feedback(result)}
     codes={'canonical':task['canonical_solution']}
-    if 'codes' in request:
-        codes.update(request['codes'])
-    else:
-        for version in request.get('versions',['baseline','optimized']):
-            codes[version]=(BASE/version/f"{task['problem_idx']}.py").read_text(encoding='utf-8-sig')
+    for version in request.get('versions',['baseline','optimized']):
+        codes[version]=(BASE/version/f"{task['problem_idx']}.py").read_text(encoding='utf-8-sig')
     seed=request.get('seed',20261201)
     cases=[make_case(task['problem_idx'],seed+j,'large') for j in range(3)]
     # Holdout cases use disjoint seeds and small sizes; expected values from canonical.
@@ -105,12 +100,8 @@ def main(request):
     functions={}
     results={}
     for version,code in codes.items():
-        try:
-            scope=namespace(code,f'<{version} {task["problem_idx"]}>')
-            functions[version]=getattr(scope['Solution'](),method)
-        except Exception as exc:
-            results[version]={'passed':False,'error':f'{type(exc).__name__}: {exc}'}
-            continue
+        scope=namespace(code,f'<{version} {task["problem_idx"]}>')
+        functions[version]=getattr(scope['Solution'](),method)
         raw=official(scope,task)
         corrected=dict(task)
         for correction in json.loads((BASE/'test_corrections.json').read_text(encoding='utf-8-sig')):
@@ -119,8 +110,6 @@ def main(request):
                 if correction['old'] not in corrected[key]:raise ValueError('Correction no longer matches source dataset')
                 corrected[key]=corrected[key].replace(correction['old'],correction['new'])
         results[version]={'raw_official':raw,'official':official(scope,corrected),'code_sha256':hashlib.sha256(code.encode()).hexdigest()}
-    if 'canonical' not in functions:
-        return {'task_id':task['problem_idx'],'name':task['task_name'],'versions':results,'error':'canonical failed to load'}
     oracle=functions['canonical']
     answers=[outcome(oracle,c,task['problem_idx']) for c in validation]
     for version,function in functions.items():

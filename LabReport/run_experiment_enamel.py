@@ -2,7 +2,7 @@
 PerfCodeGen 复现（ENAMEL 数据集版）
 
 用 ENAMEL（ICLR 2025，github.com/q-rz/enamel）替代 HumanEval，核心改动：
-1. 加速比分子从 HumanEval 的 canonical_solution 换成 ENAMEL 的 reference_solution（专家高效解）；
+1. 加速比分母从 HumanEval 的 canonical_solution 换成 ENAMEL 的 reference_solution（专家高效解）；
 2. 测试用例从 HumanEval 的微秒级 assert 换成 ENAMEL 的 input_generator 生成的大输入，
    让「最耗时用例」反馈从噪声变成有意义的性能热点。
 
@@ -23,29 +23,28 @@ ENAMEL 每题字段（dataset/enamel.csv）：
 只用它的数据集 + datautils（输入生成器的辅助函数），跑自己的 subprocess 计时，Windows 可用。
 """
 
-import argparse
+import base64
 import csv
 import json
 import os
+import pickle
 import re
-import reprlib
+import subprocess
+import sys
+import tempfile
 import time
 import importlib.util
-from statistics import mean
-
-from deepseek_api import client as _get_client, complete as call_llm, extract_code, model_settings
-from optimization.measurement import measure, reference
+from openai import OpenAI
 
 # ================= 1. 路径与统一协议 =================
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 ENAMEL_DIR = os.path.join(SCRIPT_DIR, "enamel")
 DATASET_FILE = os.path.join(ENAMEL_DIR, "enamel.csv")
-RESULT_DIR = os.path.join(SCRIPT_DIR, "enamel_deepseek_results")
-RESULT_CSV = os.path.join(RESULT_DIR, "experiment_results_enamel.csv")
-SOLUTIONS_DIR = os.path.join(RESULT_DIR, "solutions_enamel")
+RESULT_CSV = os.path.join(SCRIPT_DIR, "experiment_results_enamel.csv")
+SOLUTIONS_DIR = os.path.join(SCRIPT_DIR, "solutions_enamel")
 
 TIMING_RUNS = 12       # E=12：计时去极值平均（参考解用，快）
-CAND_TIMING_RUNS = TIMING_RUNS
+CAND_TIMING_RUNS = 1   # 候选解大输入计时：每个输入只跑 1 次（慢解单次可达数秒~数十秒）
 TIMEOUT = 120          # 候选代码 subprocess 超时（秒），大输入下防死循环
 SEED_BASE = 998244353  # ENAMEL 默认随机种子
 
@@ -58,10 +57,57 @@ LID_PERF = 2
 N_CORRECT = 3          # 正确性用几个用例
 N_PERF = 3             # 性能 / 最慢用例用几个大输入
 
-# 题单写死，保证可复现；默认使用当前组仓库的 164 题
+# 题单写死，保证可复现；按组长要求跑前 30 题
 TASK_IDS = [f"HumanEval/{i}" for i in range(164)]
 
 # ================= 2. 读取 .env 与 API 配置 =================
+def _load_env():
+    env_path = os.path.join(SCRIPT_DIR, ".env")
+    if not os.path.exists(env_path):
+        return
+    with open(env_path, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, _, value = line.partition("=")
+            os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+_load_env()
+
+API_KEY = os.getenv("DEEPSEEK_API_KEY")
+BASE_URL = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
+MODEL_NAME = os.getenv("MODEL_NAME", "deepseek-coder")
+TEMPERATURE = float(os.getenv("TEMPERATURE", "0"))
+
+def _get_client():
+    if not API_KEY:
+        raise SystemExit(
+            "[X] 未找到 DeepSeek API Key。请在 LabReport/.env 里写：DEEPSEEK_API_KEY=\"sk-你的key\""
+        )
+    return OpenAI(api_key=API_KEY, base_url=BASE_URL)
+
+def call_llm(prompt):
+    client = _get_client()
+    for attempt in range(3):
+        try:
+            response = client.chat.completions.create(
+                model=MODEL_NAME,
+                messages=[{"role": "user", "content": prompt}],
+                temperature=TEMPERATURE,
+            )
+            return response.choices[0].message.content
+        except Exception as e:
+            print(f"  [警告] API 调用失败，重试 ({attempt + 1}/3)... {e}")
+            time.sleep(2)
+    return ""
+
+def extract_code(text):
+    if not text:
+        return ""
+    match = re.search(r"```[ \t]*(?:python|py)?[ \t]*\r?\n?(.*?)```", text, re.DOTALL | re.IGNORECASE)
+    return match.group(1) if match else text
+
 # ================= 3. ENAMEL 数据加载与函数 exec =================
 def _load_datautils():
     """加载 ENAMEL 的 datautils 模块，返回其命名空间。
@@ -114,12 +160,31 @@ def generate_inputs(problem, scope, lid, n):
         inputs.append(gen(size=size, lid=lid, cid=cid))
     return inputs
 
+def trimmed_mean(values):
+    if not values:
+        return 0.0
+    values = sorted(values)
+    if len(values) >= 3:
+        values = values[1:-1]
+    return sum(values) / len(values)
+
 def compute_reference(problem, inputs):
     """跑 reference_solution（专家解，可信、无超时风险），返回 (answers, times)。"""
-    result = reference(problem, inputs, n_reps=TIMING_RUNS, timeout=TIMEOUT)
-    if result.status != "ok":
-        raise ValueError(result.error)
-    return result.answers, result.times_s
+    scope = _make_scope()
+    src = f"{problem['prompt']}\n{problem['reference_solution']}"
+    exec(src, scope)
+    fn = scope[problem["entry_point"]]
+    answers, times = [], []
+    for inp in inputs:
+        ts = []
+        out = None
+        for _ in range(TIMING_RUNS):
+            t0 = time.perf_counter()
+            out = fn(*inp)
+            ts.append(time.perf_counter() - t0)
+        answers.append(out)
+        times.append(trimmed_mean(ts))
+    return answers, times
 
 # ================= 4. 候选代码执行（temp 文件 + subprocess，Windows 友好） =================
 def _defines_entry(code, entry_point):
@@ -142,13 +207,78 @@ def build_solution(prompt, code, entry_point):
     # 函数体：拼到 prompt（含签名/docstring）后面
     return f"{prompt}\n{code}"
 
+_CAND_TEMPLATE = '''\
+{solution}
+
+{checker}
+
+import time as _t
+import json as _j
+import pickle as _p
+import base64 as _b
+
+_inputs = _p.loads(_b.b64decode({inputs_b64!r}))
+_answers = _p.loads(_b.b64decode({answers_b64!r}))
+_reps = {n_reps}
+
+_results = []
+for _inp, _ans in zip(_inputs, _answers):
+    _ok = True
+    _out = None
+    _times = []
+    for _ in range(_reps):
+        _t0 = _t.perf_counter()
+        _out = {entry_point}(*_inp)
+        _times.append(_t.perf_counter() - _t0)
+    try:
+        _ok = bool(__check(_inp, _ans, _out))
+    except Exception:
+        _ok = False
+    _results.append({{"ok": _ok, "times": _times}})
+
+print("__ENAMEL_RESULT__" + _j.dumps(_results))
+'''
+
 def run_candidate(problem, code, inputs, answers, n_reps):
+    """运行候选代码，对每个输入计时 + 判对错，返回 [{ok, times}, ...]。
+
+    失败（超时/报错）返回 None。
+    """
     solution = build_solution(problem["prompt"], code, problem["entry_point"])
-    result = measure(problem, solution, inputs, answers, n_reps=n_reps, timeout=TIMEOUT)
-    if result.status != "ok":
-        print(f"  候选校验或计时失败 ({result.status}): {result.error}")
+    # 输入/答案可能包含 set、tuple 等 JSON 不支持的对象，改用 pickle+base64 传递
+    inputs_b64 = base64.b64encode(pickle.dumps(inputs)).decode("ascii")
+    answers_b64 = base64.b64encode(pickle.dumps(answers)).decode("ascii")
+    script = _CAND_TEMPLATE.format(
+        solution=solution,
+        checker=problem["checker"],
+        inputs_b64=inputs_b64,
+        answers_b64=answers_b64,
+        n_reps=n_reps,
+        entry_point=problem["entry_point"],
+    )
+    fd, path = tempfile.mkstemp(prefix="enamel_cand_", suffix=".py", dir=SCRIPT_DIR)
+    os.close(fd)
+    try:
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(script)
+        result = subprocess.run(
+            [sys.executable, path], capture_output=True, text=True, timeout=TIMEOUT
+        )
+    except subprocess.TimeoutExpired:
         return None
-    return [{"ok": True, "times": [elapsed]} for elapsed in result.times_s]
+    finally:
+        try:
+            os.remove(path)
+        except OSError:
+            pass
+
+    for line in (result.stdout or "").splitlines():
+        if line.startswith("__ENAMEL_RESULT__"):
+            try:
+                return json.loads(line[len("__ENAMEL_RESULT__"):])
+            except json.JSONDecodeError:
+                return None
+    return None
 
 # ================= 5. PerfCodeGen 优化 prompt =================
 def build_generic_prompt(code):
@@ -164,14 +294,9 @@ def build_generic_prompt(code):
 def build_perf_prompt(code, slowest_input):
     """把「最耗时的大输入」作为热点反馈给模型，措辞对齐 PerfCodeGen。"""
     if slowest_input is not None:
-        shapes = ", ".join(
-            f"{type(value).__name__}[{len(value)}]" if isinstance(value, (list, tuple, dict, set, str))
-            else type(value).__name__ for value in slowest_input
-        )
         feedback = (
-            "We tested your solution and found that the following input costs the most time in execution (abbreviated preview):\n"
-            f"Argument types and sizes: {shapes}\n"
-            f"```python\n{reprlib.repr(slowest_input)}\n```\n\n"
+            "We tested your solution and found that the following input costs the most time in execution:\n"
+            f"```python\n{repr(slowest_input)}\n```\n\n"
             "Could you please refine your solution so that it consumes less time on inputs like this?"
         )
     else:
@@ -192,25 +317,8 @@ def save_artifacts(task_id, record):
         json.dump(record, f, ensure_ascii=False, indent=2, default=str)
 
 def main():
-    global TASK_IDS, RESULT_CSV, SOLUTIONS_DIR
-    parser = argparse.ArgumentParser(description="PerfCodeGen · ENAMEL · DeepSeek")
-    parser.add_argument("--tasks", nargs="+", type=int, help="HumanEval task numbers")
-    parser.add_argument("--output", help="Separate output directory for this run")
-    args = parser.parse_args()
-    if args.tasks:
-        if any(not 0 <= task < 164 for task in args.tasks):
-            parser.error("--tasks requires numbers from 0 to 163")
-        TASK_IDS = [f"HumanEval/{task}" for task in args.tasks]
-    if args.output:
-        RESULT_CSV = os.path.join(args.output, "experiment_results_enamel.csv")
-        SOLUTIONS_DIR = os.path.join(args.output, "solutions_enamel")
     _get_client()  # 先检查 key
-    os.makedirs(os.path.dirname(RESULT_CSV), exist_ok=True)
     problems = load_problems()
-    model, temperature = model_settings()
-    with open(os.path.join(os.path.dirname(RESULT_CSV), "settings.json"), "w", encoding="utf-8") as settings:
-        json.dump({"model": model, "temperature": temperature, "timing_repeats": TIMING_RUNS,
-                   "tasks": [problem["task_id"] for problem in problems]}, settings, indent=2)
     total = len(problems)
     rows = []
 
@@ -227,27 +335,29 @@ def main():
         # ---- 生成测试输入（小输入判正确，大输入测性能）----
         try:
             scope = exec_input_generator(problem)
-            correct_inputs = generate_inputs(problem, scope, LID_CORRECT, N_CORRECT)
-            perf_inputs = generate_inputs(problem, scope, LID_PERF, N_PERF)
         except Exception as e:
             print(f"  [X] input_generator exec 失败：{e}，跳过")
-            rows.append([task_id, None, False, None, False, None, None, None, ""])
+            rows.append([task_id, 0, False, 0, False, 0, 0, 0, ""])
             continue
 
+        correct_inputs = generate_inputs(problem, scope, LID_CORRECT, N_CORRECT)
+        perf_inputs = generate_inputs(problem, scope, LID_PERF, N_PERF)
         record["correct_inputs"] = correct_inputs
         record["perf_inputs"] = perf_inputs
 
-        # ---- 参考解：算答案 + 参考耗时（加速比分子）----
+        # ---- 参考解：算答案 + 参考耗时（加速比分母）----
         try:
             ref_answers, ref_times = compute_reference(problem, perf_inputs)
-            correct_answers, _ = compute_reference(problem, correct_inputs)
         except Exception as e:
             print(f"  [X] reference_solution 运行失败：{e}，跳过")
-            rows.append([task_id, None, False, None, False, None, None, None, ""])
+            rows.append([task_id, 0, False, 0, False, 0, 0, 0, ""])
             continue
-        ref_time = mean(ref_times)
+        ref_time = trimmed_mean(ref_times)
         record["ref_time"] = round(ref_time, 6)
         print(f"  参考解（专家）耗时：{ref_time:.6f}s")
+
+        # 正确性判定的答案（小输入）
+        correct_answers, _ = compute_reference(problem, correct_inputs)
 
         # ---- 阶段一：生成初始解 + 正确性验证 ----
         base_prompt = (
@@ -259,11 +369,13 @@ def main():
 
         if not code.strip():
             print("  [X] 模型返回为空，跳过")
-            rows.append([task_id, ref_time, False, None, False, None, None, None, ""])
+            rows.append([task_id, round(ref_time, 5), False, 0, False, 0, 0, 0, ""])
             save_artifacts(task_id, record)
             continue
 
         base_res = run_candidate(problem, code, correct_inputs, correct_answers, n_reps=1)
+        if base_res is None:
+            base_res = run_candidate(problem, code, correct_inputs, correct_answers, n_reps=1)
         base_passed = bool(base_res) and all(r["ok"] for r in base_res)
 
         # 不通过则让模型修正一次
@@ -278,20 +390,26 @@ def main():
             if fixed.strip():
                 fixed_res = run_candidate(problem, fixed, correct_inputs, correct_answers, n_reps=1)
                 if fixed_res is not None and all(r["ok"] for r in fixed_res):
-                    record["baseline_code"] = code = fixed
+                    code = fixed
                     base_passed = True
             if not base_passed:
                 print("  [X] 无法修正，放弃该题")
-                rows.append([task_id, ref_time, False, None, False, None, None, None, ""])
+                rows.append([task_id, round(ref_time, 5), False, 0, False, 0, 0, 0, ""])
                 save_artifacts(task_id, record)
                 continue
 
         # 初始解在大输入上的耗时
         base_perf = run_candidate(problem, code, perf_inputs, ref_answers, n_reps=CAND_TIMING_RUNS)
-        base_time = mean(r["times"][0] for r in base_perf) if base_perf else None
-        record["baseline_time"] = base_time
+        if base_perf is None:
+            base_time = float(TIMEOUT)  # 超时，视为极慢
+        else:
+            base_time = trimmed_mean([min(r["times"]) for r in base_perf])
+        record["baseline_time"] = round(base_time, 6)
+        print(f"  [OK] 初始正确！大输入耗时：{base_time:.6f}s")
+
         best_time = base_time
-        final_source = "baseline" if base_time is not None else "none"
+        best_code = code
+        final_source = "baseline"
 
         # ---- 阶段二 rd0：通用性能优化（无反馈，对齐官方第一步）----
         current_code = code
@@ -304,16 +422,17 @@ def main():
             if rd0_correct is not None and all(r["ok"] for r in rd0_correct):
                 rd0_perf = run_candidate(problem, rd0_code, perf_inputs, ref_answers, n_reps=CAND_TIMING_RUNS)
                 if rd0_perf is not None:
-                    rd0_time = mean(r["times"][0] for r in rd0_perf)
-                    record["rd0_time"] = rd0_time
+                    rd0_time = trimmed_mean([min(r["times"]) for r in rd0_perf])
+                    record["rd0_time"] = round(rd0_time, 6)
                     print(f"  rd0 优化后耗时：{rd0_time:.6f}s")
                     current_code = rd0_code
                     current_perf = rd0_perf
-                    if best_time is None or rd0_time < best_time:
+                    if rd0_time < best_time:
                         best_time = rd0_time
+                        best_code = rd0_code
                         final_source = "rd0"
                 else:
-                    print("  rd0 大输入校验或计时失败，跳过")
+                    print("  rd0 优化后在大输入上超时，跳过")
             else:
                 print("  rd0 优化后未通过测试，跳过")
         else:
@@ -339,40 +458,41 @@ def main():
             if opt_correct is not None and all(r["ok"] for r in opt_correct):
                 opt_perf = run_candidate(problem, opt_code, perf_inputs, ref_answers, n_reps=CAND_TIMING_RUNS)
                 if opt_perf is not None:
-                    opt_time = mean(r["times"][0] for r in opt_perf)
-                    record["optimized_time"] = opt_time
+                    opt_time = trimmed_mean([min(r["times"]) for r in opt_perf])
+                    record["optimized_time"] = round(opt_time, 6)
                     opt_passed = True
                     print(f"  优化后耗时：{opt_time:.6f}s")
                     # 只有通过且更快时才采用优化解
-                    if best_time is None or opt_time < best_time:
+                    if opt_time < best_time:
                         best_time = opt_time
+                        best_code = opt_code
                         final_source = "optimized"
                 else:
-                    print("  [X] 优化后大输入校验或计时失败，回退到当前最优解")
+                    print("  [X] 优化后在大输入上超时，回退到当前最优解")
             else:
                 print("  [X] 优化后未通过测试，回退到当前最优解")
         else:
             print("  [X] 优化返回为空，回退到当前最优解")
 
-        final_time = best_time
-        speedup = round(ref_time / final_time, 6) if final_time else None
+        final_time = best_time if best_time > 0 else 0.0
+        speedup = round(ref_time / final_time, 6) if (ref_time > 0 and final_time > 0) else 0.0
         record["final_source"] = final_source
-        record["final_time"] = final_time
+        record["final_time"] = round(final_time, 6)
         record["speedup"] = speedup
         save_artifacts(task_id, record)
 
-        if speedup is not None and speedup >= 1:
+        if speedup >= 1:
             sp_note = f"比专家解快 {speedup:.2f}x"
-        elif speedup is not None and speedup > 0:
+        elif speedup > 0:
             sp_note = f"比专家解慢 {1/speedup:.0f}x"
         else:
             sp_note = "太慢，无法比较"
         src_label = {"baseline": "初始解", "rd0": "rd0 优化解", "optimized": "rd1 优化解"}.get(final_source, final_source)
         print(f"  采用 {src_label}，{sp_note}")
         rows.append([
-            task_id, ref_time, True, base_time,
-            opt_passed, record.get("optimized_time"),
-            final_time, speedup, reprlib.repr(slowest_input),
+            task_id, round(ref_time, 5), True, round(base_time, 5),
+            opt_passed, round(record.get("optimized_time", 0), 5),
+            round(final_time, 5), speedup, repr(slowest_input)[:100],
         ])
 
     # ---- 写 CSV ----
