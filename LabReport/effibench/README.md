@@ -1,4 +1,20 @@
-# 王二锋 · EffiLearner 风格 20 题交互式方法复现
+# 王二锋 · EffiLearner 复现
+
+## DeepSeek 300 题入口
+
+在仓库根目录安装 `requirements.txt`，将 `LabReport/.env.example` 复制为 `LabReport/.env` 后填写 `DEEPSEEK_API_KEY`。默认使用 `deepseek-flash`，请求温度为 0。
+
+```powershell
+.\venv\Scripts\python.exe -u LabReport\effibench\run_deepseek_300.py
+```
+
+入口默认读取 `dataset_300.json`。双击同目录的 `运行DeepSeek300题.cmd` 也能启动实验。结果存到 `deepseek_300_results/`，包括逐题 JSON、候选代码、实际提示和汇总 CSV。中断后用同一命令加 `--resume`。可用 `--tasks 题号` 选择文件内的题，另用 `--output 目录` 保存不同配置的结果。
+
+筛选使用官方原始 EffiBench 1000 题。要求题面和参考解齐全，测试可静态解析为单个方法的字面量输入与预期值，排除已知审计失败、相同输入预期冲突和缺少足够多样用例的题。逐题使用较大的不同用例做剖析、候选选择及最终评测。正式运行先验证参考解，再调用模型。时间按每用例 12 次去极值平均，内存按 `tracemalloc` 附加 Python 分配峰值统计。
+
+[官方题库来源](https://github.com/huangd1999/EffiBench/blob/main/data/dataset_with_difficulty_and_algorithm.json)
+
+## 20 题历史归档
 
 本目录是王二锋负责部分。已归档由当前 Codex/GPT 会话生成的 20 对初始/优化代码、真实 profile、正确性记录、E=12 计时样本和 Python 分配峰值。**不依赖 API、Key、DeepSeek 或 openai 包**。
 
@@ -22,7 +38,7 @@ py -3 LabReport/effibench/run_effilearner.py --mode replay --output LabReport/ef
 py -3 LabReport/effibench/run_effilearner.py --mode profile
 ```
 
-同目录 `运行实验.cmd` 能在此电脑使用 Codex 自带 Python 运行；其他电脑若没有该路径则尝试 py -3。按需在命令行传 --tasks 1143 做单题。每个 worker 默认超时 120 秒，失败会保留 error；错误数据不会作为“0耗时”参与计算。耗时受电脑影响，不承诺固定总运行时长。
+重放时可传入 `--tasks 1143` 做单题。每个 worker 默认超时 120 秒，失败会记录错误并留空当次耗时字段。耗时受电脑影响。
 
 ## 目录
 

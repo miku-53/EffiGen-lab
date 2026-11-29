@@ -13,4 +13,5 @@ venv/
 !LabReport/experiment_results_enamel.csv
 !LabReport/enamel/enamel.csv
 LabReport/solutions_enamel/
+LabReport/effibench/deepseek_300_results/
 temp_*.py
