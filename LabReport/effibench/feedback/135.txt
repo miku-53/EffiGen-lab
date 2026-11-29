@@ -1,0 +1,106 @@
+
+There are `n` children standing in a line. Each child is assigned a rating value given in the integer array `ratings`.
+
+
+You are giving candies to these children subjected to the following requirements:
+
+
+* Each child must have at least one candy.
+* Children with a higher rating get more candies than their neighbors.
+
+
+Return *the minimum number of candies you need to have to distribute the candies to the children*.
+
+
+ 
+
+
+**Example 1:**
+
+
+
+```
+
+**Input:** ratings = [1,0,2]
+**Output:** 5
+**Explanation:** You can allocate to the first, second and third child with 2, 1, 2 candies respectively.
+
+```
+
+**Example 2:**
+
+
+
+```
+
+**Input:** ratings = [1,2,2]
+**Output:** 4
+**Explanation:** You can allocate to the first, second and third child with 1, 2, 1 candies respectively.
+The third child gets 1 candy because it satisfies the above two conditions.
+
+```
+
+ 
+
+
+**Constraints:**
+
+
+* `n == ratings.length`
+* `1 <= n <= 2 * 104`
+* `0 <= ratings[i] <= 2 * 104`
+
+
+
+
+AUDITED OPEN EXAMPLES:
+
+solution = Solution()
+assert solution.candy([1,0,2]) == 5
+assert solution.candy([1,2,2]) == 4
+
+
+PROFILE INPUT:
+([471, 117, 751, 906, 798, 97, 14, 655, 403, 399, 368, 955, 561, 884, 713, 58, 238, 762, 367, 98, 659, 907, 506, 194, 494, 274, 368, 734, 614, 854, 47, 540, 126, 232, 898, 671, 421, 429, 430, 628, 347, 169, 807, 88, 678, 340, 976, 637, 228, 198, 435, 30, 147, 186, 879, 385, 899, 386, 922, 264, 317, 643, 873, 993, 227, 719, 231, 561, 518, 274, 871, 990, 958, 483, 809, 382, 960, 827, 786, 214, 63, 860, 194, 234, 87, 901, 72, 88, 789, 97, 608, 371, 117, 765, 974, 7, 403, 889, 937, 7],)
+
+INITIAL CODE:
+# GPT-authored straightforward educational baseline; not a blind model sample.
+class Solution:
+    def candy(self, ratings):
+        left=[1]*len(ratings)
+        right=[1]*len(ratings)
+        for i in range(1,len(ratings)):
+            if ratings[i]>ratings[i-1]:
+                left[i]=left[i-1]+1
+        for i in range(len(ratings)-2,-1,-1):
+            if ratings[i]>ratings[i+1]:
+                right[i]=right[i+1]+1
+        return sum(max(a,b) for a,b in zip(left,right))
+
+
+EffiLearner-style execution feedback for the supplied representative input.
+Approximate TIME hotspots (untraced benchmark is reported separately):
+  line 12: 0.000327 s, 102 hits | return sum(max(a,b) for a,b in zip(left,right))
+  line 7: 0.000054 s, 99 hits | if ratings[i]>ratings[i-1]:
+  line 10: 0.000053 s, 99 hits | if ratings[i]>ratings[i+1]:
+Approximate MEMORY hotspots (positive net Python allocation between line events):
+  line 12: 3520 bytes, 102 hits | return sum(max(a,b) for a,b in zip(left,right))
+  line 4: 992 bytes, 1 hits | left=[1]*len(ratings)
+  line 5: 768 bytes, 1 hits | right=[1]*len(ratings)
+Diagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.
+Function-level cProfile:
+         208 function calls in 0.000 seconds
+
+   Ordered by: cumulative time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.000    0.000 <effilearner_candidate>:3(candy)
+        1    0.000    0.000    0.000    0.000 {built-in method builtins.sum}
+      101    0.000    0.000    0.000    0.000 <effilearner_candidate>:12(<genexpr>)
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+      100    0.000    0.000    0.000    0.000 {built-in method builtins.max}
+        4    0.000    0.000    0.000    0.000 {built-in method builtins.len}
+
+
+
+Preserve the public method signature and behavior, including in-place mutations. Optimize the bottleneck and explain time/memory tradeoffs. Return the complete Solution class.

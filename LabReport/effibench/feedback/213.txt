@@ -1,0 +1,110 @@
+
+You are a professional robber planning to rob houses along a street. Each house has a certain amount of money stashed. All houses at this place are **arranged in a circle.** That means the first house is the neighbor of the last one. Meanwhile, adjacent houses have a security system connected, and **it will automatically contact the police if two adjacent houses were broken into on the same night**.
+
+
+Given an integer array `nums` representing the amount of money of each house, return *the maximum amount of money you can rob tonight **without alerting the police***.
+
+
+ 
+
+
+**Example 1:**
+
+
+
+```
+
+**Input:** nums = [2,3,2]
+**Output:** 3
+**Explanation:** You cannot rob house 1 (money = 2) and then rob house 3 (money = 2), because they are adjacent houses.
+
+```
+
+**Example 2:**
+
+
+
+```
+
+**Input:** nums = [1,2,3,1]
+**Output:** 4
+**Explanation:** Rob house 1 (money = 1) and then rob house 3 (money = 3).
+Total amount you can rob = 1 + 3 = 4.
+
+```
+
+**Example 3:**
+
+
+
+```
+
+**Input:** nums = [1,2,3]
+**Output:** 3
+
+```
+
+ 
+
+
+**Constraints:**
+
+
+* `1 <= nums.length <= 100`
+* `0 <= nums[i] <= 1000`
+
+
+
+
+AUDITED OPEN EXAMPLES:
+
+solution = Solution()
+assert solution.rob([2,3,2]) == 3
+assert solution.rob([1,2,3,1]) == 4
+assert solution.rob([1,2,3]) == 3
+
+
+PROFILE INPUT:
+([29, 7, 46, 49, 6, 0, 40, 25, 24, 23, 35, 44, 3, 14, 47, 22, 6, 41, 31, 12, 30, 17, 23, 45, 38, 2, 33, 7, 14, 41],)
+
+INITIAL CODE:
+# GPT-authored straightforward educational baseline; not a blind model sample.
+class Solution:
+    def rob(self, nums):
+        def linear(values):
+            dp=[0]*(len(values)+1)
+            if values:
+                dp[1]=values[0]
+            for i in range(2,len(values)+1):
+                dp[i]=max(dp[i-1],dp[i-2]+values[i-1])
+            return dp[-1]
+        if len(nums)==1:
+            return nums[0]
+        return max(linear(nums[:-1]),linear(nums[1:]))
+
+
+EffiLearner-style execution feedback for the supplied representative input.
+Approximate TIME hotspots (untraced benchmark is reported separately):
+  line 13: 0.000153 s, 1 hits | return max(linear(nums[:-1]),linear(nums[1:]))
+  line 9: 0.000038 s, 56 hits | dp[i]=max(dp[i-1],dp[i-2]+values[i-1])
+  line 8: 0.000030 s, 58 hits | for i in range(2,len(values)+1):
+Approximate MEMORY hotspots (positive net Python allocation between line events):
+  line 13: 1048 bytes, 1 hits | return max(linear(nums[:-1]),linear(nums[1:]))
+  line 5: 544 bytes, 2 hits | dp=[0]*(len(values)+1)
+  line 4: 352 bytes, 1 hits | def linear(values):
+Diagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.
+Function-level cProfile:
+         66 function calls in 0.000 seconds
+
+   Ordered by: cumulative time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.000    0.000 <effilearner_candidate>:3(rob)
+        2    0.000    0.000    0.000    0.000 <effilearner_candidate>:4(linear)
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+       57    0.000    0.000    0.000    0.000 {built-in method builtins.max}
+        5    0.000    0.000    0.000    0.000 {built-in method builtins.len}
+
+
+
+Preserve the public method signature and behavior, including in-place mutations. Optimize the bottleneck and explain time/memory tradeoffs. Return the complete Solution class.

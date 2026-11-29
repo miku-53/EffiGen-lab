@@ -1,0 +1,18 @@
+test_audited_vowels_independent (test_effilearner.CorrectnessTests.test_audited_vowels_independent) ... ok
+test_gas_validity_with_multiple_answers (test_effilearner.CorrectnessTests.test_gas_validity_with_multiple_answers) ... ok
+test_inplace_prefix_contract (test_effilearner.CorrectnessTests.test_inplace_prefix_contract) ... ok
+test_jump_exhaustive (test_effilearner.CorrectnessTests.test_jump_exhaustive) ... ok
+test_longest_substring_exhaustive (test_effilearner.CorrectnessTests.test_longest_substring_exhaustive) ... ok
+test_source_data_kept_unmodified (test_effilearner.CorrectnessTests.test_source_data_kept_unmodified) ... ok
+test_incorrect_fast_candidate_falls_back (test_effilearner.FallbackTests.test_incorrect_fast_candidate_falls_back) ... ok
+test_missing_selection_is_not_reported_as_success (test_effilearner.FallbackTests.test_missing_selection_is_not_reported_as_success) ... ok
+test_slower_selection_candidate_falls_back (test_effilearner.FallbackTests.test_slower_selection_candidate_falls_back) ... ok
+test_arguments_not_mutated (test_effilearner.FeedbackTests.test_arguments_not_mutated) ... ok
+test_invalid_top_n (test_effilearner.FeedbackTests.test_invalid_top_n) ... ok
+test_nested_helper_and_source_attribution (test_effilearner.FeedbackTests.test_nested_helper_and_source_attribution) ... ok
+test_previous_trace_restored_on_error (test_effilearner.FeedbackTests.test_previous_trace_restored_on_error) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.062s
+
+OK

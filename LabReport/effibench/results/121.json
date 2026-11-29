@@ -1,0 +1,553 @@
+{
+  "task_id": 121,
+  "name": "Best Time to Buy and Sell Stock",
+  "seed": 20261201,
+  "versions": {
+    "canonical": {
+      "raw_official": {
+        "small_test_cases": {
+          "status": "ok",
+          "assertions": 2
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "official": {
+        "small_test_cases": {
+          "status": "ok",
+          "assertions": 2
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "code_sha256": "d262a459998a54bbba54e4d6064d77423d1a10e8bfae90cb7a27ab852b377215",
+      "holdout_cases": 83,
+      "holdout_failures": [],
+      "passed": true,
+      "seconds": 0.00012392333333333333,
+      "samples_seconds": [
+        [
+          0.000129,
+          0.000127,
+          0.0001288,
+          0.0001406,
+          0.0001242,
+          0.0001424,
+          0.0001222,
+          0.00012,
+          0.0001215,
+          0.0001218,
+          0.0001809,
+          0.0001266
+        ],
+        [
+          0.0001199,
+          0.0001302,
+          0.0001249,
+          0.0001236,
+          0.0001225,
+          0.0001219,
+          0.0001238,
+          0.0001217,
+          0.0001155,
+          0.0001175,
+          0.000123,
+          0.0001193
+        ],
+        [
+          0.0001205,
+          0.0001222,
+          0.0001232,
+          0.0001191,
+          0.0001238,
+          0.0001224,
+          0.0001243,
+          0.0001238,
+          0.0001183,
+          0.0001223,
+          0.0001159,
+          0.0001199
+        ]
+      ],
+      "peak_python_bytes": 240,
+      "peak_samples_bytes": [
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240
+      ]
+    },
+    "baseline": {
+      "raw_official": {
+        "small_test_cases": {
+          "status": "ok",
+          "assertions": 2
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "official": {
+        "small_test_cases": {
+          "status": "ok",
+          "assertions": 2
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "code_sha256": "e4b1077f1e671e010a66c1d201910d95ef9a96564fd57e59b4381762d27e53c7",
+      "holdout_cases": 83,
+      "holdout_failures": [],
+      "passed": true,
+      "seconds": 0.029014253333333333,
+      "samples_seconds": [
+        [
+          0.0288124,
+          0.0281536,
+          0.0279787,
+          0.0279014,
+          0.0277106,
+          0.0279061,
+          0.0281338,
+          0.0281391,
+          0.0280387,
+          0.0284214,
+          0.028882,
+          0.028403
+        ],
+        [
+          0.0281821,
+          0.0280453,
+          0.0301168,
+          0.0292958,
+          0.0290489,
+          0.028895,
+          0.0287481,
+          0.0300474,
+          0.0290317,
+          0.0300483,
+          0.0292663,
+          0.0305313
+        ],
+        [
+          0.0300601,
+          0.0293855,
+          0.0288044,
+          0.0301836,
+          0.0300602,
+          0.0296529,
+          0.0296282,
+          0.0302905,
+          0.028364,
+          0.0292272,
+          0.0299182,
+          0.0289387
+        ]
+      ],
+      "peak_python_bytes": 356,
+      "peak_samples_bytes": [
+        356,
+        356,
+        356,
+        356,
+        356,
+        356,
+        356,
+        356,
+        356
+      ]
+    },
+    "optimized": {
+      "raw_official": {
+        "small_test_cases": {
+          "status": "ok",
+          "assertions": 2
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "official": {
+        "small_test_cases": {
+          "status": "ok",
+          "assertions": 2
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "code_sha256": "45fb5a468a64588bd311e0bbc24009ee15ff82279ae4c80fddb1d48832bf3f98",
+      "holdout_cases": 83,
+      "holdout_failures": [],
+      "passed": true,
+      "seconds": 3.5613333333333333e-05,
+      "samples_seconds": [
+        [
+          3.89e-05,
+          3.48e-05,
+          3.78e-05,
+          4.07e-05,
+          3.72e-05,
+          3.53e-05,
+          3.55e-05,
+          3.49e-05,
+          3.52e-05,
+          3.48e-05,
+          3.47e-05,
+          3.36e-05
+        ],
+        [
+          3.46e-05,
+          3.48e-05,
+          3.39e-05,
+          3.42e-05,
+          3.5e-05,
+          3.36e-05,
+          3.47e-05,
+          3.8e-05,
+          3.54e-05,
+          3.76e-05,
+          3.58e-05,
+          3.43e-05
+        ],
+        [
+          3.72e-05,
+          3.53e-05,
+          3.52e-05,
+          3.47e-05,
+          3.56e-05,
+          3.64e-05,
+          3.55e-05,
+          3.54e-05,
+          4.35e-05,
+          3.52e-05,
+          3.81e-05,
+          3.51e-05
+        ]
+      ],
+      "peak_python_bytes": 168,
+      "peak_samples_bytes": [
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+      ]
+    }
+  },
+  "performance_input_shapes": [
+    [
+      {
+        "list_len": 700,
+        "first_type": "int"
+      }
+    ],
+    [
+      {
+        "list_len": 700,
+        "first_type": "int"
+      }
+    ],
+    [
+      {
+        "list_len": 700,
+        "first_type": "int"
+      }
+    ]
+  ],
+  "selection": {
+    "task_id": 121,
+    "name": "Best Time to Buy and Sell Stock",
+    "seed": 20261129,
+    "versions": {
+      "canonical": {
+        "raw_official": {
+          "small_test_cases": {
+            "status": "ok",
+            "assertions": 2
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "official": {
+          "small_test_cases": {
+            "status": "ok",
+            "assertions": 2
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "code_sha256": "d262a459998a54bbba54e4d6064d77423d1a10e8bfae90cb7a27ab852b377215",
+        "holdout_cases": 83,
+        "holdout_failures": [],
+        "passed": true,
+        "seconds": 0.00012229,
+        "samples_seconds": [
+          [
+            0.0001299,
+            0.0001264,
+            0.0001243,
+            0.0001264,
+            0.0001417,
+            0.0001199,
+            0.0001215,
+            0.0001226,
+            0.0001169,
+            0.0001215,
+            0.0001236,
+            0.0001208
+          ],
+          [
+            0.0001212,
+            0.0001169,
+            0.0001211,
+            0.0001203,
+            0.000122,
+            0.0001814,
+            0.0001156,
+            0.0001215,
+            0.0001202,
+            0.0001172,
+            0.0001314,
+            0.0001161
+          ],
+          [
+            0.000124,
+            0.0001247,
+            0.0001227,
+            0.000117,
+            0.0001219,
+            0.000121,
+            0.0001233,
+            0.0001222,
+            0.000117,
+            0.0001314,
+            0.0001237,
+            0.0001234
+          ]
+        ],
+        "peak_python_bytes": 240,
+        "peak_samples_bytes": [
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240
+        ]
+      },
+      "baseline": {
+        "raw_official": {
+          "small_test_cases": {
+            "status": "ok",
+            "assertions": 2
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "official": {
+          "small_test_cases": {
+            "status": "ok",
+            "assertions": 2
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "code_sha256": "e4b1077f1e671e010a66c1d201910d95ef9a96564fd57e59b4381762d27e53c7",
+        "holdout_cases": 83,
+        "holdout_failures": [],
+        "passed": true,
+        "seconds": 0.02826488,
+        "samples_seconds": [
+          [
+            0.0286342,
+            0.0277646,
+            0.0280368,
+            0.0276699,
+            0.0284745,
+            0.0281243,
+            0.0284315,
+            0.0282352,
+            0.0283929,
+            0.0283895,
+            0.0280627,
+            0.0278409
+          ],
+          [
+            0.0280419,
+            0.0283413,
+            0.0293578,
+            0.0285339,
+            0.0282432,
+            0.0282199,
+            0.0284243,
+            0.0280588,
+            0.028471,
+            0.0287279,
+            0.0284734,
+            0.0282044
+          ],
+          [
+            0.0279054,
+            0.0284855,
+            0.0278808,
+            0.0280014,
+            0.0282343,
+            0.0279913,
+            0.0282122,
+            0.0279859,
+            0.0279727,
+            0.0284184,
+            0.0293757,
+            0.0292883
+          ]
+        ],
+        "peak_python_bytes": 356,
+        "peak_samples_bytes": [
+          356,
+          356,
+          356,
+          356,
+          356,
+          356,
+          356,
+          356,
+          356
+        ]
+      },
+      "optimized": {
+        "raw_official": {
+          "small_test_cases": {
+            "status": "ok",
+            "assertions": 2
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "official": {
+          "small_test_cases": {
+            "status": "ok",
+            "assertions": 2
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "code_sha256": "45fb5a468a64588bd311e0bbc24009ee15ff82279ae4c80fddb1d48832bf3f98",
+        "holdout_cases": 83,
+        "holdout_failures": [],
+        "passed": true,
+        "seconds": 3.731666666666667e-05,
+        "samples_seconds": [
+          [
+            5.8e-05,
+            3.58e-05,
+            3.91e-05,
+            4.05e-05,
+            3.67e-05,
+            4.32e-05,
+            3.95e-05,
+            3.6e-05,
+            3.58e-05,
+            3.73e-05,
+            3.55e-05,
+            3.46e-05
+          ],
+          [
+            3.44e-05,
+            3.55e-05,
+            3.56e-05,
+            3.58e-05,
+            3.78e-05,
+            3.57e-05,
+            3.55e-05,
+            3.52e-05,
+            3.82e-05,
+            4.21e-05,
+            3.87e-05,
+            3.37e-05
+          ],
+          [
+            3.6e-05,
+            3.72e-05,
+            3.46e-05,
+            3.59e-05,
+            3.83e-05,
+            3.71e-05,
+            5.1e-05,
+            3.97e-05,
+            3.62e-05,
+            3.58e-05,
+            3.95e-05,
+            4.2e-05
+          ]
+        ],
+        "peak_python_bytes": 168,
+        "peak_samples_bytes": [
+          168,
+          168,
+          168,
+          168,
+          168,
+          168,
+          168,
+          168,
+          168
+        ]
+      }
+    },
+    "performance_input_shapes": [
+      [
+        {
+          "list_len": 700,
+          "first_type": "int"
+        }
+      ],
+      [
+        {
+          "list_len": 700,
+          "first_type": "int"
+        }
+      ],
+      [
+        {
+          "list_len": 700,
+          "first_type": "int"
+        }
+      ]
+    ]
+  },
+  "category": "greedy"
+}

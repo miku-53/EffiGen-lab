@@ -1,0 +1,114 @@
+
+Given two strings `text1` and `text2`, return *the length of their longest **common subsequence**.* If there is no **common subsequence**, return `0`.
+
+
+A **subsequence** of a string is a new string generated from the original string with some characters (can be none) deleted without changing the relative order of the remaining characters.
+
+
+* For example, `"ace"` is a subsequence of `"abcde"`.
+
+
+A **common subsequence** of two strings is a subsequence that is common to both strings.
+
+
+ 
+
+
+**Example 1:**
+
+
+
+```
+
+**Input:** text1 = "abcde", text2 = "ace" 
+**Output:** 3  
+**Explanation:** The longest common subsequence is "ace" and its length is 3.
+
+```
+
+**Example 2:**
+
+
+
+```
+
+**Input:** text1 = "abc", text2 = "abc"
+**Output:** 3
+**Explanation:** The longest common subsequence is "abc" and its length is 3.
+
+```
+
+**Example 3:**
+
+
+
+```
+
+**Input:** text1 = "abc", text2 = "def"
+**Output:** 0
+**Explanation:** There is no such common subsequence, so the result is 0.
+
+```
+
+ 
+
+
+**Constraints:**
+
+
+* `1 <= text1.length, text2.length <= 1000`
+* `text1` and `text2` consist of only lowercase English characters.
+
+
+
+
+AUDITED OPEN EXAMPLES:
+
+solution = Solution()
+assert solution.longestCommonSubsequence("abcde", "ace") == 3
+assert solution.longestCommonSubsequence("abc", "abc") == 3
+assert solution.longestCommonSubsequence("abc", "def") == 0
+
+
+PROFILE INPUT:
+('bcddcbddacadabcdcacb', 'caabcaaabddbdaacdddbdad')
+
+INITIAL CODE:
+# GPT-authored straightforward educational baseline; not a blind model sample.
+class Solution:
+    def longestCommonSubsequence(self, text1, text2):
+        m,n=len(text1),len(text2)
+        dp=[[0]*(n+1) for _ in range(m+1)]
+        for i in range(1,m+1):
+            for j in range(1,n+1):
+                if text1[i-1]==text2[j-1]:
+                    dp[i][j]=dp[i-1][j-1]+1
+                else:
+                    dp[i][j]=max(dp[i-1][j],dp[i][j-1])
+        return dp[m][n]
+
+
+EffiLearner-style execution feedback for the supplied representative input.
+Approximate TIME hotspots (untraced benchmark is reported separately):
+  line 7: 0.000298 s, 480 hits | for j in range(1,n+1):
+  line 8: 0.000233 s, 460 hits | if text1[i-1]==text2[j-1]:
+  line 11: 0.000215 s, 346 hits | dp[i][j]=max(dp[i-1][j],dp[i][j-1])
+Approximate MEMORY hotspots (positive net Python allocation between line events):
+  line 5: 3584 bytes, 22 hits | dp=[[0]*(n+1) for _ in range(m+1)]
+  line 4: 192 bytes, 1 hits | m,n=len(text1),len(text2)
+  line 6: 0 bytes, 21 hits | for i in range(1,m+1):
+Diagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.
+Function-level cProfile:
+         350 function calls in 0.000 seconds
+
+   Ordered by: cumulative time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.000    0.000 <effilearner_candidate>:3(longestCommonSubsequence)
+      346    0.000    0.000    0.000    0.000 {built-in method builtins.max}
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+        2    0.000    0.000    0.000    0.000 {built-in method builtins.len}
+
+
+
+Preserve the public method signature and behavior, including in-place mutations. Optimize the bottleneck and explain time/memory tradeoffs. Return the complete Solution class.

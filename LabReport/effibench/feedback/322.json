@@ -1,0 +1,66 @@
+{
+  "profile": {
+    "time_top": [
+      {
+        "line": 12,
+        "source": "dp[i][a]=min(dp[i][a],dp[i][a-coin]+1)",
+        "seconds": 0.000275899999999999,
+        "hits": 460,
+        "positive_net_bytes": 0,
+        "max_live_python_bytes": 0
+      },
+      {
+        "line": 10,
+        "source": "dp[i][a]=dp[i-1][a]",
+        "seconds": 0.00023410000000000236,
+        "hits": 500,
+        "positive_net_bytes": 0,
+        "max_live_python_bytes": 0
+      },
+      {
+        "line": 9,
+        "source": "for a in range(1,amount+1):",
+        "seconds": 0.00023190000000000228,
+        "hits": 505,
+        "positive_net_bytes": 0,
+        "max_live_python_bytes": 0
+      }
+    ],
+    "memory_top": [
+      {
+        "line": 5,
+        "source": "dp=[[inf]*(amount+1) for _ in range(len(coins)+1)]",
+        "seconds": 5.3099999999999996e-05,
+        "hits": 7,
+        "positive_net_bytes": 4752,
+        "max_live_python_bytes": 6860
+      },
+      {
+        "line": 4,
+        "source": "inf=amount+1",
+        "seconds": 6.2e-06,
+        "hits": 1,
+        "positive_net_bytes": 192,
+        "max_live_python_bytes": 1708
+      },
+      {
+        "line": 7,
+        "source": "for i,coin in enumerate(coins,1):",
+        "seconds": 3.48e-05,
+        "hits": 6,
+        "positive_net_bytes": 88,
+        "max_live_python_bytes": 8240
+      }
+    ],
+    "profile_peak_python_bytes": 8392,
+    "cprofile_function_report": "         463 function calls in 0.000 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.000    0.000 <effilearner_candidate>:3(coinChange)\n      460    0.000    0.000    0.000    0.000 {built-in method builtins.min}\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n        1    0.000    0.000    0.000    0.000 {built-in method builtins.len}\n\n\n",
+    "limitations": "Diagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.",
+    "task_id": 322,
+    "profile_seed": 20261128,
+    "profile_scale": "profile",
+    "baseline_sha256": "66d374a9f760d19952117c13500cba2deab95229f20f59fdb23dc15a90adbb5b",
+    "profile_args_repr": "([1, 3, 7, 11, 23], 100)"
+  },
+  "prompt": "\nYou are given an integer array `coins` representing coins of different denominations and an integer `amount` representing a total amount of money.\n\n\nReturn *the fewest number of coins that you need to make up that amount*. If that amount of money cannot be made up by any combination of the coins, return `-1`.\n\n\nYou may assume that you have an infinite number of each kind of coin.\n\n\n \n\n\n**Example 1:**\n\n\n\n```\n\n**Input:** coins = [1,2,5], amount = 11\n**Output:** 3\n**Explanation:** 11 = 5 + 5 + 1\n\n```\n\n**Example 2:**\n\n\n\n```\n\n**Input:** coins = [2], amount = 3\n**Output:** -1\n\n```\n\n**Example 3:**\n\n\n\n```\n\n**Input:** coins = [1], amount = 0\n**Output:** 0\n\n```\n\n \n\n\n**Constraints:**\n\n\n* `1 <= coins.length <= 12`\n* `1 <= coins[i] <= 231 - 1`\n* `0 <= amount <= 104`\n\n\n\n\nAUDITED OPEN EXAMPLES:\n\nsolution = Solution()\nassert solution.coinChange([1, 2, 5], 11) == 3\nassert solution.coinChange([2], 3) == -1\nassert solution.coinChange([1], 0) == 0\n\n\nPROFILE INPUT:\n([1, 3, 7, 11, 23], 100)\n\nINITIAL CODE:\n# GPT-authored straightforward educational baseline; not a blind model sample.\nclass Solution:\n    def coinChange(self, coins, amount):\n        inf=amount+1\n        dp=[[inf]*(amount+1) for _ in range(len(coins)+1)]\n        dp[0][0]=0\n        for i,coin in enumerate(coins,1):\n            dp[i][0]=0\n            for a in range(1,amount+1):\n                dp[i][a]=dp[i-1][a]\n                if a>=coin:\n                    dp[i][a]=min(dp[i][a],dp[i][a-coin]+1)\n        return -1 if dp[-1][-1]==inf else dp[-1][-1]\n\n\nEffiLearner-style execution feedback for the supplied representative input.\nApproximate TIME hotspots (untraced benchmark is reported separately):\n  line 12: 0.000276 s, 460 hits | dp[i][a]=min(dp[i][a],dp[i][a-coin]+1)\n  line 10: 0.000234 s, 500 hits | dp[i][a]=dp[i-1][a]\n  line 9: 0.000232 s, 505 hits | for a in range(1,amount+1):\nApproximate MEMORY hotspots (positive net Python allocation between line events):\n  line 5: 4752 bytes, 7 hits | dp=[[inf]*(amount+1) for _ in range(len(coins)+1)]\n  line 4: 192 bytes, 1 hits | inf=amount+1\n  line 7: 88 bytes, 6 hits | for i,coin in enumerate(coins,1):\nDiagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.\nFunction-level cProfile:\n         463 function calls in 0.000 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.000    0.000 <effilearner_candidate>:3(coinChange)\n      460    0.000    0.000    0.000    0.000 {built-in method builtins.min}\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n        1    0.000    0.000    0.000    0.000 {built-in method builtins.len}\n\n\n\nPreserve the public method signature and behavior, including in-place mutations. Optimize the bottleneck and explain time/memory tradeoffs. Return the complete Solution class.",
+  "prompt_provenance": "Reusable prompt assembled from the saved actual profile. The Codex session inspected a condensed per-task hotspot summary; this file is not an API transcript."
+}

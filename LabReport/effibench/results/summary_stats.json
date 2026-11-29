@@ -1,0 +1,12 @@
+{
+  "task_count": 20,
+  "audited_all_correct": 20,
+  "baseline_to_optimized_median": 4.9650481245771285,
+  "canonical_to_final_median": 1.5044276272895074,
+  "optimized_time_improved_at_least_5pct": 20,
+  "optimized_peak_lower": 17,
+  "optimized_peak_equal": 1,
+  "optimized_peak_higher": 2,
+  "canonical_to_final_above_1": 17,
+  "selected_optimized": 20
+}

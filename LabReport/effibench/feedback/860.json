@@ -1,0 +1,66 @@
+{
+  "profile": {
+    "time_top": [
+      {
+        "line": 5,
+        "source": "for bill in bills:",
+        "seconds": 4.7100000000000006e-05,
+        "hits": 101,
+        "positive_net_bytes": 0,
+        "max_live_python_bytes": 0
+      },
+      {
+        "line": 20,
+        "source": "wallet.append(bill)",
+        "seconds": 4.62e-05,
+        "hits": 100,
+        "positive_net_bytes": 0,
+        "max_live_python_bytes": 0
+      },
+      {
+        "line": 7,
+        "source": "if change==5:",
+        "seconds": 4.5899999999999984e-05,
+        "hits": 101,
+        "positive_net_bytes": 0,
+        "max_live_python_bytes": 0
+      }
+    ],
+    "memory_top": [
+      {
+        "line": 4,
+        "source": "wallet=[]",
+        "seconds": 6.2e-06,
+        "hits": 1,
+        "positive_net_bytes": 192,
+        "max_live_python_bytes": 2972
+      },
+      {
+        "line": 20,
+        "source": "wallet.append(bill)",
+        "seconds": 0.0005203000000000006,
+        "hits": 100,
+        "positive_net_bytes": 52,
+        "max_live_python_bytes": 4628
+      },
+      {
+        "line": 5,
+        "source": "for bill in bills:",
+        "seconds": 0.0005605000000000005,
+        "hits": 101,
+        "positive_net_bytes": 16,
+        "max_live_python_bytes": 4628
+      }
+    ],
+    "profile_peak_python_bytes": 5684,
+    "cprofile_function_report": "         153 function calls in 0.000 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.000    0.000 <effilearner_candidate>:3(lemonadeChange)\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n      100    0.000    0.000    0.000    0.000 {method 'append' of 'list' objects}\n       50    0.000    0.000    0.000    0.000 {method 'remove' of 'list' objects}\n        1    0.000    0.000    0.000    0.000 {method 'count' of 'list' objects}\n\n\n",
+    "limitations": "Diagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.",
+    "task_id": 860,
+    "profile_seed": 20261128,
+    "profile_scale": "profile",
+    "baseline_sha256": "6fcea65044dd879ec11d0d21e717707b88f323f5bdfef04947c9d1abe22c4538",
+    "profile_args_repr": "([5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20],)"
+  },
+  "prompt": "\nAt a lemonade stand, each lemonade costs `5`. Customers are standing in a queue to buy from you and order one at a time (in the order specified by bills). Each customer will only buy one lemonade and pay with either a `5`, `10`, or `20` bill. You must provide the correct change to each customer so that the net transaction is that the customer pays `5`.\n\n\nNote that you do not have any change in hand at first.\n\n\nGiven an integer array `bills` where `bills[i]` is the bill the `ith` customer pays, return `true` *if you can provide every customer with the correct change, or* `false` *otherwise*.\n\n\n \n\n\n**Example 1:**\n\n\n\n```\n\n**Input:** bills = [5,5,5,10,20]\n**Output:** true\n**Explanation:** \nFrom the first 3 customers, we collect three 5 bills in order.\nFrom the fourth customer, we collect a 10 bill and give back a 5.\nFrom the fifth customer, we give a 10 bill and a 5 bill.\nSince all customers got correct change, we output true.\n\n```\n\n**Example 2:**\n\n\n\n```\n\n**Input:** bills = [5,5,10,10,20]\n**Output:** false\n**Explanation:** \nFrom the first two customers in order, we collect two 5 bills.\nFor the next two customers in order, we collect a 10 bill and give back a 5 bill.\nFor the last customer, we can not give the change of 15 back because we only have two 10 bills.\nSince not every customer received the correct change, the answer is false.\n\n```\n\n \n\n\n**Constraints:**\n\n\n* `1 <= bills.length <= 105`\n* `bills[i]` is either `5`, `10`, or `20`.\n\n\n\n\nAUDITED OPEN EXAMPLES:\n\nsolution = Solution()\nassert solution.lemonadeChange([5,5,5,10,20]) == True\nassert solution.lemonadeChange([5,5,10,10,20]) == False\n\n\nPROFILE INPUT:\n([5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20],)\n\nINITIAL CODE:\n# GPT-authored straightforward educational baseline; not a blind model sample.\nclass Solution:\n    def lemonadeChange(self, bills):\n        wallet=[]\n        for bill in bills:\n            change=bill-5\n            if change==5:\n                if 5 not in wallet:\n                    return False\n                wallet.remove(5)\n            elif change==15:\n                if 10 in wallet and 5 in wallet:\n                    wallet.remove(10)\n                    wallet.remove(5)\n                elif wallet.count(5)>=3:\n                    for _ in range(3):\n                        wallet.remove(5)\n                else:\n                    return False\n            wallet.append(bill)\n        return True\n\n\nEffiLearner-style execution feedback for the supplied representative input.\nApproximate TIME hotspots (untraced benchmark is reported separately):\n  line 5: 0.000047 s, 101 hits | for bill in bills:\n  line 20: 0.000046 s, 100 hits | wallet.append(bill)\n  line 7: 0.000046 s, 101 hits | if change==5:\nApproximate MEMORY hotspots (positive net Python allocation between line events):\n  line 4: 192 bytes, 1 hits | wallet=[]\n  line 20: 52 bytes, 100 hits | wallet.append(bill)\n  line 5: 16 bytes, 101 hits | for bill in bills:\nDiagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.\nFunction-level cProfile:\n         153 function calls in 0.000 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.000    0.000 <effilearner_candidate>:3(lemonadeChange)\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n      100    0.000    0.000    0.000    0.000 {method 'append' of 'list' objects}\n       50    0.000    0.000    0.000    0.000 {method 'remove' of 'list' objects}\n        1    0.000    0.000    0.000    0.000 {method 'count' of 'list' objects}\n\n\n\nPreserve the public method signature and behavior, including in-place mutations. Optimize the bottleneck and explain time/memory tradeoffs. Return the complete Solution class.",
+  "prompt_provenance": "Reusable prompt assembled from the saved actual profile. The Codex session inspected a condensed per-task hotspot summary; this file is not an API transcript."
+}

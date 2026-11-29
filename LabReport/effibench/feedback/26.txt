@@ -1,0 +1,123 @@
+
+Given an integer array `nums` sorted in **non-decreasing order**, remove the duplicates [**in-place**](https://en.wikipedia.org/wiki/In-place_algorithm) such that each unique element appears only **once**. The **relative order** of the elements should be kept the **same**. Then return *the number of unique elements in* `nums`.
+
+
+Consider the number of unique elements of `nums` to be `k`, to get accepted, you need to do the following things:
+
+
+* Change the array `nums` such that the first `k` elements of `nums` contain the unique elements in the order they were present in `nums` initially. The remaining elements of `nums` are not important as well as the size of `nums`.
+* Return `k`.
+
+
+**Custom Judge:**
+
+
+The judge will test your solution with the following code:
+
+
+
+```
+
+int[] nums = [...]; // Input array
+int[] expectedNums = [...]; // The expected answer with correct length
+
+int k = removeDuplicates(nums); // Calls your implementation
+
+assert k == expectedNums.length;
+for (int i = 0; i < k; i++) {
+    assert nums[i] == expectedNums[i];
+}
+
+```
+
+If all assertions pass, then your solution will be **accepted**.
+
+
+ 
+
+
+**Example 1:**
+
+
+
+```
+
+**Input:** nums = [1,1,2]
+**Output:** 2, nums = [1,2,_]
+**Explanation:** Your function should return k = 2, with the first two elements of nums being 1 and 2 respectively.
+It does not matter what you leave beyond the returned k (hence they are underscores).
+
+```
+
+**Example 2:**
+
+
+
+```
+
+**Input:** nums = [0,0,1,1,1,2,2,3,3,4]
+**Output:** 5, nums = [0,1,2,3,4,_,_,_,_,_]
+**Explanation:** Your function should return k = 5, with the first five elements of nums being 0, 1, 2, 3, and 4 respectively.
+It does not matter what you leave beyond the returned k (hence they are underscores).
+
+```
+
+ 
+
+
+**Constraints:**
+
+
+* `1 <= nums.length <= 3 * 104`
+* `-100 <= nums[i] <= 100`
+* `nums` is sorted in **non-decreasing** order.
+
+
+
+
+AUDITED OPEN EXAMPLES:
+
+solution = Solution()
+assert solution.removeDuplicates([1, 1, 2]) == 2  # Because the first two elements after removing duplicates should be 1 and 2 respectively.
+assert solution.removeDuplicates([0, 0, 1, 1, 1, 2, 2, 3, 3, 4]) == 5  # Because the first five elements after removing duplicates should be 0, 1, 2, 3, and 4 respectively.
+
+
+PROFILE INPUT:
+([0, 0, 0, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 8, 8, 8, 9, 10, 10, 11, 11, 11, 11, 11, 12, 12, 12, 12, 13, 13, 13, 13, 14, 15, 15, 15, 16, 16, 17, 17, 19, 19, 19, 19],)
+
+INITIAL CODE:
+# GPT-authored straightforward educational baseline; not a blind model sample.
+class Solution:
+    def removeDuplicates(self, nums):
+        unique = []
+        for x in nums:
+            if x not in unique:
+                unique.append(x)
+        nums[:len(unique)] = unique
+        return len(unique)
+
+
+EffiLearner-style execution feedback for the supplied representative input.
+Approximate TIME hotspots (untraced benchmark is reported separately):
+  line 6: 0.000037 s, 60 hits | if x not in unique:
+  line 5: 0.000034 s, 61 hits | for x in nums:
+  line 7: 0.000011 s, 19 hits | unique.append(x)
+Approximate MEMORY hotspots (positive net Python allocation between line events):
+  line 4: 192 bytes, 1 hits | unique = []
+  line 5: 16 bytes, 61 hits | for x in nums:
+  line 7: 8 bytes, 19 hits | unique.append(x)
+Diagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.
+Function-level cProfile:
+         23 function calls in 0.000 seconds
+
+   Ordered by: cumulative time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+        1    0.000    0.000    0.000    0.000 <effilearner_candidate>:3(removeDuplicates)
+       19    0.000    0.000    0.000    0.000 {method 'append' of 'list' objects}
+        2    0.000    0.000    0.000    0.000 {built-in method builtins.len}
+
+
+
+Preserve the public method signature and behavior, including in-place mutations. Optimize the bottleneck and explain time/memory tradeoffs. Return the complete Solution class.

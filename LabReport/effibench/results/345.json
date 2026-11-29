@@ -1,0 +1,553 @@
+{
+  "task_id": 345,
+  "name": "Reverse Vowels of a String",
+  "seed": 20261201,
+  "versions": {
+    "canonical": {
+      "raw_official": {
+        "small_test_cases": {
+          "status": "error",
+          "error": "AssertionError: ",
+          "trace": "Traceback (most recent call last):\n  File \"D:\\大模型大作业\\EffiGen-WangErFeng\\EffiGen-lab-main\\LabReport\\effibench\\worker.py\", line 43, in official\n    exec(compile(task[key],f'<official {key}>','exec'),ns)\n  File \"<official small_test_cases>\", line 6, in <module>\nAssertionError\n"
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "official": {
+        "small_test_cases": {
+          "status": "ok",
+          "assertions": 6
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "code_sha256": "39dffb5a327ec44794f43fb4122a39d9c540b9d31126fdeaae7c49188511bfca",
+      "holdout_cases": 83,
+      "holdout_failures": [],
+      "passed": true,
+      "seconds": 0.00074593,
+      "samples_seconds": [
+        [
+          0.0010662,
+          0.0008219,
+          0.0008264,
+          0.0008155,
+          0.0008275,
+          0.0008903,
+          0.0007772,
+          0.0007847,
+          0.0007514,
+          0.0007283,
+          0.0007285,
+          0.0007803
+        ],
+        [
+          0.0007053,
+          0.0007202,
+          0.0007155,
+          0.0006977,
+          0.0007327,
+          0.0006999,
+          0.0007238,
+          0.0007116,
+          0.0007083,
+          0.0007106,
+          0.0007174,
+          0.0007052
+        ],
+        [
+          0.0007531,
+          0.000804,
+          0.0007605,
+          0.0007428,
+          0.0007169,
+          0.0007317,
+          0.0007197,
+          0.0007001,
+          0.0006929,
+          0.0007107,
+          0.0006869,
+          0.000728
+        ]
+      ],
+      "peak_python_bytes": 90161,
+      "peak_samples_bytes": [
+        90161,
+        90161,
+        90161,
+        90161,
+        90161,
+        90161,
+        90161,
+        90161,
+        90161
+      ]
+    },
+    "baseline": {
+      "raw_official": {
+        "small_test_cases": {
+          "status": "error",
+          "error": "AssertionError: ",
+          "trace": "Traceback (most recent call last):\n  File \"D:\\大模型大作业\\EffiGen-WangErFeng\\EffiGen-lab-main\\LabReport\\effibench\\worker.py\", line 43, in official\n    exec(compile(task[key],f'<official {key}>','exec'),ns)\n  File \"<official small_test_cases>\", line 6, in <module>\nAssertionError\n"
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "official": {
+        "small_test_cases": {
+          "status": "ok",
+          "assertions": 6
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "code_sha256": "cf2d3f24be85026731837e2db7e7f1b09003c5cfb172bf205960724bf2f46ccf",
+      "holdout_cases": 83,
+      "holdout_failures": [],
+      "passed": true,
+      "seconds": 0.0016524633333333334,
+      "samples_seconds": [
+        [
+          0.0013958,
+          0.0014328,
+          0.0015982,
+          0.0016259,
+          0.0015355,
+          0.001633,
+          0.0016129,
+          0.0015952,
+          0.0016941,
+          0.0017015,
+          0.0016037,
+          0.0015866
+        ],
+        [
+          0.0015583,
+          0.0015214,
+          0.0016757,
+          0.001669,
+          0.0016015,
+          0.0017915,
+          0.0017153,
+          0.0016182,
+          0.0016177,
+          0.0017131,
+          0.0015892,
+          0.0016817
+        ],
+        [
+          0.0016432,
+          0.0016478,
+          0.0015764,
+          0.0016068,
+          0.00171,
+          0.0017917,
+          0.00163,
+          0.0015658,
+          0.0017935,
+          0.0019876,
+          0.0018293,
+          0.0021062
+        ]
+      ],
+      "peak_python_bytes": 42206,
+      "peak_samples_bytes": [
+        42222,
+        42222,
+        42222,
+        42184,
+        42184,
+        42184,
+        42206,
+        42206,
+        42206
+      ]
+    },
+    "optimized": {
+      "raw_official": {
+        "small_test_cases": {
+          "status": "error",
+          "error": "AssertionError: ",
+          "trace": "Traceback (most recent call last):\n  File \"D:\\大模型大作业\\EffiGen-WangErFeng\\EffiGen-lab-main\\LabReport\\effibench\\worker.py\", line 43, in official\n    exec(compile(task[key],f'<official {key}>','exec'),ns)\n  File \"<official small_test_cases>\", line 6, in <module>\nAssertionError\n"
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "official": {
+        "small_test_cases": {
+          "status": "ok",
+          "assertions": 6
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "code_sha256": "14986474619e576d5032023d154ae900708fa7ac1a2d48414a7ece1df5fdf48c",
+      "holdout_cases": 83,
+      "holdout_failures": [],
+      "passed": true,
+      "seconds": 0.0007262,
+      "samples_seconds": [
+        [
+          0.0007256,
+          0.0007085,
+          0.0007108,
+          0.000714,
+          0.0006849,
+          0.000693,
+          0.0006965,
+          0.0006937,
+          0.0006846,
+          0.0006855,
+          0.0007107,
+          0.0007025
+        ],
+        [
+          0.0007054,
+          0.0007059,
+          0.0007156,
+          0.000723,
+          0.0007769,
+          0.0007552,
+          0.000728,
+          0.0007405,
+          0.0007723,
+          0.0007352,
+          0.0007154,
+          0.0007244
+        ],
+        [
+          0.0006951,
+          0.0007812,
+          0.000814,
+          0.0007591,
+          0.0007681,
+          0.0007525,
+          0.0007374,
+          0.0007427,
+          0.0007385,
+          0.0007462,
+          0.0007294,
+          0.0007153
+        ]
+      ],
+      "peak_python_bytes": 90161,
+      "peak_samples_bytes": [
+        90161,
+        90161,
+        90161,
+        90161,
+        90161,
+        90161,
+        90161,
+        90161,
+        90161
+      ]
+    }
+  },
+  "performance_input_shapes": [
+    [
+      {
+        "str_len": 10000
+      }
+    ],
+    [
+      {
+        "str_len": 10000
+      }
+    ],
+    [
+      {
+        "str_len": 10000
+      }
+    ]
+  ],
+  "selection": {
+    "task_id": 345,
+    "name": "Reverse Vowels of a String",
+    "seed": 20261129,
+    "versions": {
+      "canonical": {
+        "raw_official": {
+          "small_test_cases": {
+            "status": "error",
+            "error": "AssertionError: ",
+            "trace": "Traceback (most recent call last):\n  File \"D:\\大模型大作业\\EffiGen-WangErFeng\\EffiGen-lab-main\\LabReport\\effibench\\worker.py\", line 43, in official\n    exec(compile(task[key],f'<official {key}>','exec'),ns)\n  File \"<official small_test_cases>\", line 6, in <module>\nAssertionError\n"
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "official": {
+          "small_test_cases": {
+            "status": "ok",
+            "assertions": 6
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "code_sha256": "39dffb5a327ec44794f43fb4122a39d9c540b9d31126fdeaae7c49188511bfca",
+        "holdout_cases": 83,
+        "holdout_failures": [],
+        "passed": true,
+        "seconds": 0.00077914,
+        "samples_seconds": [
+          [
+            0.0008271,
+            0.0007305,
+            0.0007398,
+            0.000733,
+            0.0007382,
+            0.0008903,
+            0.0007468,
+            0.0008297,
+            0.0007387,
+            0.0008252,
+            0.0008026,
+            0.0007509
+          ],
+          [
+            0.0007463,
+            0.0007274,
+            0.000722,
+            0.0007415,
+            0.0007119,
+            0.0007087,
+            0.0007509,
+            0.0007783,
+            0.0008026,
+            0.000858,
+            0.0009039,
+            0.0008284
+          ],
+          [
+            0.0008451,
+            0.0007894,
+            0.0008737,
+            0.0008049,
+            0.0008164,
+            0.0009663,
+            0.0007976,
+            0.0007766,
+            0.0007488,
+            0.0007404,
+            0.000782,
+            0.0007311
+          ]
+        ],
+        "peak_python_bytes": 90161,
+        "peak_samples_bytes": [
+          90161,
+          90161,
+          90161,
+          90161,
+          90161,
+          90161,
+          90161,
+          90161,
+          90161
+        ]
+      },
+      "baseline": {
+        "raw_official": {
+          "small_test_cases": {
+            "status": "error",
+            "error": "AssertionError: ",
+            "trace": "Traceback (most recent call last):\n  File \"D:\\大模型大作业\\EffiGen-WangErFeng\\EffiGen-lab-main\\LabReport\\effibench\\worker.py\", line 43, in official\n    exec(compile(task[key],f'<official {key}>','exec'),ns)\n  File \"<official small_test_cases>\", line 6, in <module>\nAssertionError\n"
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "official": {
+          "small_test_cases": {
+            "status": "ok",
+            "assertions": 6
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "code_sha256": "cf2d3f24be85026731837e2db7e7f1b09003c5cfb172bf205960724bf2f46ccf",
+        "holdout_cases": 83,
+        "holdout_failures": [],
+        "passed": true,
+        "seconds": 0.00197292,
+        "samples_seconds": [
+          [
+            0.0015081,
+            0.0014723,
+            0.001489,
+            0.0014478,
+            0.0015208,
+            0.0016769,
+            0.0015513,
+            0.0016345,
+            0.001538,
+            0.0019529,
+            0.0019578,
+            0.0022376
+          ],
+          [
+            0.0019615,
+            0.0020642,
+            0.0022638,
+            0.0028278,
+            0.0021054,
+            0.0021768,
+            0.002092,
+            0.002293,
+            0.0019758,
+            0.002006,
+            0.002053,
+            0.002111
+          ],
+          [
+            0.0020742,
+            0.0022156,
+            0.0022691,
+            0.00214,
+            0.0022262,
+            0.0021944,
+            0.0021357,
+            0.0020638,
+            0.0021857,
+            0.0020793,
+            0.0023908,
+            0.0022248
+          ]
+        ],
+        "peak_python_bytes": 42194,
+        "peak_samples_bytes": [
+          42194,
+          42194,
+          42194,
+          42267,
+          42267,
+          42267,
+          42074,
+          42074,
+          42074
+        ]
+      },
+      "optimized": {
+        "raw_official": {
+          "small_test_cases": {
+            "status": "error",
+            "error": "AssertionError: ",
+            "trace": "Traceback (most recent call last):\n  File \"D:\\大模型大作业\\EffiGen-WangErFeng\\EffiGen-lab-main\\LabReport\\effibench\\worker.py\", line 43, in official\n    exec(compile(task[key],f'<official {key}>','exec'),ns)\n  File \"<official small_test_cases>\", line 6, in <module>\nAssertionError\n"
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "official": {
+          "small_test_cases": {
+            "status": "ok",
+            "assertions": 6
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "code_sha256": "14986474619e576d5032023d154ae900708fa7ac1a2d48414a7ece1df5fdf48c",
+        "holdout_cases": 83,
+        "holdout_failures": [],
+        "passed": true,
+        "seconds": 0.0007222966666666666,
+        "samples_seconds": [
+          [
+            0.0007542,
+            0.0007623,
+            0.00077,
+            0.00075,
+            0.0007316,
+            0.0007437,
+            0.0007408,
+            0.0007788,
+            0.000768,
+            0.0007209,
+            0.0007099,
+            0.0007103
+          ],
+          [
+            0.000692,
+            0.0007333,
+            0.0007139,
+            0.0007216,
+            0.0007116,
+            0.0006916,
+            0.000696,
+            0.0007815,
+            0.0007153,
+            0.0007258,
+            0.0007195,
+            0.0007028
+          ],
+          [
+            0.0009359,
+            0.0007183,
+            0.0007154,
+            0.0006877,
+            0.0007136,
+            0.0006912,
+            0.0006861,
+            0.0007469,
+            0.0006952,
+            0.0006958,
+            0.000708,
+            0.0007132
+          ]
+        ],
+        "peak_python_bytes": 90161,
+        "peak_samples_bytes": [
+          90161,
+          90161,
+          90161,
+          90161,
+          90161,
+          90161,
+          90161,
+          90161,
+          90161
+        ]
+      }
+    },
+    "performance_input_shapes": [
+      [
+        {
+          "str_len": 10000
+        }
+      ],
+      [
+        {
+          "str_len": 10000
+        }
+      ],
+      [
+        {
+          "str_len": 10000
+        }
+      ]
+    ]
+  },
+  "category": "two_pointers"
+}

@@ -1,0 +1,4 @@
+[
+  {"task_id":345,"suite":"small_test_cases","old":"assert solution.reverseVowels(\"Example\") == \"Exmlpae\"","new":"assert solution.reverseVowels(\"Example\") == \"examplE\"","reason":"Vowels E,a,e reverse to e,a,E; all consonant positions remain unchanged."},
+  {"task_id":345,"suite":"small_test_cases","old":"assert solution.reverseVowels(\"No vowels\") == \"No vowels\"","new":"assert solution.reverseVowels(\"No vowels\") == \"Ne vowols\"","reason":"The string does contain vowels o,o,e; reversing them yields e,o,o."}
+]

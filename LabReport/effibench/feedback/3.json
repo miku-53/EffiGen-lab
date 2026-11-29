@@ -1,0 +1,66 @@
+{
+  "profile": {
+    "time_top": [
+      {
+        "line": 11,
+        "source": "best = max(best, j-i+1)",
+        "seconds": 0.0002361999999999984,
+        "hits": 393,
+        "positive_net_bytes": 0,
+        "max_live_python_bytes": 0
+      },
+      {
+        "line": 7,
+        "source": "for j in range(i, len(s)):",
+        "seconds": 0.000231500000000001,
+        "hits": 453,
+        "positive_net_bytes": 0,
+        "max_live_python_bytes": 0
+      },
+      {
+        "line": 8,
+        "source": "if s[j] in seen:",
+        "seconds": 0.00022720000000000116,
+        "hits": 443,
+        "positive_net_bytes": 0,
+        "max_live_python_bytes": 0
+      }
+    ],
+    "memory_top": [
+      {
+        "line": 10,
+        "source": "seen.add(s[j])",
+        "seconds": 0.0020821000000000012,
+        "hits": 393,
+        "positive_net_bytes": 15820,
+        "max_live_python_bytes": 3612
+      },
+      {
+        "line": 4,
+        "source": "best = 0",
+        "seconds": 6.7e-06,
+        "hits": 1,
+        "positive_net_bytes": 192,
+        "max_live_python_bytes": 1468
+      },
+      {
+        "line": 6,
+        "source": "seen = set()",
+        "seconds": 0.00036889999999999964,
+        "hits": 60,
+        "positive_net_bytes": 184,
+        "max_live_python_bytes": 3068
+      }
+    ],
+    "profile_peak_python_bytes": 3732,
+    "cprofile_function_report": "         849 function calls in 0.000 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.000    0.000 <effilearner_candidate>:3(lengthOfLongestSubstring)\n      393    0.000    0.000    0.000    0.000 {built-in method builtins.max}\n      393    0.000    0.000    0.000    0.000 {method 'add' of 'set' objects}\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n       61    0.000    0.000    0.000    0.000 {built-in method builtins.len}\n\n\n",
+    "limitations": "Diagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.",
+    "task_id": 3,
+    "profile_seed": 20261128,
+    "profile_scale": "profile",
+    "baseline_sha256": "e1f059dcda6c9d5862f0564c88ddfd9e67693db37d0d8ddc87d18b99539b739a",
+    "profile_args_repr": "('lstzpjyvbscxegrunfqkpecipeaejvxhvffmvytjufvfxccjsavahknjiybx',)"
+  },
+  "prompt": "\nGiven a string `s`, find the length of the **longest** **substring** without repeating characters.\n\n\n \n\n\n**Example 1:**\n\n\n\n```\n\n**Input:** s = \"abcabcbb\"\n**Output:** 3\n**Explanation:** The answer is \"abc\", with the length of 3.\n\n```\n\n**Example 2:**\n\n\n\n```\n\n**Input:** s = \"bbbbb\"\n**Output:** 1\n**Explanation:** The answer is \"b\", with the length of 1.\n\n```\n\n**Example 3:**\n\n\n\n```\n\n**Input:** s = \"pwwkew\"\n**Output:** 3\n**Explanation:** The answer is \"wke\", with the length of 3.\nNotice that the answer must be a substring, \"pwke\" is a subsequence and not a substring.\n\n```\n\n \n\n\n**Constraints:**\n\n\n* `0 <= s.length <= 5 * 104`\n* `s` consists of English letters, digits, symbols and spaces.\n\n\n\n\nAUDITED OPEN EXAMPLES:\n\nsolution = Solution()\nassert solution.lengthOfLongestSubstring(\"abcabcbb\") == 3\nassert solution.lengthOfLongestSubstring(\"bbbbb\") == 1\nassert solution.lengthOfLongestSubstring(\"pwwkew\") == 3\n\n\nPROFILE INPUT:\n('lstzpjyvbscxegrunfqkpecipeaejvxhvffmvytjufvfxccjsavahknjiybx',)\n\nINITIAL CODE:\n# GPT-authored straightforward educational baseline; not a blind model sample.\nclass Solution:\n    def lengthOfLongestSubstring(self, s):\n        best = 0\n        for i in range(len(s)):\n            seen = set()\n            for j in range(i, len(s)):\n                if s[j] in seen:\n                    break\n                seen.add(s[j])\n                best = max(best, j-i+1)\n        return best\n\n\nEffiLearner-style execution feedback for the supplied representative input.\nApproximate TIME hotspots (untraced benchmark is reported separately):\n  line 11: 0.000236 s, 393 hits | best = max(best, j-i+1)\n  line 7: 0.000232 s, 453 hits | for j in range(i, len(s)):\n  line 8: 0.000227 s, 443 hits | if s[j] in seen:\nApproximate MEMORY hotspots (positive net Python allocation between line events):\n  line 10: 15820 bytes, 393 hits | seen.add(s[j])\n  line 4: 192 bytes, 1 hits | best = 0\n  line 6: 184 bytes, 60 hits | seen = set()\nDiagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.\nFunction-level cProfile:\n         849 function calls in 0.000 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.000    0.000 <effilearner_candidate>:3(lengthOfLongestSubstring)\n      393    0.000    0.000    0.000    0.000 {built-in method builtins.max}\n      393    0.000    0.000    0.000    0.000 {method 'add' of 'set' objects}\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n       61    0.000    0.000    0.000    0.000 {built-in method builtins.len}\n\n\n\nPreserve the public method signature and behavior, including in-place mutations. Optimize the bottleneck and explain time/memory tradeoffs. Return the complete Solution class.",
+  "prompt_provenance": "Reusable prompt assembled from the saved actual profile. The Codex session inspected a condensed per-task hotspot summary; this file is not an API transcript."
+}

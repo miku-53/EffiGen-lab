@@ -1,0 +1,541 @@
+{
+  "task_id": 62,
+  "name": "Unique Paths",
+  "seed": 20261201,
+  "versions": {
+    "canonical": {
+      "raw_official": {
+        "small_test_cases": {
+          "status": "ok",
+          "assertions": 2
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "official": {
+        "small_test_cases": {
+          "status": "ok",
+          "assertions": 2
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "code_sha256": "7ec194bf28e0de3a253cc0f31d0e499b67897cd46571e10572ed35ef20f420ac",
+      "holdout_cases": 83,
+      "holdout_failures": [],
+      "passed": true,
+      "seconds": 1.8353333333333336e-05,
+      "samples_seconds": [
+        [
+          2.76e-05,
+          1.94e-05,
+          1.82e-05,
+          1.69e-05,
+          2.57e-05,
+          2.19e-05,
+          2.25e-05,
+          2.37e-05,
+          2.44e-05,
+          1.72e-05,
+          1.61e-05,
+          1.69e-05
+        ],
+        [
+          1.61e-05,
+          1.62e-05,
+          1.54e-05,
+          2e-05,
+          1.65e-05,
+          1.74e-05,
+          1.9e-05,
+          4.25e-05,
+          1.79e-05,
+          1.81e-05,
+          1.52e-05,
+          1.5e-05
+        ],
+        [
+          1.66e-05,
+          1.72e-05,
+          1.49e-05,
+          1.43e-05,
+          2.4e-05,
+          1.63e-05,
+          2.02e-05,
+          1.97e-05,
+          1.77e-05,
+          1.49e-05,
+          1.99e-05,
+          1.46e-05
+        ]
+      ],
+      "peak_python_bytes": 888,
+      "peak_samples_bytes": [
+        928,
+        928,
+        928,
+        848,
+        848,
+        848,
+        888,
+        888,
+        888
+      ]
+    },
+    "baseline": {
+      "raw_official": {
+        "small_test_cases": {
+          "status": "ok",
+          "assertions": 2
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "official": {
+        "small_test_cases": {
+          "status": "ok",
+          "assertions": 2
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "code_sha256": "e97610e8c8ebf11d9853168f83598dc42b029fe1285a0fe051721afe38ac62f1",
+      "holdout_cases": 83,
+      "holdout_failures": [],
+      "passed": true,
+      "seconds": 2.593e-05,
+      "samples_seconds": [
+        [
+          3.38e-05,
+          2.28e-05,
+          2.32e-05,
+          2.25e-05,
+          2.29e-05,
+          2.14e-05,
+          2.55e-05,
+          2.79e-05,
+          4.12e-05,
+          4.34e-05,
+          2.69e-05,
+          2.35e-05
+        ],
+        [
+          2.14e-05,
+          2.27e-05,
+          2.19e-05,
+          2.22e-05,
+          2.26e-05,
+          2.63e-05,
+          2.61e-05,
+          8.05e-05,
+          2.34e-05,
+          2.21e-05,
+          2.31e-05,
+          2.8e-05
+        ],
+        [
+          2.23e-05,
+          2.27e-05,
+          2.18e-05,
+          2.18e-05,
+          2.3e-05,
+          3.31e-05,
+          2.61e-05,
+          2.76e-05,
+          2.58e-05,
+          3.66e-05,
+          3.56e-05,
+          3.13e-05
+        ]
+      ],
+      "peak_python_bytes": 6800,
+      "peak_samples_bytes": [
+        7184,
+        7184,
+        7184,
+        6416,
+        6416,
+        6416,
+        6800,
+        6800,
+        6800
+      ]
+    },
+    "optimized": {
+      "raw_official": {
+        "small_test_cases": {
+          "status": "ok",
+          "assertions": 2
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "official": {
+        "small_test_cases": {
+          "status": "ok",
+          "assertions": 2
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "code_sha256": "c012c12291b457632b9e91e8c7b568c6871f79f79d5c3df73149c09ccff157b3",
+      "holdout_cases": 83,
+      "holdout_failures": [],
+      "passed": true,
+      "seconds": 5.76e-06,
+      "samples_seconds": [
+        [
+          5.7e-06,
+          4.5e-06,
+          3e-06,
+          8.2e-06,
+          3.4e-06,
+          2.6e-06,
+          6.6e-06,
+          6.7e-06,
+          3.8e-06,
+          4e-06,
+          2.6e-06,
+          3.9e-06
+        ],
+        [
+          5e-06,
+          2.5e-06,
+          9.8e-06,
+          5.1e-06,
+          3.8e-06,
+          7.7e-06,
+          4.9e-06,
+          4.5e-06,
+          4.5e-06,
+          8.6e-06,
+          7.2e-06,
+          1.02e-05
+        ],
+        [
+          1.07e-05,
+          6.5e-06,
+          5.2e-06,
+          3.4e-06,
+          3.5e-06,
+          3e-06,
+          1.5e-05,
+          8.4e-06,
+          6e-06,
+          4.5e-06,
+          1.1e-05,
+          8.3e-06
+        ]
+      ],
+      "peak_python_bytes": 104,
+      "peak_samples_bytes": [
+        104,
+        104,
+        104,
+        104,
+        104,
+        104,
+        104,
+        104,
+        104
+      ]
+    }
+  },
+  "performance_input_shapes": [
+    [
+      12,
+      20
+    ],
+    [
+      12,
+      18
+    ],
+    [
+      12,
+      19
+    ]
+  ],
+  "selection": {
+    "task_id": 62,
+    "name": "Unique Paths",
+    "seed": 20261129,
+    "versions": {
+      "canonical": {
+        "raw_official": {
+          "small_test_cases": {
+            "status": "ok",
+            "assertions": 2
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "official": {
+          "small_test_cases": {
+            "status": "ok",
+            "assertions": 2
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "code_sha256": "7ec194bf28e0de3a253cc0f31d0e499b67897cd46571e10572ed35ef20f420ac",
+        "holdout_cases": 83,
+        "holdout_failures": [],
+        "passed": true,
+        "seconds": 1.601333333333333e-05,
+        "samples_seconds": [
+          [
+            2.22e-05,
+            1.69e-05,
+            1.64e-05,
+            1.63e-05,
+            1.64e-05,
+            1.62e-05,
+            1.63e-05,
+            1.65e-05,
+            1.65e-05,
+            1.61e-05,
+            1.81e-05,
+            1.59e-05
+          ],
+          [
+            1.49e-05,
+            1.47e-05,
+            1.51e-05,
+            1.45e-05,
+            1.43e-05,
+            1.58e-05,
+            1.37e-05,
+            1.44e-05,
+            1.47e-05,
+            1.47e-05,
+            1.43e-05,
+            1.43e-05
+          ],
+          [
+            1.88e-05,
+            1.76e-05,
+            1.72e-05,
+            1.56e-05,
+            1.63e-05,
+            1.58e-05,
+            1.5e-05,
+            1.83e-05,
+            1.72e-05,
+            1.76e-05,
+            1.55e-05,
+            1.77e-05
+          ]
+        ],
+        "peak_python_bytes": 888,
+        "peak_samples_bytes": [
+          928,
+          928,
+          928,
+          848,
+          848,
+          848,
+          888,
+          888,
+          888
+        ]
+      },
+      "baseline": {
+        "raw_official": {
+          "small_test_cases": {
+            "status": "ok",
+            "assertions": 2
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "official": {
+          "small_test_cases": {
+            "status": "ok",
+            "assertions": 2
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "code_sha256": "e97610e8c8ebf11d9853168f83598dc42b029fe1285a0fe051721afe38ac62f1",
+        "holdout_cases": 83,
+        "holdout_failures": [],
+        "passed": true,
+        "seconds": 2.1093333333333334e-05,
+        "samples_seconds": [
+          [
+            2.19e-05,
+            2.31e-05,
+            2.24e-05,
+            2.22e-05,
+            2.09e-05,
+            2.03e-05,
+            2.25e-05,
+            2.07e-05,
+            2.34e-05,
+            2.09e-05,
+            2.19e-05,
+            2.22e-05
+          ],
+          [
+            2.22e-05,
+            1.85e-05,
+            1.95e-05,
+            1.83e-05,
+            1.93e-05,
+            1.92e-05,
+            1.83e-05,
+            2.43e-05,
+            1.96e-05,
+            2.02e-05,
+            1.92e-05,
+            1.95e-05
+          ],
+          [
+            2.09e-05,
+            2.02e-05,
+            2.41e-05,
+            2.13e-05,
+            2.03e-05,
+            2.32e-05,
+            2.22e-05,
+            2.25e-05,
+            2.04e-05,
+            2.1e-05,
+            2.47e-05,
+            2.27e-05
+          ]
+        ],
+        "peak_python_bytes": 6800,
+        "peak_samples_bytes": [
+          7184,
+          7184,
+          7184,
+          6416,
+          6416,
+          6416,
+          6800,
+          6800,
+          6800
+        ]
+      },
+      "optimized": {
+        "raw_official": {
+          "small_test_cases": {
+            "status": "ok",
+            "assertions": 2
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "official": {
+          "small_test_cases": {
+            "status": "ok",
+            "assertions": 2
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "code_sha256": "c012c12291b457632b9e91e8c7b568c6871f79f79d5c3df73149c09ccff157b3",
+        "holdout_cases": 83,
+        "holdout_failures": [],
+        "passed": true,
+        "seconds": 3.2033333333333333e-06,
+        "samples_seconds": [
+          [
+            3.9e-06,
+            3.3e-06,
+            6.4e-06,
+            3.3e-06,
+            2.4e-06,
+            2.9e-06,
+            2.1e-06,
+            2.8e-06,
+            3.7e-06,
+            3.2e-06,
+            3.3e-06,
+            2.3e-06
+          ],
+          [
+            3e-06,
+            2.1e-06,
+            3.6e-06,
+            2.1e-06,
+            3.6e-06,
+            2.1e-06,
+            1.01e-05,
+            6.2e-06,
+            2.8e-06,
+            4.3e-06,
+            3.5e-06,
+            4e-06
+          ],
+          [
+            3.6e-06,
+            2e-06,
+            3e-06,
+            2.1e-06,
+            3e-06,
+            3.3e-06,
+            2.4e-06,
+            2.9e-06,
+            4.6e-06,
+            4.4e-06,
+            2.2e-06,
+            2.9e-06
+          ]
+        ],
+        "peak_python_bytes": 104,
+        "peak_samples_bytes": [
+          104,
+          104,
+          104,
+          104,
+          104,
+          104,
+          104,
+          104,
+          104
+        ]
+      }
+    },
+    "performance_input_shapes": [
+      [
+        12,
+        20
+      ],
+      [
+        12,
+        18
+      ],
+      [
+        12,
+        19
+      ]
+    ]
+  },
+  "category": "dynamic_programming"
+}

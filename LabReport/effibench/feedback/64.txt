@@ -1,0 +1,101 @@
+
+Given a `m x n` `grid` filled with non-negative numbers, find a path from top left to bottom right, which minimizes the sum of all numbers along its path.
+
+
+**Note:** You can only move either down or right at any point in time.
+
+
+ 
+
+
+**Example 1:**
+
+
+![](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/0000-0099/0064.Minimum%20Path%20Sum/images/minpath.jpg)
+
+```
+
+**Input:** grid = [[1,3,1],[1,5,1],[4,2,1]]
+**Output:** 7
+**Explanation:** Because the path 1 → 3 → 1 → 1 → 1 minimizes the sum.
+
+```
+
+**Example 2:**
+
+
+
+```
+
+**Input:** grid = [[1,2,3],[4,5,6]]
+**Output:** 12
+
+```
+
+ 
+
+
+**Constraints:**
+
+
+* `m == grid.length`
+* `n == grid[i].length`
+* `1 <= m, n <= 200`
+* `0 <= grid[i][j] <= 200`
+
+
+
+
+AUDITED OPEN EXAMPLES:
+
+solution = Solution()
+assert solution.minPathSum([[1,3,1],[1,5,1],[4,2,1]]) == 7
+assert solution.minPathSum([[1,2,3],[4,5,6]]) == 12
+
+
+PROFILE INPUT:
+([[14, 3, 3, 0, 12, 12, 11, 17, 1, 7, 11, 3], [15, 6, 15, 8, 11, 19, 1, 16, 3, 7, 13, 13], [13, 19, 10, 5, 2, 10, 19, 7, 6, 13, 0, 4], [5, 12, 12, 8, 9, 7, 7, 17, 16, 8, 15, 11], [6, 1, 6, 7, 2, 2, 2, 3, 19, 11, 3, 0], [12, 0, 9, 19, 12, 19, 17, 11, 10, 5, 1, 7], [3, 17, 6, 17, 19, 6, 12, 17, 18, 13, 19, 12], [15, 1, 11, 10, 1, 17, 12, 13, 14, 1, 1, 13], [15, 5, 1, 12, 15, 19, 1, 9, 19, 19, 8, 13], [4, 10, 15, 1, 19, 1, 2, 4, 17, 13, 3, 0], [2, 6, 9, 11, 15, 11, 4, 2, 11, 12, 17, 7], [14, 19, 12, 18, 0, 2, 16, 14, 5, 15, 2, 10]],)
+
+INITIAL CODE:
+# GPT-authored straightforward educational baseline; not a blind model sample.
+class Solution:
+    def minPathSum(self, grid):
+        m,n = len(grid),len(grid[0])
+        dp = [[0]*n for _ in range(m)]
+        for i in range(m):
+            for j in range(n):
+                if i==0 and j==0:
+                    dp[i][j]=grid[i][j]
+                elif i==0:
+                    dp[i][j]=dp[i][j-1]+grid[i][j]
+                elif j==0:
+                    dp[i][j]=dp[i-1][j]+grid[i][j]
+                else:
+                    dp[i][j]=min(dp[i-1][j],dp[i][j-1])+grid[i][j]
+        return dp[-1][-1]
+
+
+EffiLearner-style execution feedback for the supplied representative input.
+Approximate TIME hotspots (untraced benchmark is reported separately):
+  line 15: 0.000080 s, 121 hits | dp[i][j]=min(dp[i-1][j],dp[i][j-1])+grid[i][j]
+  line 7: 0.000074 s, 156 hits | for j in range(n):
+  line 8: 0.000068 s, 144 hits | if i==0 and j==0:
+Approximate MEMORY hotspots (positive net Python allocation between line events):
+  line 5: 928 bytes, 13 hits | dp = [[0]*n for _ in range(m)]
+  line 4: 192 bytes, 1 hits | m,n = len(grid),len(grid[0])
+  line 6: 0 bytes, 13 hits | for i in range(m):
+Diagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.
+Function-level cProfile:
+         125 function calls in 0.000 seconds
+
+   Ordered by: cumulative time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.000    0.000 <effilearner_candidate>:3(minPathSum)
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+      121    0.000    0.000    0.000    0.000 {built-in method builtins.min}
+        2    0.000    0.000    0.000    0.000 {built-in method builtins.len}
+
+
+
+Preserve the public method signature and behavior, including in-place mutations. Optimize the bottleneck and explain time/memory tradeoffs. Return the complete Solution class.

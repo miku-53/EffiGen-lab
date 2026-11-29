@@ -1,0 +1,66 @@
+{
+  "profile": {
+    "time_top": [
+      {
+        "line": 15,
+        "source": "dp[i][j]=min(dp[i-1][j],dp[i][j-1])+grid[i][j]",
+        "seconds": 8.000000000000002e-05,
+        "hits": 121,
+        "positive_net_bytes": 0,
+        "max_live_python_bytes": 0
+      },
+      {
+        "line": 7,
+        "source": "for j in range(n):",
+        "seconds": 7.409999999999994e-05,
+        "hits": 156,
+        "positive_net_bytes": 0,
+        "max_live_python_bytes": 0
+      },
+      {
+        "line": 8,
+        "source": "if i==0 and j==0:",
+        "seconds": 6.759999999999995e-05,
+        "hits": 144,
+        "positive_net_bytes": 0,
+        "max_live_python_bytes": 0
+      }
+    ],
+    "memory_top": [
+      {
+        "line": 5,
+        "source": "dp = [[0]*n for _ in range(m)]",
+        "seconds": 8.42e-05,
+        "hits": 13,
+        "positive_net_bytes": 928,
+        "max_live_python_bytes": 4820
+      },
+      {
+        "line": 4,
+        "source": "m,n = len(grid),len(grid[0])",
+        "seconds": 6.7e-06,
+        "hits": 1,
+        "positive_net_bytes": 192,
+        "max_live_python_bytes": 3300
+      },
+      {
+        "line": 6,
+        "source": "for i in range(m):",
+        "seconds": 7.04e-05,
+        "hits": 13,
+        "positive_net_bytes": 0,
+        "max_live_python_bytes": 6560
+      }
+    ],
+    "profile_peak_python_bytes": 6924,
+    "cprofile_function_report": "         125 function calls in 0.000 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.000    0.000 <effilearner_candidate>:3(minPathSum)\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n      121    0.000    0.000    0.000    0.000 {built-in method builtins.min}\n        2    0.000    0.000    0.000    0.000 {built-in method builtins.len}\n\n\n",
+    "limitations": "Diagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.",
+    "task_id": 64,
+    "profile_seed": 20261128,
+    "profile_scale": "profile",
+    "baseline_sha256": "d4acb3f55acb71c91dc57287ec6afe042582dfd2dc6d557c61f16e0b303aa0a3",
+    "profile_args_repr": "([[14, 3, 3, 0, 12, 12, 11, 17, 1, 7, 11, 3], [15, 6, 15, 8, 11, 19, 1, 16, 3, 7, 13, 13], [13, 19, 10, 5, 2, 10, 19, 7, 6, 13, 0, 4], [5, 12, 12, 8, 9, 7, 7, 17, 16, 8, 15, 11], [6, 1, 6, 7, 2, 2, 2, 3, 19, 11, 3, 0], [12, 0, 9, 19, 12, 19, 17, 11, 10, 5, 1, 7], [3, 17, 6, 17, 19, 6, 12, 17, 18, 13, 19, 12], [15, 1, 11, 10, 1, 17, 12, 13, 14, 1, 1, 13], [15, 5, 1, 12, 15, 19, 1, 9, 19, 19, 8, 13], [4, 10, 15, 1, 19, 1, 2, 4, 17, 13, 3, 0], [2, 6, 9, 11, 15, 11, 4, 2, 11, 12, 17, 7], [14, 19, 12, 18, 0, 2, 16, 14, 5, 15, 2, 10]],)"
+  },
+  "prompt": "\nGiven a `m x n` `grid` filled with non-negative numbers, find a path from top left to bottom right, which minimizes the sum of all numbers along its path.\n\n\n**Note:** You can only move either down or right at any point in time.\n\n\n \n\n\n**Example 1:**\n\n\n![](https://fastly.jsdelivr.net/gh/doocs/leetcode@main/solution/0000-0099/0064.Minimum%20Path%20Sum/images/minpath.jpg)\n\n```\n\n**Input:** grid = [[1,3,1],[1,5,1],[4,2,1]]\n**Output:** 7\n**Explanation:** Because the path 1 → 3 → 1 → 1 → 1 minimizes the sum.\n\n```\n\n**Example 2:**\n\n\n\n```\n\n**Input:** grid = [[1,2,3],[4,5,6]]\n**Output:** 12\n\n```\n\n \n\n\n**Constraints:**\n\n\n* `m == grid.length`\n* `n == grid[i].length`\n* `1 <= m, n <= 200`\n* `0 <= grid[i][j] <= 200`\n\n\n\n\nAUDITED OPEN EXAMPLES:\n\nsolution = Solution()\nassert solution.minPathSum([[1,3,1],[1,5,1],[4,2,1]]) == 7\nassert solution.minPathSum([[1,2,3],[4,5,6]]) == 12\n\n\nPROFILE INPUT:\n([[14, 3, 3, 0, 12, 12, 11, 17, 1, 7, 11, 3], [15, 6, 15, 8, 11, 19, 1, 16, 3, 7, 13, 13], [13, 19, 10, 5, 2, 10, 19, 7, 6, 13, 0, 4], [5, 12, 12, 8, 9, 7, 7, 17, 16, 8, 15, 11], [6, 1, 6, 7, 2, 2, 2, 3, 19, 11, 3, 0], [12, 0, 9, 19, 12, 19, 17, 11, 10, 5, 1, 7], [3, 17, 6, 17, 19, 6, 12, 17, 18, 13, 19, 12], [15, 1, 11, 10, 1, 17, 12, 13, 14, 1, 1, 13], [15, 5, 1, 12, 15, 19, 1, 9, 19, 19, 8, 13], [4, 10, 15, 1, 19, 1, 2, 4, 17, 13, 3, 0], [2, 6, 9, 11, 15, 11, 4, 2, 11, 12, 17, 7], [14, 19, 12, 18, 0, 2, 16, 14, 5, 15, 2, 10]],)\n\nINITIAL CODE:\n# GPT-authored straightforward educational baseline; not a blind model sample.\nclass Solution:\n    def minPathSum(self, grid):\n        m,n = len(grid),len(grid[0])\n        dp = [[0]*n for _ in range(m)]\n        for i in range(m):\n            for j in range(n):\n                if i==0 and j==0:\n                    dp[i][j]=grid[i][j]\n                elif i==0:\n                    dp[i][j]=dp[i][j-1]+grid[i][j]\n                elif j==0:\n                    dp[i][j]=dp[i-1][j]+grid[i][j]\n                else:\n                    dp[i][j]=min(dp[i-1][j],dp[i][j-1])+grid[i][j]\n        return dp[-1][-1]\n\n\nEffiLearner-style execution feedback for the supplied representative input.\nApproximate TIME hotspots (untraced benchmark is reported separately):\n  line 15: 0.000080 s, 121 hits | dp[i][j]=min(dp[i-1][j],dp[i][j-1])+grid[i][j]\n  line 7: 0.000074 s, 156 hits | for j in range(n):\n  line 8: 0.000068 s, 144 hits | if i==0 and j==0:\nApproximate MEMORY hotspots (positive net Python allocation between line events):\n  line 5: 928 bytes, 13 hits | dp = [[0]*n for _ in range(m)]\n  line 4: 192 bytes, 1 hits | m,n = len(grid),len(grid[0])\n  line 6: 0 bytes, 13 hits | for i in range(m):\nDiagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.\nFunction-level cProfile:\n         125 function calls in 0.000 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.000    0.000 <effilearner_candidate>:3(minPathSum)\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n      121    0.000    0.000    0.000    0.000 {built-in method builtins.min}\n        2    0.000    0.000    0.000    0.000 {built-in method builtins.len}\n\n\n\nPreserve the public method signature and behavior, including in-place mutations. Optimize the bottleneck and explain time/memory tradeoffs. Return the complete Solution class.",
+  "prompt_provenance": "Reusable prompt assembled from the saved actual profile. The Codex session inspected a condensed per-task hotspot summary; this file is not an API transcript."
+}

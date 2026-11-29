@@ -1,0 +1,66 @@
+{
+  "profile": {
+    "time_top": [
+      {
+        "line": 9,
+        "source": "if tank<0:",
+        "seconds": 0.00085609999999999,
+        "hits": 1830,
+        "positive_net_bytes": 0,
+        "max_live_python_bytes": 0
+      },
+      {
+        "line": 8,
+        "source": "tank+=gas[i]-cost[i]",
+        "seconds": 0.0008534999999999919,
+        "hits": 1830,
+        "positive_net_bytes": 0,
+        "max_live_python_bytes": 0
+      },
+      {
+        "line": 6,
+        "source": "for k in range(len(gas)):",
+        "seconds": 0.0008411999999999941,
+        "hits": 1831,
+        "positive_net_bytes": 0,
+        "max_live_python_bytes": 0
+      }
+    ],
+    "memory_top": [
+      {
+        "line": 4,
+        "source": "for start in range(len(gas)-1, -1, -1):",
+        "seconds": 0.00031810000000000025,
+        "hits": 60,
+        "positive_net_bytes": 224,
+        "max_live_python_bytes": 3840
+      },
+      {
+        "line": 5,
+        "source": "tank=0",
+        "seconds": 0.00030270000000000015,
+        "hits": 60,
+        "positive_net_bytes": 0,
+        "max_live_python_bytes": 3840
+      },
+      {
+        "line": 6,
+        "source": "for k in range(len(gas)):",
+        "seconds": 0.009710899999999915,
+        "hits": 1831,
+        "positive_net_bytes": 0,
+        "max_live_python_bytes": 3872
+      }
+    ],
+    "profile_peak_python_bytes": 4080,
+    "cprofile_function_report": "         1893 function calls in 0.000 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.000    0.000 <effilearner_candidate>:3(canCompleteCircuit)\n     1891    0.000    0.000    0.000    0.000 {built-in method builtins.len}\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n\n\n",
+    "limitations": "Diagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.",
+    "task_id": 134,
+    "profile_seed": 20261128,
+    "profile_scale": "profile",
+    "baseline_sha256": "6e747acba3d35e347f2805f8213e852f305d5ac0a970a2c07fb3683a3fba17f5",
+    "profile_args_repr": "([2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])"
+  },
+  "prompt": "\nThere are `n` gas stations along a circular route, where the amount of gas at the `ith` station is `gas[i]`.\n\n\nYou have a car with an unlimited gas tank and it costs `cost[i]` of gas to travel from the `ith` station to its next `(i + 1)th` station. You begin the journey with an empty tank at one of the gas stations.\n\n\nGiven two integer arrays `gas` and `cost`, return *the starting gas station's index if you can travel around the circuit once in the clockwise direction, otherwise return* `-1`. If there exists a solution, it is **guaranteed** to be **unique**\n\n\n \n\n\n**Example 1:**\n\n\n\n```\n\n**Input:** gas = [1,2,3,4,5], cost = [3,4,5,1,2]\n**Output:** 3\n**Explanation:**\nStart at station 3 (index 3) and fill up with 4 unit of gas. Your tank = 0 + 4 = 4\nTravel to station 4. Your tank = 4 - 1 + 5 = 8\nTravel to station 0. Your tank = 8 - 2 + 1 = 7\nTravel to station 1. Your tank = 7 - 3 + 2 = 6\nTravel to station 2. Your tank = 6 - 4 + 3 = 5\nTravel to station 3. The cost is 5. Your gas is just enough to travel back to station 3.\nTherefore, return 3 as the starting index.\n\n```\n\n**Example 2:**\n\n\n\n```\n\n**Input:** gas = [2,3,4], cost = [3,4,3]\n**Output:** -1\n**Explanation:**\nYou can't start at station 0 or 1, as there is not enough gas to travel to the next station.\nLet's start at station 2 and fill up with 4 unit of gas. Your tank = 0 + 4 = 4\nTravel to station 0. Your tank = 4 - 3 + 2 = 3\nTravel to station 1. Your tank = 3 - 3 + 3 = 3\nYou cannot travel back to station 2, as it requires 4 unit of gas but you only have 3.\nTherefore, you can't travel around the circuit once no matter where you start.\n\n```\n\n \n\n\n**Constraints:**\n\n\n* `n == gas.length == cost.length`\n* `1 <= n <= 105`\n* `0 <= gas[i], cost[i] <= 104`\n\n\n\n\nAUDITED OPEN EXAMPLES:\n\nsolution = Solution()\nassert solution.canCompleteCircuit([1, 2, 3, 4, 5], [3, 4, 5, 1, 2]) == 3\nassert solution.canCompleteCircuit([2, 3, 4], [3, 4, 3]) == -1\n\n\nPROFILE INPUT:\n([2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])\n\nINITIAL CODE:\n# GPT-authored straightforward educational baseline; not a blind model sample.\nclass Solution:\n    def canCompleteCircuit(self, gas, cost):\n        for start in range(len(gas)-1, -1, -1):\n            tank=0\n            for k in range(len(gas)):\n                i=(start+k)%len(gas)\n                tank+=gas[i]-cost[i]\n                if tank<0:\n                    break\n            else:\n                return start\n        return -1\n\n\n\nEffiLearner-style execution feedback for the supplied representative input.\nApproximate TIME hotspots (untraced benchmark is reported separately):\n  line 9: 0.000856 s, 1830 hits | if tank<0:\n  line 8: 0.000853 s, 1830 hits | tank+=gas[i]-cost[i]\n  line 6: 0.000841 s, 1831 hits | for k in range(len(gas)):\nApproximate MEMORY hotspots (positive net Python allocation between line events):\n  line 4: 224 bytes, 60 hits | for start in range(len(gas)-1, -1, -1):\n  line 5: 0 bytes, 60 hits | tank=0\n  line 6: 0 bytes, 1831 hits | for k in range(len(gas)):\nDiagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.\nFunction-level cProfile:\n         1893 function calls in 0.000 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.000    0.000 <effilearner_candidate>:3(canCompleteCircuit)\n     1891    0.000    0.000    0.000    0.000 {built-in method builtins.len}\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n\n\n\nPreserve the public method signature and behavior, including in-place mutations. Optimize the bottleneck and explain time/memory tradeoffs. Return the complete Solution class.",
+  "prompt_provenance": "Reusable prompt assembled from the saved actual profile. The Codex session inspected a condensed per-task hotspot summary; this file is not an API transcript."
+}

@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>王二锋 · EffiLearner 实测案例</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f7;color:#173348;font-family:'Microsoft YaHei',Arial,sans-serif}main{max-width:1220px;margin:22px auto;padding:0 22px}.eyebrow{font-size:12px;letter-spacing:1.5px;color:#287b7f;font-weight:bold}h1{font-size:28px;margin:8px 0}.sub{font-size:13px;color:#566c7c;margin:8px 0 16px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card,.panel{background:white;border:1px solid #d7e3eb;border-radius:12px;padding:16px}.label{font-size:12px;color:#647a89}.number{font-size:29px;font-weight:700;line-height:1.5;color:#136e73}.small{font-size:12px;color:#637b8a}.columns{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}h2{font-size:17px;margin:0 0 10px}.panel p,.panel li{font-size:12px;line-height:1.6}ul{padding-left:20px;margin:0}li{margin-bottom:4px}code{font-family:Consolas,monospace;font-size:11px}pre{margin:0;background:#f4f7f9;padding:12px;border-radius:8px;white-space:pre-wrap;font:11px/1.4 Consolas,monospace;overflow-wrap:anywhere}.note{font-size:12px;line-height:1.6;color:#4d697a;background:#e1edf0;padding:12px 15px;border-radius:10px;margin-top:14px}footer{font-size:11px;color:#718696;padding:12px 0 20px}.tag{display:inline-block;border-radius:5px;background:#e4f4ed;color:#22633e;padding:3px 8px;font-size:12px}@media(max-width:800px){.stats{grid-template-columns:1fr 1fr}.columns{grid-template-columns:1fr}}</style></head><body><main>
+<div class="eyebrow">王二锋 / EFFILEARNER 风格复现 / 真实归档结果展示</div><h1>二维 DP → 一维滚动数组：最长公共子序列</h1><p class="sub">EffiBench / 1143 · 三对长度 200、203 的构造字符串 · Python 3.12.14 / Windows · E=12 去极值均值 · <span class="tag">审计后正确性通过</span></p>
+<div class="stats"><div class="card"><div class="label">初始 → 优化时间</div><div class="number">6.658 → 3.209</div><div class="small">毫秒 · 3 输入 × 12 次，无剖析计时</div></div><div class="card"><div class="label">相对初始代码加速</div><div class="number">2.07×</div><div class="small">初始时间 / 优化时间</div></div><div class="card"><div class="label">Python 分配峰值</div><div class="number">333.4 → 1.90</div><div class="small">KiB · 9 次峰值中位数，非 RSS</div></div><div class="card"><div class="label">附加 Python 峰值下降</div><div class="number">99.43%</div><div class="small">O(mn) 额外空间 → O(min(m,n))</div></div></div>
+<div class="columns"><section class="panel"><h2>真实 profile：top-3 时间热点</h2><ul><li>第 <b>7</b> 行 · 480 次 · 诊断 0.298 ms<br><code>for j in range(1,n+1):</code></li><li>第 <b>8</b> 行 · 460 次 · 诊断 0.233 ms<br><code>if text1[i-1]==text2[j-1]:</code></li><li>第 <b>11</b> 行 · 346 次 · 诊断 0.215 ms<br><code>dp[i][j]=max(dp[i-1][j],dp[i][j-1])</code></li></ul></section><section class="panel"><h2>热点如何指导这次修改</h2><p>内存热点：第 <b>5</b> 行 · 行间正净分配估计 3,584 bytes。<br><code>dp=[[0]*(n+1) for _ in range(m+1)]</code></p><p>保留一行 DP，用 <b>diagonal</b> 保存旧对角状态。时间复杂度仍为 O(mn)，减少二维表分配和索引开销。新增测试还检查最终输出一致。</p><p class="small">逐行值带追踪开销，只用于定位；上方时间来自独立无追踪评测。</p></section></div>
+<div class="columns"><section class="panel"><h2>优化前 · 二维表</h2><pre># GPT-authored straightforward educational baseline; not a blind model sample.
+class Solution:
+    def longestCommonSubsequence(self, text1, text2):
+        m,n=len(text1),len(text2)
+        dp=[[0]*(n+1) for _ in range(m+1)]
+        for i in range(1,m+1):
+            for j in range(1,n+1):
+                if text1[i-1]==text2[j-1]:
+                    dp[i][j]=dp[i-1][j-1]+1
+                else:
+                    dp[i][j]=max(dp[i-1][j],dp[i][j-1])
+        return dp[m][n]
+</pre></section><section class="panel"><h2>优化后 · 一维表 + 对角暂存</h2><pre># GPT-authored refinement after inspecting saved baseline profile feedback.
+class Solution:
+    def longestCommonSubsequence(self, text1, text2):
+        if len(text1)&lt;len(text2):
+            text1,text2=text2,text1
+        row=[0]*(len(text2)+1)
+        for a in text1:
+            diagonal=0
+            for j,b in enumerate(text2,1):
+                previous=row[j]
+                if a==b:
+                    row[j]=diagonal+1
+                elif row[j-1]&gt;row[j]:
+                    row[j]=row[j-1]
+                diagonal=previous
+        return row[-1]
+</pre></section></div>
+<div class="note">数据来自已执行的 <code>results/1143.json</code> 与正式 CSV；这是归档结果展示页的真实浏览器截图，不是原论文或模型 API 截图。代码由本次 Codex/GPT 会话生成，朴素初始版为教学设计；不代表盲测模型平均收益。</div><footer>20 题：贪心 7 + DP 7 + 双指针/滑窗 6 · 两条错误原始测试有独立审计 · 结果不用于跨模型/跨数据集排名 · 2026-11-28</footer></main></body></html>

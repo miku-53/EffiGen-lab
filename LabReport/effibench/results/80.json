@@ -1,0 +1,553 @@
+{
+  "task_id": 80,
+  "name": "Remove Duplicates from Sorted Array II",
+  "seed": 20261201,
+  "versions": {
+    "canonical": {
+      "raw_official": {
+        "small_test_cases": {
+          "status": "ok",
+          "assertions": 2
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "official": {
+        "small_test_cases": {
+          "status": "ok",
+          "assertions": 2
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "code_sha256": "fa403eab0039d421830297234316f01f72dd9c43c78be6ed51bafe2ece89cad1",
+      "holdout_cases": 83,
+      "holdout_failures": [],
+      "passed": true,
+      "seconds": 4.7249999999999997e-05,
+      "samples_seconds": [
+        [
+          4.83e-05,
+          4.73e-05,
+          4.56e-05,
+          4.52e-05,
+          4.64e-05,
+          4.54e-05,
+          4.53e-05,
+          4.98e-05,
+          4.44e-05,
+          4.62e-05,
+          4.89e-05,
+          4.59e-05
+        ],
+        [
+          7.27e-05,
+          4.66e-05,
+          4.54e-05,
+          4.72e-05,
+          4.5e-05,
+          4.5e-05,
+          4.7e-05,
+          4.51e-05,
+          4.89e-05,
+          5.18e-05,
+          4.93e-05,
+          4.76e-05
+        ],
+        [
+          4.72e-05,
+          4.85e-05,
+          4.79e-05,
+          4.56e-05,
+          4.77e-05,
+          4.8e-05,
+          4.62e-05,
+          4.92e-05,
+          4.71e-05,
+          5.08e-05,
+          5.87e-05,
+          4.65e-05
+        ]
+      ],
+      "peak_python_bytes": 112,
+      "peak_samples_bytes": [
+        112,
+        112,
+        112,
+        112,
+        112,
+        112,
+        112,
+        112,
+        112
+      ]
+    },
+    "baseline": {
+      "raw_official": {
+        "small_test_cases": {
+          "status": "ok",
+          "assertions": 2
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "official": {
+        "small_test_cases": {
+          "status": "ok",
+          "assertions": 2
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "code_sha256": "93c91112ebc4c5b6793dcc5a191bd519a47136452d9ad09b5b4400782effdb00",
+      "holdout_cases": 83,
+      "holdout_failures": [],
+      "passed": true,
+      "seconds": 0.00099517,
+      "samples_seconds": [
+        [
+          0.0011027,
+          0.0010114,
+          0.0010056,
+          0.0009934,
+          0.0010235,
+          0.0010059,
+          0.0010452,
+          0.0010008,
+          0.0009947,
+          0.0010904,
+          0.0010166,
+          0.0010011
+        ],
+        [
+          0.001018,
+          0.0009659,
+          0.0010002,
+          0.0009955,
+          0.0009859,
+          0.0009914,
+          0.0010293,
+          0.0009737,
+          0.0009653,
+          0.0009582,
+          0.0009707,
+          0.0009741
+        ],
+        [
+          0.0009434,
+          0.000985,
+          0.0009568,
+          0.0009579,
+          0.0009737,
+          0.0009929,
+          0.0009737,
+          0.0009739,
+          0.0010678,
+          0.0010097,
+          0.0010098,
+          0.0009858
+        ]
+      ],
+      "peak_python_bytes": 6948,
+      "peak_samples_bytes": [
+        7004,
+        7004,
+        7004,
+        6940,
+        6940,
+        6940,
+        6948,
+        6948,
+        6948
+      ]
+    },
+    "optimized": {
+      "raw_official": {
+        "small_test_cases": {
+          "status": "ok",
+          "assertions": 2
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "official": {
+        "small_test_cases": {
+          "status": "ok",
+          "assertions": 2
+        },
+        "test_case": {
+          "status": "ok",
+          "assertions": 100
+        }
+      },
+      "code_sha256": "e0c3d4694bd55598bf25f484e6469727df290f1e065df766231bb5c98b233477",
+      "holdout_cases": 83,
+      "holdout_failures": [],
+      "passed": true,
+      "seconds": 5.0683333333333337e-05,
+      "samples_seconds": [
+        [
+          5.23e-05,
+          4.9e-05,
+          5.36e-05,
+          5.9e-05,
+          4.64e-05,
+          4.74e-05,
+          5.27e-05,
+          4.74e-05,
+          4.46e-05,
+          4.57e-05,
+          5.08e-05,
+          5.32e-05
+        ],
+        [
+          4.93e-05,
+          6.43e-05,
+          5.08e-05,
+          5.34e-05,
+          4.6e-05,
+          5.17e-05,
+          5.24e-05,
+          4.95e-05,
+          5.06e-05,
+          4.93e-05,
+          5.19e-05,
+          5.41e-05
+        ],
+        [
+          4.89e-05,
+          4.92e-05,
+          5.34e-05,
+          5.17e-05,
+          5.24e-05,
+          5.41e-05,
+          4.76e-05,
+          4.92e-05,
+          7.68e-05,
+          4.94e-05,
+          5.31e-05,
+          4.74e-05
+        ]
+      ],
+      "peak_python_bytes": 112,
+      "peak_samples_bytes": [
+        112,
+        112,
+        112,
+        112,
+        112,
+        112,
+        112,
+        112,
+        112
+      ]
+    }
+  },
+  "performance_input_shapes": [
+    [
+      {
+        "list_len": 700,
+        "first_type": "int"
+      }
+    ],
+    [
+      {
+        "list_len": 700,
+        "first_type": "int"
+      }
+    ],
+    [
+      {
+        "list_len": 700,
+        "first_type": "int"
+      }
+    ]
+  ],
+  "selection": {
+    "task_id": 80,
+    "name": "Remove Duplicates from Sorted Array II",
+    "seed": 20261129,
+    "versions": {
+      "canonical": {
+        "raw_official": {
+          "small_test_cases": {
+            "status": "ok",
+            "assertions": 2
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "official": {
+          "small_test_cases": {
+            "status": "ok",
+            "assertions": 2
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "code_sha256": "fa403eab0039d421830297234316f01f72dd9c43c78be6ed51bafe2ece89cad1",
+        "holdout_cases": 83,
+        "holdout_failures": [],
+        "passed": true,
+        "seconds": 5.011666666666667e-05,
+        "samples_seconds": [
+          [
+            5.04e-05,
+            5.67e-05,
+            5.58e-05,
+            5.18e-05,
+            5.49e-05,
+            5.06e-05,
+            4.62e-05,
+            4.66e-05,
+            4.75e-05,
+            4.82e-05,
+            4.91e-05,
+            4.9e-05
+          ],
+          [
+            4.82e-05,
+            0.0001094,
+            4.59e-05,
+            4.73e-05,
+            6.96e-05,
+            4.55e-05,
+            4.4e-05,
+            4.54e-05,
+            4.6e-05,
+            4.6e-05,
+            4.64e-05,
+            4.64e-05
+          ],
+          [
+            5.38e-05,
+            4.74e-05,
+            5.62e-05,
+            4.88e-05,
+            4.76e-05,
+            5.96e-05,
+            4.94e-05,
+            5.03e-05,
+            4.73e-05,
+            4.63e-05,
+            5.25e-05,
+            6.32e-05
+          ]
+        ],
+        "peak_python_bytes": 112,
+        "peak_samples_bytes": [
+          112,
+          112,
+          112,
+          112,
+          112,
+          112,
+          112,
+          112,
+          112
+        ]
+      },
+      "baseline": {
+        "raw_official": {
+          "small_test_cases": {
+            "status": "ok",
+            "assertions": 2
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "official": {
+          "small_test_cases": {
+            "status": "ok",
+            "assertions": 2
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "code_sha256": "93c91112ebc4c5b6793dcc5a191bd519a47136452d9ad09b5b4400782effdb00",
+        "holdout_cases": 83,
+        "holdout_failures": [],
+        "passed": true,
+        "seconds": 0.0010177366666666665,
+        "samples_seconds": [
+          [
+            0.0009329,
+            0.0009064,
+            0.0009247,
+            0.000932,
+            0.000951,
+            0.0009962,
+            0.0010361,
+            0.0009555,
+            0.001598,
+            0.0011116,
+            0.0010565,
+            0.0010686
+          ],
+          [
+            0.0011875,
+            0.001042,
+            0.0010168,
+            0.0010122,
+            0.001027,
+            0.0009729,
+            0.0010901,
+            0.0009927,
+            0.0009933,
+            0.0010066,
+            0.0009787,
+            0.0009977
+          ],
+          [
+            0.0010373,
+            0.0009916,
+            0.0010144,
+            0.0009839,
+            0.0009902,
+            0.0010071,
+            0.0009974,
+            0.0010111,
+            0.0011258,
+            0.0011456,
+            0.0011104,
+            0.0011246
+          ]
+        ],
+        "peak_python_bytes": 6996,
+        "peak_samples_bytes": [
+          6980,
+          6980,
+          6980,
+          6996,
+          6996,
+          6996,
+          7060,
+          7060,
+          7060
+        ]
+      },
+      "optimized": {
+        "raw_official": {
+          "small_test_cases": {
+            "status": "ok",
+            "assertions": 2
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "official": {
+          "small_test_cases": {
+            "status": "ok",
+            "assertions": 2
+          },
+          "test_case": {
+            "status": "ok",
+            "assertions": 100
+          }
+        },
+        "code_sha256": "e0c3d4694bd55598bf25f484e6469727df290f1e065df766231bb5c98b233477",
+        "holdout_cases": 83,
+        "holdout_failures": [],
+        "passed": true,
+        "seconds": 4.946333333333334e-05,
+        "samples_seconds": [
+          [
+            4.99e-05,
+            4.88e-05,
+            6.64e-05,
+            4.94e-05,
+            4.71e-05,
+            4.72e-05,
+            4.76e-05,
+            4.71e-05,
+            4.62e-05,
+            4.79e-05,
+            4.8e-05,
+            4.8e-05
+          ],
+          [
+            5.7e-05,
+            4.88e-05,
+            4.69e-05,
+            4.53e-05,
+            5.21e-05,
+            5.52e-05,
+            5.28e-05,
+            4.95e-05,
+            5.07e-05,
+            5.18e-05,
+            5e-05,
+            5.01e-05
+          ],
+          [
+            5.19e-05,
+            5.36e-05,
+            4.92e-05,
+            5.02e-05,
+            4.91e-05,
+            4.97e-05,
+            6.35e-05,
+            4.83e-05,
+            4.89e-05,
+            4.68e-05,
+            4.67e-05,
+            4.73e-05
+          ]
+        ],
+        "peak_python_bytes": 112,
+        "peak_samples_bytes": [
+          112,
+          112,
+          112,
+          112,
+          112,
+          112,
+          112,
+          112,
+          112
+        ]
+      }
+    },
+    "performance_input_shapes": [
+      [
+        {
+          "list_len": 700,
+          "first_type": "int"
+        }
+      ],
+      [
+        {
+          "list_len": 700,
+          "first_type": "int"
+        }
+      ],
+      [
+        {
+          "list_len": 700,
+          "first_type": "int"
+        }
+      ]
+    ]
+  },
+  "category": "two_pointers"
+}
