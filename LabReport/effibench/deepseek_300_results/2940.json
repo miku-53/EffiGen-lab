@@ -1,0 +1,379 @@
+{
+  "task_id": 2940,
+  "name": "Find Building Where Alice and Bob Can Meet",
+  "versions": {
+    "reference": {
+      "passed": true,
+      "checked": 102,
+      "sha256": "dd51c56a122c99012d58484aa0d5ff35efdfe5f64f1820f47e94ab548698803e",
+      "selection": {
+        "seconds": 0.0007429,
+        "samples_seconds": [
+          [
+            0.000896,
+            0.0007828,
+            0.0006919,
+            0.0007535,
+            0.0007885,
+            0.0007125,
+            0.0007705,
+            0.0007799,
+            0.0007742,
+            0.000775,
+            0.0007688,
+            0.0007781
+          ],
+          [
+            0.0007466,
+            0.0007039,
+            0.0007188,
+            0.0007664,
+            0.0008233,
+            0.0006938,
+            0.0006923,
+            0.0007113,
+            0.0007348,
+            0.0007503,
+            0.0007207,
+            0.0007852
+          ],
+          [
+            0.0007164,
+            0.0007364,
+            0.0007169,
+            0.0007292,
+            0.0006928,
+            0.0007201,
+            0.0007219,
+            0.0007678,
+            0.0007252,
+            0.0007272,
+            0.0007103,
+            0.000805
+          ]
+        ],
+        "peak_python_bytes": 45812,
+        "peak_samples_bytes": [
+          46132,
+          46132,
+          46132,
+          45812,
+          45812,
+          45812,
+          45460,
+          45460,
+          45460
+        ]
+      },
+      "evaluation": {
+        "seconds": 0.0006751133333333333,
+        "samples_seconds": [
+          [
+            0.0006898,
+            0.0008733,
+            0.0006968,
+            0.0007033,
+            0.000689,
+            0.0006367,
+            0.0006548,
+            0.0006469,
+            0.0007101,
+            0.0006883,
+            0.0007464,
+            0.0006852
+          ],
+          [
+            0.0006747,
+            0.0006473,
+            0.0006588,
+            0.0006977,
+            0.0006521,
+            0.0006969,
+            0.0007258,
+            0.000701,
+            0.0006804,
+            0.0006961,
+            0.000688,
+            0.0006583
+          ],
+          [
+            0.0006261,
+            0.0006244,
+            0.0006542,
+            0.0006688,
+            0.0006673,
+            0.000661,
+            0.0006648,
+            0.00066,
+            0.000658,
+            0.0006497,
+            0.0006477,
+            0.00065
+          ]
+        ],
+        "peak_python_bytes": 45460,
+        "peak_samples_bytes": [
+          46044,
+          46044,
+          46044,
+          45428,
+          45428,
+          45428,
+          45460,
+          45460,
+          45460
+        ]
+      }
+    },
+    "baseline": {
+      "passed": true,
+      "checked": 102,
+      "sha256": "89e79ffe00ed51ca09cf920eb37809fcf0eef67505a868f055384f9c4d731cc6",
+      "selection": {
+        "seconds": 0.00018641666666666668,
+        "samples_seconds": [
+          [
+            0.0002047,
+            0.0002045,
+            0.0001855,
+            0.0002049,
+            0.0002093,
+            0.0001861,
+            0.0002124,
+            0.0002125,
+            0.0003258,
+            0.0002007,
+            0.0002031,
+            0.0002054
+          ],
+          [
+            0.0001776,
+            0.0001661,
+            0.0001779,
+            0.0001784,
+            0.0001685,
+            0.0001821,
+            0.0001776,
+            0.0001624,
+            0.0001818,
+            0.0001821,
+            0.0001828,
+            0.0001895
+          ],
+          [
+            0.0001787,
+            0.0001608,
+            0.0001729,
+            0.0001834,
+            0.00018,
+            0.0001806,
+            0.0001788,
+            0.0001764,
+            0.0001949,
+            0.0001822,
+            0.0001618,
+            0.0001792
+          ]
+        ],
+        "peak_python_bytes": 19436,
+        "peak_samples_bytes": [
+          19916,
+          19916,
+          19916,
+          19436,
+          19436,
+          19436,
+          19340,
+          19340,
+          19340
+        ]
+      },
+      "evaluation": {
+        "seconds": 0.00018312,
+        "samples_seconds": [
+          [
+            0.0002716,
+            0.0001737,
+            0.0001835,
+            0.000194,
+            0.0002065,
+            0.0001965,
+            0.0001965,
+            0.0001893,
+            0.0001822,
+            0.0001935,
+            0.0002009,
+            0.000192
+          ],
+          [
+            0.0001797,
+            0.0001661,
+            0.0001854,
+            0.0001844,
+            0.0001837,
+            0.0001733,
+            0.0001686,
+            0.0001805,
+            0.0001847,
+            0.000184,
+            0.0001844,
+            0.0001695
+          ],
+          [
+            0.000164,
+            0.0001811,
+            0.0001974,
+            0.0001814,
+            0.0001833,
+            0.0001792,
+            0.0001691,
+            0.000179,
+            0.0001774,
+            0.0001659,
+            0.0001783,
+            0.0001712
+          ]
+        ],
+        "peak_python_bytes": 19308,
+        "peak_samples_bytes": [
+          19660,
+          19660,
+          19660,
+          19308,
+          19308,
+          19308,
+          19276,
+          19276,
+          19276
+        ]
+      },
+      "feedback": "EffiLearner-style execution feedback for the supplied representative input.\nApproximate TIME hotspots (untraced benchmark is reported separately):\n  line 31: 0.006496 s, 310 hits | return find_first(node << 1 | 1, mid + 1, right, ql, threshold)\n  line 27: 0.004851 s, 521 hits | result = find_first(node << 1, left, mid, ql, threshold)\n  line 47: 0.002295 s, 52 hits | answer.append(find_first(1, 0, size - 1, b + 1, heights[a]))\nApproximate MEMORY hotspots (positive net Python allocation between line events):\n  line 19: 37344 bytes, 883 hits | if right < ql or tree[node] <= threshold:\n  line 27: 27004 bytes, 521 hits | result = find_first(node << 1, left, mid, ql, threshold)\n  line 31: 20908 bytes, 310 hits | return find_first(node << 1 | 1, mid + 1, right, ql, threshold)\nDiagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.\nFunction-level cProfile:\n         2010 function calls (1179 primitive calls) in 0.001 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.001    0.001 <candidate>:4(leftmostBuildingQueries)\n   883/52    0.000    0.000    0.000    0.000 <candidate>:18(find_first)\n     1023    0.000    0.000    0.000    0.000 {built-in method builtins.max}\n      101    0.000    0.000    0.000    0.000 {method 'append' of 'list' objects}\n        1    0.000    0.000    0.000    0.000 {built-in method builtins.len}\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n\n\n\nPreserve the public method signature and behavior, including in-place mutations. Optimize the bottleneck and explain time/memory tradeoffs. Return the complete Solution class."
+    },
+    "optimized": {
+      "passed": true,
+      "checked": 102,
+      "sha256": "061a60efc5594a7351059f8329425001ecfd140702633c27cc8b47bcb3f137b4",
+      "selection": {
+        "seconds": 0.00016210333333333335,
+        "samples_seconds": [
+          [
+            0.0001836,
+            0.0001776,
+            0.0001799,
+            0.0001809,
+            0.0001814,
+            0.0001819,
+            0.0001748,
+            0.0001813,
+            0.000321,
+            0.0001835,
+            0.0001841,
+            0.0002026
+          ],
+          [
+            0.0001768,
+            0.0001676,
+            0.0001583,
+            0.0001569,
+            0.0001604,
+            0.0002032,
+            0.0001602,
+            0.0001572,
+            0.0001533,
+            0.0001563,
+            0.0001526,
+            0.0001567
+          ],
+          [
+            0.0001477,
+            0.0001435,
+            0.0001442,
+            0.0001405,
+            0.000141,
+            0.000145,
+            0.0001404,
+            0.0001414,
+            0.0001392,
+            0.0001415,
+            0.0001407,
+            0.0001444
+          ]
+        ],
+        "peak_python_bytes": 4436,
+        "peak_samples_bytes": [
+          6436,
+          6436,
+          6436,
+          4420,
+          4420,
+          4420,
+          4436,
+          4436,
+          4436
+        ]
+      },
+      "evaluation": {
+        "seconds": 0.00016745333333333332,
+        "samples_seconds": [
+          [
+            0.000169,
+            0.0001702,
+            0.0001834,
+            0.0001789,
+            0.0001784,
+            0.0001816,
+            0.0001753,
+            0.0001739,
+            0.0001785,
+            0.0001745,
+            0.0001772,
+            0.0001714
+          ],
+          [
+            0.0001717,
+            0.0001692,
+            0.0001735,
+            0.0001722,
+            0.0001793,
+            0.0001736,
+            0.0001731,
+            0.0001735,
+            0.0001702,
+            0.0001707,
+            0.0001712,
+            0.0001743
+          ],
+          [
+            0.0001494,
+            0.0001562,
+            0.0001552,
+            0.0001508,
+            0.0001547,
+            0.0001522,
+            0.0001567,
+            0.0001527,
+            0.0001535,
+            0.0001504,
+            0.0001573,
+            0.0001575
+          ]
+        ],
+        "peak_python_bytes": 4516,
+        "peak_samples_bytes": [
+          5148,
+          5148,
+          5148,
+          4516,
+          4516,
+          4516,
+          4516,
+          4516,
+          4516
+        ]
+      }
+    }
+  },
+  "status": "ok",
+  "final_source": "optimized",
+  "detail": null
+}

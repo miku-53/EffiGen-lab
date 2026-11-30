@@ -1,0 +1,260 @@
+{
+  "task_id": 1970,
+  "name": "Last Day Where You Can Still Cross",
+  "versions": {
+    "reference": {
+      "passed": true,
+      "checked": 103,
+      "sha256": "3b33a21d0cead9f468ba1a6468aa41c5e8665fb69d17130dd45fb498d242134d",
+      "selection": {
+        "seconds": 0.00014503333333333333,
+        "samples_seconds": [
+          [
+            0.0001909,
+            0.0002617,
+            0.0001888,
+            0.0001847,
+            0.000189,
+            0.0001912,
+            0.0001998,
+            0.0001856,
+            0.000182,
+            0.0001846,
+            0.0001856,
+            0.000187
+          ],
+          [
+            0.0001114,
+            0.0001196,
+            0.0001122,
+            0.0001074,
+            0.0001082,
+            0.000108,
+            0.0001041,
+            0.0001091,
+            0.0001207,
+            0.0001109,
+            0.0001066,
+            0.0001088
+          ],
+          [
+            0.0001251,
+            0.0001247,
+            0.0002071,
+            0.0001669,
+            0.0001604,
+            0.0001353,
+            0.0001458,
+            0.0001252,
+            0.000121,
+            0.0001237,
+            0.0001219,
+            0.0001326
+          ]
+        ],
+        "peak_python_bytes": 3176,
+        "peak_samples_bytes": [
+          3928,
+          3928,
+          3928,
+          3176,
+          3176,
+          3176,
+          2936,
+          2936,
+          2936
+        ]
+      },
+      "evaluation": {
+        "seconds": 9.933333333333333e-05,
+        "samples_seconds": [
+          [
+            0.000117,
+            0.000115,
+            0.0001204,
+            0.0001168,
+            0.0001183,
+            0.0001138,
+            0.0001159,
+            0.0001395,
+            0.0001165,
+            0.0001151,
+            0.0001468,
+            0.0001171
+          ],
+          [
+            0.0001001,
+            9.73e-05,
+            0.0001049,
+            9.22e-05,
+            9.57e-05,
+            9.78e-05,
+            9.66e-05,
+            9.42e-05,
+            9.12e-05,
+            9.08e-05,
+            0.0001013,
+            9.69e-05
+          ],
+          [
+            9.59e-05,
+            8.82e-05,
+            8.44e-05,
+            8.07e-05,
+            8.17e-05,
+            8.3e-05,
+            8.32e-05,
+            8.23e-05,
+            8.02e-05,
+            7.72e-05,
+            8.11e-05,
+            8.03e-05
+          ]
+        ],
+        "peak_python_bytes": 3048,
+        "peak_samples_bytes": [
+          3528,
+          3528,
+          3528,
+          3048,
+          3048,
+          3048,
+          3040,
+          3040,
+          3040
+        ]
+      }
+    },
+    "baseline": {
+      "passed": true,
+      "checked": 103,
+      "sha256": "c78e1dcc756db4982e7e428e9ed51fa639dbdb9a64ed296244b15e6052e5a9cb",
+      "selection": {
+        "seconds": 8.999333333333334e-05,
+        "samples_seconds": [
+          [
+            0.0001208,
+            0.0001216,
+            0.0001203,
+            0.0001231,
+            0.000119,
+            0.0001249,
+            0.0001269,
+            0.0001427,
+            0.0001173,
+            0.0001142,
+            0.000114,
+            0.0001127
+          ],
+          [
+            6.81e-05,
+            6.72e-05,
+            6.5e-05,
+            6.75e-05,
+            7.19e-05,
+            8.27e-05,
+            7.82e-05,
+            7.6e-05,
+            6.42e-05,
+            6.96e-05,
+            7.01e-05,
+            6.76e-05
+          ],
+          [
+            8.61e-05,
+            8.02e-05,
+            7.72e-05,
+            8.61e-05,
+            7.9e-05,
+            8.59e-05,
+            7.64e-05,
+            7.86e-05,
+            7.72e-05,
+            7.82e-05,
+            7.61e-05,
+            7.77e-05
+          ]
+        ],
+        "peak_python_bytes": 3552,
+        "peak_samples_bytes": [
+          4512,
+          4512,
+          4512,
+          3552,
+          3552,
+          3552,
+          3456,
+          3456,
+          3456
+        ]
+      },
+      "evaluation": {
+        "seconds": 6.429000000000001e-05,
+        "samples_seconds": [
+          [
+            7.15e-05,
+            6.88e-05,
+            6.86e-05,
+            7.21e-05,
+            8.62e-05,
+            7.41e-05,
+            7.3e-05,
+            7.07e-05,
+            7.08e-05,
+            7.2e-05,
+            7.22e-05,
+            7.18e-05
+          ],
+          [
+            6.24e-05,
+            6.87e-05,
+            6.61e-05,
+            5.82e-05,
+            6.09e-05,
+            5.76e-05,
+            5.86e-05,
+            5.98e-05,
+            5.88e-05,
+            6.62e-05,
+            7.04e-05,
+            6.6e-05
+          ],
+          [
+            5.71e-05,
+            6.29e-05,
+            6.93e-05,
+            5.54e-05,
+            5.55e-05,
+            5.68e-05,
+            5.44e-05,
+            6.37e-05,
+            6.21e-05,
+            5.72e-05,
+            5.76e-05,
+            5.77e-05
+          ]
+        ],
+        "peak_python_bytes": 3280,
+        "peak_samples_bytes": [
+          4000,
+          4000,
+          4000,
+          3280,
+          3280,
+          3280,
+          3184,
+          3184,
+          3184
+        ]
+      },
+      "feedback": "EffiLearner-style execution feedback for the supplied representative input.\nApproximate TIME hotspots (untraced benchmark is reported separately):\n  line 50: 0.002294 s, 67 hits | add(r, c)\n  line 52: 0.000830 s, 67 hits | if find(top) == find(bottom):\n  line 21: 0.000525 s, 93 hits | rb = find(b)\nApproximate MEMORY hotspots (positive net Python allocation between line events):\n  line 14: 10368 bytes, 546 hits | while parent[x] != x:\n  line 50: 5964 bytes, 67 hits | add(r, c)\n  line 20: 3448 bytes, 93 hits | ra = find(a)\nDiagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.\nFunction-level cProfile:\n         483 function calls in 0.000 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.000    0.000 <candidate>:4(latestDayToCross)\n       67    0.000    0.000    0.000    0.000 <candidate>:29(add)\n       93    0.000    0.000    0.000    0.000 <candidate>:19(union)\n      320    0.000    0.000    0.000    0.000 <candidate>:13(find)\n        1    0.000    0.000    0.000    0.000 {built-in method builtins.len}\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n\n\n\nPreserve the public method signature and behavior, including in-place mutations. Optimize the bottleneck and explain time/memory tradeoffs. Return the complete Solution class."
+    },
+    "optimized": {
+      "passed": false,
+      "error": "IndexError: list index out of range"
+    }
+  },
+  "status": "ok",
+  "final_source": "baseline",
+  "detail": null
+}

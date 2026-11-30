@@ -80,6 +80,8 @@ python -m venv venv
 
 [筛选与运行口径](LabReport/effibench/README.md)
 
+- 结果 CSV：`LabReport/effibench/deepseek_300_results/results.csv`（300 题：255 通过 / 28 初始解失败 / 17 官方参考解失败）。
+
 **历史 20 题归档**
 
 在 EffiBench 的 20 题（贪心 7 + 动态规划 7 + 双指针/滑窗 6）上跑一轮「初始解 → 逐行剖析 → 优化 → 正确性验证 → 时间/内存评测」。
@@ -125,7 +127,7 @@ py -3 LabReport/effibench/run_effilearner.py --mode replay --output LabReport/ef
 | 部分 | 结果 |
 |---|---|
 | PerfCodeGen（ENAMEL 164 题） | 158/164 通过；加速比中位 0.74；约 13% 题超专家 ≥10% |
-| EffiLearner（EffiBench 20 题） | 20/20 通过（审计后）；相对初始解加速中位 4.965×；17/20 内存峰值下降 |
+| EffiLearner（EffiBench 300 题） | 255/300 通过；最终解相对初始解加速中位 1.21×；相对官方参考解中位 1.46× |
 | 优化（跨输入规模 30 题） | 大输入反馈优于小输入反馈（23 vs 21 题变快，1.45× vs 1.37×） |
 
 > 以上数值只对应本次题单、模型与计时条件，见各 `results/` 文件。
@@ -134,7 +136,7 @@ py -3 LabReport/effibench/run_effilearner.py --mode replay --output LabReport/ef
 
 ## 五、重要口径与差异说明
 
-1. **模型**：PerfCodeGen 和 EffiLearner 的当前 API 入口默认使用 DeepSeek。表中的 EffiLearner 20 题历史归档来自 Codex/GPT 会话。
+1. **模型**：PerfCodeGen、EffiLearner（300 题）和优化三个部分统一使用 DeepSeek。仓库另保留一份 20 题历史归档（来自 Codex/GPT 会话），仅用于离线重放，不参与上面的结果概览。
 2. **数据集**：PerfCodeGen 用 ENAMEL（164 题）。EffiLearner API 入口使用筛选后的 EffiBench 300 题，离线重放使用历史 20 题。
 3. **数据审计**：EffiBench 原始数据中约 14.5% 的题官方参考解无法通过官方测试（200 题抽样：171 通过/27 失败/2 异常），复现中已记录，不改原始数据。
 4. **随机性**：LLM 生成结果不保证逐位复现；重放归档代码时不涉及模型。

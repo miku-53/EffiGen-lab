@@ -1,0 +1,135 @@
+{
+  "task_id": 852,
+  "name": "Peak Index in a Mountain Array",
+  "versions": {
+    "reference": {
+      "passed": true,
+      "checked": 103,
+      "sha256": "fcc63f458eb514bf8a7f70f7644b0d2b7f04a705798631ff7044cde5d1e6e785",
+      "selection": {
+        "seconds": 2.34e-06,
+        "samples_seconds": [
+          [
+            3e-06,
+            3e-06,
+            2.4e-06,
+            2.7e-06,
+            2.3e-06,
+            2.9e-06,
+            2.1e-06,
+            2.4e-06,
+            2.1e-06,
+            2.3e-06,
+            3.6e-06,
+            2.9e-06
+          ],
+          [
+            2.3e-06,
+            2.3e-06,
+            2.2e-06,
+            2.4e-06,
+            2.5e-06,
+            1.8e-06,
+            2.4e-06,
+            1.8e-06,
+            2.4e-06,
+            1.9e-06,
+            2.1e-06,
+            1.9e-06
+          ],
+          [
+            2.7e-06,
+            2.1e-06,
+            2.9e-06,
+            2.7e-06,
+            1.8e-06,
+            2.3e-06,
+            2.4e-06,
+            1.9e-06,
+            2.4e-06,
+            2e-06,
+            2.2e-06,
+            1.8e-06
+          ]
+        ],
+        "peak_python_bytes": 0,
+        "peak_samples_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "evaluation": {
+        "seconds": 2.4533333333333333e-06,
+        "samples_seconds": [
+          [
+            2.6e-06,
+            2.2e-06,
+            2.5e-06,
+            2e-06,
+            2.5e-06,
+            2.5e-06,
+            2.2e-06,
+            3.9e-06,
+            3.4e-06,
+            2.6e-06,
+            2.7e-06,
+            2.1e-06
+          ],
+          [
+            2.9e-06,
+            2.8e-06,
+            1.9e-06,
+            2.8e-06,
+            2.1e-06,
+            2.5e-06,
+            2e-06,
+            2.2e-06,
+            2e-06,
+            2.5e-06,
+            2.2e-06,
+            2.6e-06
+          ],
+          [
+            1.8e-06,
+            2.2e-06,
+            6e-06,
+            2.9e-06,
+            2.7e-06,
+            2.1e-06,
+            2.4e-06,
+            1.9e-06,
+            2.2e-06,
+            1.8e-06,
+            3.5e-06,
+            2.9e-06
+          ]
+        ],
+        "peak_python_bytes": 0,
+        "peak_samples_bytes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "baseline": {
+      "passed": false,
+      "error": "incorrect official case 3"
+    }
+  },
+  "status": "baseline_failed",
+  "detail": "incorrect official case 3"
+}

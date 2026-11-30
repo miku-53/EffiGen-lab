@@ -1,0 +1,379 @@
+{
+  "task_id": 2511,
+  "name": "Maximum Enemy Forts That Can Be Captured",
+  "versions": {
+    "reference": {
+      "passed": true,
+      "checked": 102,
+      "sha256": "5b90aabb943e527fcfc7767ba707ea66c513ed997a29d11068e254999f0cd7ae",
+      "selection": {
+        "seconds": 0.00011809333333333333,
+        "samples_seconds": [
+          [
+            0.0001213,
+            0.0001156,
+            0.0001158,
+            0.0001199,
+            0.0001195,
+            0.0001194,
+            0.0001175,
+            0.0001182,
+            0.0001198,
+            0.0001171,
+            0.0001165,
+            0.0001179
+          ],
+          [
+            0.00012,
+            0.0001197,
+            0.0001223,
+            0.000122,
+            0.0001221,
+            0.0001215,
+            0.0001218,
+            0.0001216,
+            0.0001227,
+            0.0001208,
+            0.0001219,
+            0.0001223
+          ],
+          [
+            0.0001234,
+            0.0001149,
+            0.0001151,
+            0.0001142,
+            0.0001147,
+            0.000113,
+            0.0001164,
+            0.0001146,
+            0.0001143,
+            0.0001137,
+            0.0001137,
+            0.0001133
+          ]
+        ],
+        "peak_python_bytes": 196,
+        "peak_samples_bytes": [
+          196,
+          196,
+          196,
+          196,
+          196,
+          196,
+          196,
+          196,
+          196
+        ]
+      },
+      "evaluation": {
+        "seconds": 0.00011868,
+        "samples_seconds": [
+          [
+            0.0001226,
+            0.0001231,
+            0.0001198,
+            0.0001168,
+            0.0001275,
+            0.0001251,
+            0.0001284,
+            0.0001208,
+            0.0001228,
+            0.0001238,
+            0.0001267,
+            0.0001214
+          ],
+          [
+            0.0001187,
+            0.0001187,
+            0.0001222,
+            0.00012,
+            0.0001193,
+            0.0001223,
+            0.00012,
+            0.000117,
+            0.0001203,
+            0.0001214,
+            0.0001203,
+            0.0001201
+          ],
+          [
+            0.0001099,
+            0.0001123,
+            0.0001118,
+            0.0001126,
+            0.0001111,
+            0.0001126,
+            0.0001123,
+            0.0001143,
+            0.0001136,
+            0.0001109,
+            0.0001155,
+            0.0001143
+          ]
+        ],
+        "peak_python_bytes": 196,
+        "peak_samples_bytes": [
+          196,
+          196,
+          196,
+          196,
+          196,
+          196,
+          196,
+          196,
+          196
+        ]
+      }
+    },
+    "baseline": {
+      "passed": true,
+      "checked": 102,
+      "sha256": "4c33da15c156acfdfdb4ad1ba80ad06cc727337563c6dffa378f9a91e9e951cc",
+      "selection": {
+        "seconds": 9.322666666666667e-05,
+        "samples_seconds": [
+          [
+            9.92e-05,
+            9.4e-05,
+            9.24e-05,
+            9.36e-05,
+            9.45e-05,
+            9.55e-05,
+            9.92e-05,
+            9.08e-05,
+            9.73e-05,
+            9.37e-05,
+            9.27e-05,
+            9.57e-05
+          ],
+          [
+            9.81e-05,
+            9.19e-05,
+            9.19e-05,
+            9.35e-05,
+            9.43e-05,
+            9.31e-05,
+            8.95e-05,
+            9.67e-05,
+            9.68e-05,
+            9.2e-05,
+            9.82e-05,
+            9.28e-05
+          ],
+          [
+            9.04e-05,
+            9.03e-05,
+            9.08e-05,
+            8.93e-05,
+            8.54e-05,
+            8.92e-05,
+            9.27e-05,
+            9.08e-05,
+            9.13e-05,
+            8.92e-05,
+            9.31e-05,
+            0.0001083
+          ]
+        ],
+        "peak_python_bytes": 336,
+        "peak_samples_bytes": [
+          336,
+          336,
+          336,
+          336,
+          336,
+          336,
+          336,
+          336,
+          336
+        ]
+      },
+      "evaluation": {
+        "seconds": 9.329333333333334e-05,
+        "samples_seconds": [
+          [
+            9.5e-05,
+            0.0001023,
+            0.0001088,
+            0.0001006,
+            9.29e-05,
+            9.54e-05,
+            0.0001035,
+            9.31e-05,
+            9.31e-05,
+            9.72e-05,
+            9.7e-05,
+            9.25e-05
+          ],
+          [
+            9.41e-05,
+            0.0001024,
+            9.03e-05,
+            9.51e-05,
+            9.26e-05,
+            9.55e-05,
+            9.25e-05,
+            9.25e-05,
+            9.12e-05,
+            9.08e-05,
+            9.42e-05,
+            9.64e-05
+          ],
+          [
+            8.76e-05,
+            8.86e-05,
+            9.1e-05,
+            9.41e-05,
+            8.73e-05,
+            9.16e-05,
+            8.96e-05,
+            8.9e-05,
+            8.77e-05,
+            9.24e-05,
+            8.64e-05,
+            8.9e-05
+          ]
+        ],
+        "peak_python_bytes": 336,
+        "peak_samples_bytes": [
+          336,
+          336,
+          336,
+          336,
+          336,
+          336,
+          336,
+          336,
+          336
+        ]
+      },
+      "feedback": "EffiLearner-style execution feedback for the supplied representative input.\nApproximate TIME hotspots (untraced benchmark is reported separately):\n  line 8: 0.000392 s, 991 hits | for i, fort in enumerate(forts):\n  line 9: 0.000346 s, 990 hits | if fort != 0:\n  line 10: 0.000282 s, 663 hits | if last_non_zero != -1 and forts[last_non_zero] != fort:\nApproximate MEMORY hotspots (positive net Python allocation between line events):\n  line 5: 192 bytes, 1 hits | max_captured = 0\n  line 8: 88 bytes, 991 hits | for i, fort in enumerate(forts):\n  line 6: 0 bytes, 1 hits | last_non_zero = -1\nDiagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.\nFunction-level cProfile:\n         327 function calls in 0.000 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.000    0.000 <candidate>:4(captureForts)\n      325    0.000    0.000    0.000    0.000 {built-in method builtins.max}\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n\n\n\nPreserve the public method signature and behavior, including in-place mutations. Optimize the bottleneck and explain time/memory tradeoffs. Return the complete Solution class."
+    },
+    "optimized": {
+      "passed": true,
+      "checked": 102,
+      "sha256": "bb19445dc548c72cad896ee0900fd96a223ec121cb2bc958eaaa3054e7d597d9",
+      "selection": {
+        "seconds": 6.790666666666666e-05,
+        "samples_seconds": [
+          [
+            6.71e-05,
+            7.15e-05,
+            6.82e-05,
+            7.44e-05,
+            6.77e-05,
+            6.65e-05,
+            6.88e-05,
+            6.98e-05,
+            7e-05,
+            7e-05,
+            7.04e-05,
+            7.09e-05
+          ],
+          [
+            6.9e-05,
+            6.81e-05,
+            6.79e-05,
+            6.58e-05,
+            6.77e-05,
+            6.78e-05,
+            6.87e-05,
+            6.64e-05,
+            7.17e-05,
+            6.89e-05,
+            6.85e-05,
+            6.64e-05
+          ],
+          [
+            6.37e-05,
+            6.44e-05,
+            7.26e-05,
+            6.6e-05,
+            6.65e-05,
+            7.25e-05,
+            6.42e-05,
+            6.4e-05,
+            6.89e-05,
+            6.41e-05,
+            6.63e-05,
+            6.65e-05
+          ]
+        ],
+        "peak_python_bytes": 156,
+        "peak_samples_bytes": [
+          156,
+          156,
+          156,
+          156,
+          156,
+          156,
+          156,
+          156,
+          156
+        ]
+      },
+      "evaluation": {
+        "seconds": 6.725333333333334e-05,
+        "samples_seconds": [
+          [
+            6.58e-05,
+            6.32e-05,
+            6.81e-05,
+            6.64e-05,
+            6.41e-05,
+            6.56e-05,
+            6.66e-05,
+            7.92e-05,
+            7.53e-05,
+            7.35e-05,
+            6.63e-05,
+            7.17e-05
+          ],
+          [
+            7.29e-05,
+            6.9e-05,
+            6.74e-05,
+            6.52e-05,
+            7.12e-05,
+            7.09e-05,
+            6.95e-05,
+            7.98e-05,
+            6.52e-05,
+            6.98e-05,
+            6.73e-05,
+            6.62e-05
+          ],
+          [
+            6.21e-05,
+            6.32e-05,
+            6.44e-05,
+            6.53e-05,
+            6.27e-05,
+            6.54e-05,
+            6.29e-05,
+            6.54e-05,
+            6.66e-05,
+            6.68e-05,
+            6.37e-05,
+            6.52e-05
+          ]
+        ],
+        "peak_python_bytes": 156,
+        "peak_samples_bytes": [
+          156,
+          156,
+          156,
+          156,
+          156,
+          156,
+          156,
+          156,
+          156
+        ]
+      }
+    }
+  },
+  "status": "ok",
+  "final_source": "optimized",
+  "detail": null
+}

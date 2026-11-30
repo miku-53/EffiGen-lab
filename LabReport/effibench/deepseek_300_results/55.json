@@ -1,0 +1,260 @@
+{
+  "task_id": 55,
+  "name": "Jump Game",
+  "versions": {
+    "reference": {
+      "passed": true,
+      "checked": 102,
+      "sha256": "110a69d249aee67068b0dd9fd668b2c64b33b7f291a8af70d5b8b8f549314857",
+      "selection": {
+        "seconds": 0.0011339166666666668,
+        "samples_seconds": [
+          [
+            0.0011302,
+            0.0011405,
+            0.0011376,
+            0.0011421,
+            0.0011385,
+            0.0011304,
+            0.0011214,
+            0.0011573,
+            0.0011289,
+            0.0011172,
+            0.0010923,
+            0.001132
+          ],
+          [
+            0.0011492,
+            0.0018841,
+            0.0011971,
+            0.0011294,
+            0.0011167,
+            0.0011232,
+            0.0011073,
+            0.0011052,
+            0.0011527,
+            0.0011013,
+            0.0011528,
+            0.0011565
+          ],
+          [
+            0.0011677,
+            0.0011332,
+            0.0011351,
+            0.0011352,
+            0.0011404,
+            0.001116,
+            0.001111,
+            0.0011466,
+            0.0011317,
+            0.0011516,
+            0.0011051,
+            0.0011078
+          ]
+        ],
+        "peak_python_bytes": 372,
+        "peak_samples_bytes": [
+          372,
+          372,
+          372,
+          372,
+          372,
+          372,
+          372,
+          372,
+          372
+        ]
+      },
+      "evaluation": {
+        "seconds": 0.0011376700000000001,
+        "samples_seconds": [
+          [
+            0.0011028,
+            0.0011527,
+            0.0011572,
+            0.0011461,
+            0.0011727,
+            0.0011658,
+            0.0012018,
+            0.001169,
+            0.0011283,
+            0.0011507,
+            0.0012068,
+            0.0011183
+          ],
+          [
+            0.0011567,
+            0.00115,
+            0.0011159,
+            0.0011223,
+            0.0011295,
+            0.001154,
+            0.001143,
+            0.0011191,
+            0.0011298,
+            0.0011408,
+            0.0011736,
+            0.0011565
+          ],
+          [
+            0.0011125,
+            0.0011186,
+            0.0011151,
+            0.0010936,
+            0.0010994,
+            0.0011135,
+            0.001157,
+            0.0010752,
+            0.0011057,
+            0.0011443,
+            0.0011778,
+            0.0011061
+          ]
+        ],
+        "peak_python_bytes": 372,
+        "peak_samples_bytes": [
+          372,
+          372,
+          372,
+          372,
+          372,
+          372,
+          372,
+          372,
+          372
+        ]
+      }
+    },
+    "baseline": {
+      "passed": true,
+      "checked": 102,
+      "sha256": "5cfb5b2161ea8d95a9eae773189e902935d3855b241a82c93a456d5e091af6b3",
+      "selection": {
+        "seconds": 7.356666666666667e-06,
+        "samples_seconds": [
+          [
+            8.3e-06,
+            6.7e-06,
+            6.6e-06,
+            6.4e-06,
+            7.1e-06,
+            7.4e-06,
+            6.7e-06,
+            6.4e-06,
+            6.6e-06,
+            7.7e-06,
+            6.2e-06,
+            6.8e-06
+          ],
+          [
+            6.8e-06,
+            6.1e-06,
+            8.9e-06,
+            8.3e-06,
+            7.9e-06,
+            7.7e-06,
+            7e-06,
+            7e-06,
+            7.7e-06,
+            9e-06,
+            7.6e-06,
+            8.1e-06
+          ],
+          [
+            7.3e-06,
+            7.4e-06,
+            7.8e-06,
+            9.6e-06,
+            7.5e-06,
+            7.4e-06,
+            6.9e-06,
+            2e-05,
+            6.9e-06,
+            7.6e-06,
+            6.9e-06,
+            6.6e-06
+          ]
+        ],
+        "peak_python_bytes": 324,
+        "peak_samples_bytes": [
+          324,
+          324,
+          324,
+          324,
+          324,
+          324,
+          324,
+          324,
+          324
+        ]
+      },
+      "evaluation": {
+        "seconds": 7.08e-06,
+        "samples_seconds": [
+          [
+            8.9e-06,
+            7.4e-06,
+            7.5e-06,
+            7.2e-06,
+            7.5e-06,
+            7.6e-06,
+            6.7e-06,
+            6.8e-06,
+            6.7e-06,
+            6.9e-06,
+            5.7e-06,
+            7.4e-06
+          ],
+          [
+            6.9e-06,
+            7.1e-06,
+            6.6e-06,
+            6.9e-06,
+            6.8e-06,
+            9.1e-06,
+            8.1e-06,
+            6.3e-06,
+            6.4e-06,
+            5.6e-06,
+            6.6e-06,
+            5.9e-06
+          ],
+          [
+            6.2e-06,
+            6.1e-06,
+            8.3e-06,
+            8e-06,
+            6.8e-06,
+            6.8e-06,
+            9e-06,
+            8.3e-06,
+            8.4e-06,
+            6.4e-06,
+            6.9e-06,
+            7e-06
+          ]
+        ],
+        "peak_python_bytes": 324,
+        "peak_samples_bytes": [
+          324,
+          324,
+          324,
+          324,
+          324,
+          324,
+          324,
+          324,
+          324
+        ]
+      },
+      "feedback": "EffiLearner-style execution feedback for the supplied representative input.\nApproximate TIME hotspots (untraced benchmark is reported separately):\n  line 11: 0.000005 s, 1 hits | return True\n  line 6: 0.000004 s, 1 hits | for i, jump in enumerate(nums):\n  line 9: 0.000002 s, 1 hits | farthest = max(farthest, i + jump)\nApproximate MEMORY hotspots (positive net Python allocation between line events):\n  line 5: 192 bytes, 1 hits | farthest = 0\n  line 6: 88 bytes, 1 hits | for i, jump in enumerate(nums):\n  line 7: 0 bytes, 1 hits | if i > farthest:\nDiagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.\nFunction-level cProfile:\n         4 function calls in 0.000 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.000    0.000 <candidate>:4(canJump)\n        1    0.000    0.000    0.000    0.000 {built-in method builtins.max}\n        1    0.000    0.000    0.000    0.000 {built-in method builtins.len}\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n\n\n\nPreserve the public method signature and behavior, including in-place mutations. Optimize the bottleneck and explain time/memory tradeoffs. Return the complete Solution class."
+    },
+    "optimized": {
+      "passed": false,
+      "error": "incorrect example case 1"
+    }
+  },
+  "status": "ok",
+  "final_source": "baseline",
+  "detail": null
+}

@@ -1,0 +1,379 @@
+{
+  "task_id": 1984,
+  "name": "Minimum Difference Between Highest and Lowest of K Scores",
+  "versions": {
+    "reference": {
+      "passed": true,
+      "checked": 102,
+      "sha256": "0e690c07f1661c499af859161eb4b90720064dc79dbd5a350807b61bb89f7984",
+      "selection": {
+        "seconds": 5.12e-06,
+        "samples_seconds": [
+          [
+            5.7e-06,
+            1.13e-05,
+            6.5e-06,
+            6.8e-06,
+            5.8e-06,
+            5.8e-06,
+            5.1e-06,
+            5.1e-06,
+            5e-06,
+            4.9e-06,
+            4.8e-06,
+            4.8e-06
+          ],
+          [
+            4.8e-06,
+            4.7e-06,
+            4.8e-06,
+            4.5e-06,
+            4.5e-06,
+            4.4e-06,
+            8.1e-06,
+            4.4e-06,
+            5.2e-06,
+            3.9e-06,
+            4.6e-06,
+            3.4e-06
+          ],
+          [
+            4.8e-06,
+            5.4e-06,
+            3.8e-06,
+            4.9e-06,
+            3.9e-06,
+            4.7e-06,
+            4e-06,
+            5.2e-06,
+            8.6e-06,
+            5.7e-06,
+            7.7e-06,
+            6e-06
+          ]
+        ],
+        "peak_python_bytes": 600,
+        "peak_samples_bytes": [
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600
+        ]
+      },
+      "evaluation": {
+        "seconds": 4.966666666666667e-06,
+        "samples_seconds": [
+          [
+            4.4e-06,
+            4.7e-06,
+            7.6e-06,
+            6.9e-06,
+            4.9e-06,
+            4.8e-06,
+            4.4e-06,
+            4.9e-06,
+            4.6e-06,
+            4.2e-06,
+            4.3e-06,
+            5.2e-06
+          ],
+          [
+            5e-06,
+            4.7e-06,
+            5.3e-06,
+            4.7e-06,
+            7.8e-06,
+            5.8e-06,
+            4.9e-06,
+            5.2e-06,
+            5.2e-06,
+            4.9e-06,
+            5.5e-06,
+            5.1e-06
+          ],
+          [
+            5.2e-06,
+            4.6e-06,
+            4.8e-06,
+            4.8e-06,
+            4.6e-06,
+            5.2e-06,
+            4.7e-06,
+            8.2e-06,
+            4.6e-06,
+            4.9e-06,
+            4.1e-06,
+            4.9e-06
+          ]
+        ],
+        "peak_python_bytes": 600,
+        "peak_samples_bytes": [
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600,
+          600
+        ]
+      }
+    },
+    "baseline": {
+      "passed": true,
+      "checked": 102,
+      "sha256": "b48bdc59a7953876d974e0d31bb5f75e399de465ea3bb46659424e49d649d42e",
+      "selection": {
+        "seconds": 4.923333333333333e-06,
+        "samples_seconds": [
+          [
+            7.3e-06,
+            6e-06,
+            6.3e-06,
+            6.1e-06,
+            4.3e-06,
+            5.9e-06,
+            4.1e-06,
+            5.8e-06,
+            4.4e-06,
+            5.6e-06,
+            4e-06,
+            5.9e-06
+          ],
+          [
+            3.6e-06,
+            4.6e-06,
+            3.5e-06,
+            5.5e-06,
+            3.7e-06,
+            5.1e-06,
+            3.5e-06,
+            4.6e-06,
+            3.8e-06,
+            4.9e-06,
+            3.5e-06,
+            4.8e-06
+          ],
+          [
+            4.1e-06,
+            5.4e-06,
+            4e-06,
+            5.1e-06,
+            4.2e-06,
+            5.2e-06,
+            9.4e-06,
+            6e-06,
+            4e-06,
+            7.7e-06,
+            4.4e-06,
+            5.1e-06
+          ]
+        ],
+        "peak_python_bytes": 160,
+        "peak_samples_bytes": [
+          160,
+          160,
+          160,
+          160,
+          160,
+          160,
+          160,
+          160,
+          160
+        ]
+      },
+      "evaluation": {
+        "seconds": 5.0899999999999995e-06,
+        "samples_seconds": [
+          [
+            7.1e-06,
+            4e-06,
+            5.2e-06,
+            5.7e-06,
+            3.8e-06,
+            5.5e-06,
+            3.9e-06,
+            5.1e-06,
+            3.6e-06,
+            5.2e-06,
+            3.4e-06,
+            5.2e-06
+          ],
+          [
+            4.8e-06,
+            5.9e-06,
+            8.9e-06,
+            6.4e-06,
+            5.9e-06,
+            4.5e-06,
+            6.5e-06,
+            4.1e-06,
+            5.6e-06,
+            4.4e-06,
+            5.3e-06,
+            4.2e-06
+          ],
+          [
+            5.5e-06,
+            4.8e-06,
+            5.6e-06,
+            4.6e-06,
+            5.5e-06,
+            6.8e-06,
+            5.7e-06,
+            4.7e-06,
+            5.7e-06,
+            4.4e-06,
+            5.5e-06,
+            4.1e-06
+          ]
+        ],
+        "peak_python_bytes": 160,
+        "peak_samples_bytes": [
+          160,
+          160,
+          160,
+          160,
+          160,
+          160,
+          160,
+          160,
+          160
+        ]
+      },
+      "feedback": "EffiLearner-style execution feedback for the supplied representative input.\nApproximate TIME hotspots (untraced benchmark is reported separately):\n  line 8: 0.000030 s, 6 hits | min_diff = min(min_diff, nums[i + k - 1] - nums[i])\n  line 7: 0.000007 s, 7 hits | for i in range(len(nums) - k + 1):\n  line 6: 0.000003 s, 1 hits | min_diff = float('inf')\nApproximate MEMORY hotspots (positive net Python allocation between line events):\n  line 5: 192 bytes, 1 hits | nums.sort()\n  line 6: 0 bytes, 1 hits | min_diff = float('inf')\n  line 7: 0 bytes, 7 hits | for i in range(len(nums) - k + 1):\nDiagnostic only: tracing overhead, inclusive nested call attribution, per-line positive NET Python allocation estimate (not allocation volume or RSS). No sum of line times is a benchmark.\nFunction-level cProfile:\n         10 function calls in 0.000 seconds\n\n   Ordered by: cumulative time\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.000    0.000 <candidate>:4(minimumDifference)\n        6    0.000    0.000    0.000    0.000 {built-in method builtins.min}\n        1    0.000    0.000    0.000    0.000 {method 'sort' of 'list' objects}\n        1    0.000    0.000    0.000    0.000 {built-in method builtins.len}\n        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}\n\n\n\nPreserve the public method signature and behavior, including in-place mutations. Optimize the bottleneck and explain time/memory tradeoffs. Return the complete Solution class."
+    },
+    "optimized": {
+      "passed": true,
+      "checked": 102,
+      "sha256": "592a85b5aaffeff4462d463ac403d26a95e8892bbfb8822f924c1f071ec91d05",
+      "selection": {
+        "seconds": 2.5966666666666667e-06,
+        "samples_seconds": [
+          [
+            1.9e-06,
+            2.2e-06,
+            1.4e-06,
+            1.5e-06,
+            1.4e-06,
+            1.2e-06,
+            1.3e-06,
+            1.1e-06,
+            1.4e-06,
+            1.2e-06,
+            1.2e-06,
+            9e-07
+          ],
+          [
+            4.5e-06,
+            2.6e-06,
+            2.9e-06,
+            2.4e-06,
+            5e-06,
+            2.9e-06,
+            5.2e-06,
+            3.1e-06,
+            2.1e-06,
+            3e-06,
+            2.4e-06,
+            2.8e-06
+          ],
+          [
+            2.5e-06,
+            3.1e-06,
+            2.5e-06,
+            3e-06,
+            3e-06,
+            2.6e-06,
+            3.4e-06,
+            5.6e-06,
+            3.4e-06,
+            2.9e-06,
+            4.9e-06,
+            3.9e-06
+          ]
+        ],
+        "peak_python_bytes": 80,
+        "peak_samples_bytes": [
+          0,
+          0,
+          0,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80
+        ]
+      },
+      "evaluation": {
+        "seconds": 1.6066666666666666e-06,
+        "samples_seconds": [
+          [
+            3.2e-06,
+            3.2e-06,
+            2.4e-06,
+            3.1e-06,
+            2.6e-06,
+            3.4e-06,
+            2.4e-06,
+            3.1e-06,
+            2.4e-06,
+            3e-06,
+            2.7e-06,
+            3.2e-06
+          ],
+          [
+            9e-07,
+            1.2e-06,
+            8e-07,
+            1.4e-06,
+            8e-07,
+            1.1e-06,
+            8e-07,
+            1.1e-06,
+            1.1e-06,
+            1.1e-06,
+            7e-07,
+            1.1e-06
+          ],
+          [
+            8e-07,
+            1e-06,
+            8e-07,
+            1.1e-06,
+            9e-07,
+            1.1e-06,
+            8e-07,
+            1.7e-06,
+            8e-07,
+            1e-06,
+            7e-07,
+            1e-06
+          ]
+        ],
+        "peak_python_bytes": 0,
+        "peak_samples_bytes": [
+          80,
+          80,
+          80,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "status": "ok",
+  "final_source": "optimized",
+  "detail": null
+}
