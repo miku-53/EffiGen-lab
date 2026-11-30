@@ -1,0 +1,14 @@
+{
+  "total_eligible": 255,
+  "recorded": 100,
+  "paired": 95,
+  "original_passed": 96,
+  "new_passed": 99,
+  "new_faster_5pct": 42,
+  "original_faster_5pct": 35,
+  "within_threshold": 18,
+  "new_lower_peak": 34,
+  "new_higher_peak": 27,
+  "new_faster_and_lower_peak": 14,
+  "median_original_over_new": 1.0246141009595326
+}

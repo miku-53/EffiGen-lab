@@ -1,6 +1,7 @@
 """Rebuild the Chinese presentation report, figure and EffiBench comparison from checkpoints."""
 import csv
 import json
+import sys
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
@@ -50,7 +51,7 @@ def plot(pair, n, a, b, raw):
     fig.subplots_adjust(left=.055,right=.98,bottom=.21,top=.72,wspace=.35)
     blue, green, gray = "#305D8C","#237D70","#BAC1CB"
     fig.text(.045,.91,"执行反馈能否改进代码效率？",size=21,weight="bold",color="#203145")
-    fig.text(.046,.815,f"ENAMEL 改变模型收到的执行反馈（有效 {n} 题）    /    EffiLearner 优化批次 · 改写前后（有效 {raw['n']} 题）    /    EffiLearner 优化：时间与内存选优",size=10,color="#475769")
+    fig.text(.046,.815,f"ENAMEL 改变模型收到的执行反馈（有效 {n} 题）    /    EffiLearner · 改写前后（有效 {raw['n']} 题）    /    EffiLearner 优化：时间与内存选优",size=10,color="#475769")
     for ax in axes:
         ax.spines[["right","top","left"]].set_visible(False)
         ax.grid(axis="y",color="#DCE2E8",linewidth=.8)
@@ -64,7 +65,7 @@ def plot(pair, n, a, b, raw):
         ax.set_title(title,fontsize=12,loc="left",pad=11)
         ax.set_ylabel(unit,fontsize=9)
     bars(axes[0],["反馈胜","通用胜","差异小"],pair[:3],[green,blue,gray],"ENAMEL · 配对胜负","题数")
-    bars(axes[1],["耗时降低","峰值降低","两者双降"],[raw["faster"],raw["lower"],raw["both"]],[blue,green,gray],"优化批次 · 初稿与改稿","题数")
+    bars(axes[1],["耗时降低","峰值降低","两者双降"],[raw["faster"],raw["lower"],raw["both"]],[blue,green,gray],"EffiLearner · 初稿与改稿","题数")
     x=[0,1]
     for offset,data,color,label in [(-.16,a,blue,"速度优先"),(.16,b,green,"兼顾内存")]:
         rect=axes[2].bar([i+offset for i in x],[data["both"],data["cost"]],width=.31,color=color,label=label)
@@ -93,7 +94,11 @@ def main():
     valid=[r for r in rows if r["generic_over_feedback"] is not None]
     pair=counts(valid)
     eff_ids=read(EFFI/"settings.json")["tasks"]
+    sys.path.insert(0, str(EFFI.parent))
+    from run_deepseek_300 import export
+
     by_status=Counter()
+    reference_speedups = []
     before_after=[]
     eff=[]
     for tid in eff_ids:
@@ -102,6 +107,10 @@ def main():
             rec=read(path)
             by_status[rec["status"]]+=1
             eff.extend(compare(rec))
+            if rec["status"] == "ok":
+                final = rec["versions"][rec["final_source"]]["evaluation"]
+                ref = rec["versions"]["reference"]["evaluation"]
+                reference_speedups.append(ref["seconds"] / final["seconds"])
             versions=rec["versions"]
             if all(versions.get(k,{}).get("passed") for k in ("baseline","optimized")):
                 base=versions["baseline"]["evaluation"]
@@ -122,6 +131,9 @@ def main():
         w.writeheader()
         w.writerows(eff)
     first,second=[policy([r for r in eff if r.get("policy")==name]) for name in ("time_first","balanced")]
+    export(EFFI, eff_ids)
+    copyfile(EFFI / "results.csv", OUT / "EffiLearner_原复现300题.csv")
+    reference_speedup = median(reference_speedups) if reference_speedups else None
     plot(pair,len(valid),first,second,raw)
     task_lines=[]
     for label,subset in [("原 30 题",[r for r in valid if r["task_id"] in ids[:30]]),
@@ -149,7 +161,7 @@ def main():
     stamp=datetime.now().astimezone().strftime("%Y-%m-%d %H:%M %z")
     doc=f"""# 代码运行效率优化成果与结论
 
-数据快照 {stamp}。在赵恩绅复现基础上新增的 ENAMEL 配对实验已记录 **{len(rows)}/{len(ids)}** 题，王二锋的 EffiBench 原复现已完成 **300 题**，按项目成员确认，结果待同步。基于论文与原复现流程开展的本地优化批次已记录 **{sum(by_status.values())}/{len(eff_ids)}** 题。下文所有加速比均先逐题计算，再取中位数。
+数据快照 {stamp}。在赵恩绅复现基础上新增的 ENAMEL 配对实验已记录 **{len(rows)}/{len(ids)}** 题，王二锋的 EffiBench 原复现及逐题测量均已同步，共 **{sum(by_status.values())}/{len(eff_ids)}** 题。原先本地汇总 CSV 记录了前 99 题，本次从同步后的完整逐题记录重建。时间与内存选优使用同一批候选和测量，因此可比较规则本身。下文所有加速比均先逐题计算，再取中位数。
 
 ## 当前成果
 
@@ -157,8 +169,8 @@ def main():
 |---|---:|---|
 | 复现 1 · PerfCodeGen | 164/164 题 | 赵恩绅在 ENAMEL 上完成逐题复现，原表记录 158 题通过。 |
 | 优化 1 · PerfCodeGen 输入反馈 | {len(rows)}/{len(ids)} 题，{len(valid)} 题可配对 | 耗时改善至少 5% 的题，反馈策略胜 {pair[0]} 道，通用策略胜 {pair[1]} 道。两组逐题耗时比的中位数为 {ratio(pair[3])}。 |
-| 复现 2 · EffiLearner 逐行反馈改写 | 300/300 题，结果待同步 |  |
-| 优化 2 · EffiLearner 时间与内存选优 | 本地优化批次 {sum(by_status.values())}/{len(eff_ids)} 题，{first['n']} 题的初稿通过 | 加入内存约束后，提速但内存增加的题数由 {first['cost']} 变为 {second['cost']}，中位加速比由 {ratio(first['speed'])} 变为 {ratio(second['speed'])}。 |
+| 复现 2 · EffiLearner 逐行反馈改写 | {sum(by_status.values())}/{len(eff_ids)} 题，{by_status["ok"]} 题通过 | 最终解相对初始解中位加速 {ratio(first["speed"])}，相对官方参考解中位加速 {ratio(reference_speedup)}。 |
+| 优化 2 · EffiLearner 时间与内存选优 | 覆盖完整题单，{first['n']} 道有效题 | 加入内存约束后，提速但内存增加的题数由 {first['cost']} 变为 {second['cost']}，中位加速比由 {ratio(first['speed'])} 变为 {ratio(second['speed'])}。 |
 
 成果表采用本组逐题测量。赵恩绅原复现在 ENAMEL 一个数据集完成 164 题测试，记录 158 题通过。PerfCodeGen 优化围绕输入反馈开展。早期 30 题比较小输入和大输入反馈，后续 60 题比较通用改写与最慢大输入反馈。60 题里的 A、B 代表两种改写策略。原论文的模型、用例和计量口径各有不同，适合说明方法和讨论趋势。[原复现结果](PerfCodeGen_原复现164题.csv)
 
@@ -169,6 +181,15 @@ def main():
 | 新增 ENAMEL 配对实验 · PerfCodeGen | 告诉模型哪个大输入最慢，能让最终代码跑得更快吗？ | 实际执行当前代码，将最慢输入的规模、参数形状和内容片段加入下一轮优化请求 | 同题、同一起始代码、同一模型和温度、每组各一次最终改写、相同选优和最终评测输入 |
 | 王二锋 · EffiLearner 复现 | 模型看到逐行耗时和内存开销后，改写的代码能否更高效？ | 本地运行初稿，采集热点行并反馈给 DeepSeek，测试改稿 | 同题、相同最终评测输入，直接比较初稿与通过测试的反馈改稿 |
 | EffiLearner 优化 · 版本选择 | 面对同一份改稿，两种采纳规则会选出怎样的最终版本？ | 在模型回答后，分别按速度优先和时间内存双指标选择版本 | 两条规则使用同一批候选及测量记录 |
+
+### 两项优化改动的位置
+
+| 方法 | 改动落在流程的哪一步 | 候选与测量从哪来 |
+|---|---|---|
+| 优化 1 · PerfCodeGen 输入反馈 | **模型改写之前**。从同一起始代码出发，分别发送通用改写要求和带实测最慢输入的改写要求，然后比较两组的最终版本。 | 两组都有各自的候选。历史大输入组复用已有候选，新分支调用模型生成，两组在本轮的独立用例上重新计时。 |
+| 优化 2 · EffiLearner 时间与内存选优 | **模型改写之后**。用原复现已经生成的初稿与逐行反馈改稿，比较原规则与加入内存约束的采纳规则。 | 这轮重算没有重新调用 DeepSeek 或重新计时。两条规则都读同一份逐题记录，用选择集记录决定采用哪版，再取该版本在独立评测集上的既有实测值。 |
+
+EffiLearner 的实验流程是「初稿 → 逐行剖析 → 反馈改稿 → 两条规则分别选版本 → 读取对应版本在独立评测集上的实测值」。**1.214× 和 1.096× 是两条选优规则在相同候选上的结果**。若要研究怎样让模型生成更好的改稿，需要先改变反馈或改写流程，再生成新候选并在相同评测用例上重测。生成反馈的 100 题重测结果见[阶段分析与优化方案](EffiLearner_生成优化100题分析.md)。
 
 ![ENAMEL 与 EffiBench 各自的新对照](新对照.png)
 
@@ -196,23 +217,27 @@ def main():
 
 **论文问题。** 在保持代码正确的前提下，把实测开销定位到具体代码行，再把结果反馈给模型，能否让模型自己改出更高效的程序？论文第 3.1–3.3 节和图 2 描述了生成、剖析、改写的循环。模型先写代码，程序再在开放用例上使用 line_profiler 和 memory_profiler 记录逐行耗时和内存，把代码与剖析报告一起交回模型，支持多轮改写。[EffiLearner 原论文，图 2 与第 3 节](https://proceedings.neurips.cc/paper_files/paper/2024/file/99c66755871ae101a4cef87c67fb29e8-Paper-Conference.pdf#page=3)
 
-**原复现进度。** 按项目成员确认，王二锋已跑完 EffiBench 300 题，结果待同步。原复现实测字段待同步后填写。
+**原复现结果。** 已核实 {sum(by_status.values())} 道记录。原规则优先选耗时更短的版本。以下以最终采用的版本为准，包含回退初始解的题。
 
 | 原复现结果表 | 正确性通过题数 | 耗时与加速 | 内存变化 | 原复现结论 |
 |---|---|---|---|---|
-| | | | | |
+| [完整 300 题 CSV](EffiLearner_原复现300题.csv) | {by_status["ok"]}/{sum(by_status.values())}（{by_status["ok"]/len(eff_ids):.0%}），{by_status["baseline_failed"]} 题初始解失败，{by_status["reference_failed"]} 题参考解失败 | 相对初始解 {ratio(first["speed"])}，相对参考解 {ratio(reference_speedup)}，均为中位数 | {first["higher"]} 题 Python 分配峰值增加，{first["both"]} 题耗时与分配峰值双降 | 原规则采纳候选 {first["picked"]} 题。 |
+
+### 本地先跑的 99 题
+
+本地启动脚本运行的是 EffiLearner 的 DeepSeek 300 题流程。它确实让模型根据逐行开销报告生成了改稿。合并前保留在 Git 中的本地分支与同步提交，生成脚本和评测脚本一致。时间与内存的新采纳规则在另一个离线脚本中，未接入该启动流程。因此从可核对的代码看，这 99 题运行了原复现的反馈改写流程。合并前的这批逐题输出未在本地分支单独留档，如果当时另用了未提交的脚本，需要对应脚本或运行日志才能验证。[生成入口](../../effibench/run_deepseek_300.py) · [选优对照脚本](../compare_selection.py)
 
 ## 优化 2 · EffiLearner 的时间与内存选优
 
-**本地优化流程。** 沿着论文和原复现的逐行反馈流程取得初稿与改稿，再在同批候选上比较两种选优规则。DeepSeek 生成初稿并通过测试后，程序在一个代表性输入上用 sys.settrace 估计逐行耗时，用 tracemalloc 估计 Python 分配变化，把时间和分配热点及对应源码交回模型，做一轮改写，再测试改稿。最终耗时在关闭逐行追踪的条件下单独测量，内存指标采用 Python 分配峰值，和论文的进程内存指标口径有别。
+**原复现怎样得到候选。** 下面的生成步骤为两种选优规则提供同一批候选。DeepSeek 生成初稿并通过测试后，程序在一个代表性输入上用 sys.settrace 估计逐行耗时，用 tracemalloc 估计 Python 分配变化，把时间和分配热点及对应源码交回模型，做一轮改写，再测试改稿。最终耗时在关闭逐行追踪的条件下单独测量，内存指标采用 Python 分配峰值，和论文的进程内存指标口径有别。
 
-**本地优化批次的初稿与改稿。** 初稿和改稿都通过测试的 {raw['n']} 题里，改稿运行更快 {raw['faster']} 题，峰值内存更低 {raw['lower']} 题，两项同时下降 {raw['both']} 题。初稿耗时除以改稿耗时的中位数为 **{ratio(raw['speed'])}**。变慢和更占内存的改稿同样计入。若要单独估计逐行反馈比普通二次改写多带来多少收益，还需从同一初稿出发、改写轮数相同的无剖析反馈对照。[逐题初稿与反馈改稿](EffiLearner_逐行反馈前后.csv)
+**两种规则共享的初稿与改稿。** 初稿和改稿都通过测试的 {raw['n']} 题里，改稿运行更快 {raw['faster']} 题，峰值内存更低 {raw['lower']} 题，两项同时下降 {raw['both']} 题。初稿耗时除以改稿耗时的中位数为 **{ratio(raw['speed'])}**。变慢和更占内存的改稿同样计入。若要单独估计逐行反馈比普通二次改写多带来多少收益，还需从同一初稿出发、改写轮数相同的无剖析反馈对照。[逐题初稿与反馈改稿](EffiLearner_逐行反馈前后.csv)
 
 **第 2500 题。** 初稿先把每行排序，再按列调用 max 查找最大值。执行报告把时间热点定位到遍历每一列的生成器表达式。模型改成访问每行时维护各列最大值，减少生成器调用，同时额外分配了一个列表。这说明一次有针对性的改写可以让耗时和内存朝不同方向变化。
 
 ### 两种选优规则
 
-两条程序规则读取同一份初稿和同一份反馈改稿，分别决定是否采纳。第二项优化给候选版本的采纳规则加入内存条件，由独立评测用例检验效果。
+两条程序规则读取原复现保存的选择集测量，分别决定是否采纳改稿。采用哪份代码确定后，从原有记录获取它在独立评测集上的实测值。此对照只改变最终选哪份代码。
 
 | 策略 | 在选择用例上怎样决定 |
 |---|---|
@@ -239,7 +264,8 @@ def main():
 | [PerfCodeGen 原复现](PerfCodeGen_原复现164题.csv) | ENAMEL 164 题，每题一行。加速比以专家参考解为分子。 |
 | [PerfCodeGen 最慢输入反馈对照](PerfCodeGen_最慢输入反馈对照60题.csv) | {len(rows)} 题，每题一行并列记录两种策略，其中 {len(valid)} 题有两组有效耗时。 |
 | [PerfCodeGen 大小输入反馈对照](PerfCodeGen_大小输入反馈对照30题.csv) | 30 题，每题含两档反馈输入与两档评测输入的 4 种组合，共 120 行。 |
-| [EffiLearner 逐行反馈前后](EffiLearner_逐行反馈前后.csv) | 本地优化批次记录 {sum(by_status.values())}/{len(eff_ids)} 题，表中收录初稿与改稿都正确的 {raw['n']} 题，每题一行。 |
+| [EffiLearner 原复现](EffiLearner_原复现300题.csv) | {sum(by_status.values())} 题，每题一行，包含失败原因与原规则最终版本。 |
+| [EffiLearner 逐行反馈前后](EffiLearner_逐行反馈前后.csv) | 完整题单中收录初稿与改稿都正确的 {raw['n']} 题，每题一行。 |
 | [EffiBench 逐题策略对照](EffiBench_逐题策略对照.csv) | 已处理的 {sum(by_status.values())} 题中，可选优任务每题两行，其余任务各保留一行状态，共 {len(eff)} 行。 |
 
 ## 复现与刷新
@@ -254,7 +280,7 @@ python '.\\LabReport\\optimization\\build_comparison_report.py'
 
 ## 汇报时可以这样讲
 
-“赵恩绅先在 ENAMEL 上做了 164 题复现。我们随后在同一题库上做了 60 题的配对实验，让模型从同一份代码出发比较通用优化和最慢大输入反馈，目前有 {len(valid)} 道有效配对，反馈组明显更快 {pair[0]} 道，通用组更快 {pair[1]} 道。王二锋的 EffiLearner 原复现已经完成 300 题，结果待同步。基于这套逐行反馈流程，我们在本地开展第二项优化，目前记录 {sum(by_status.values())} 题。每道题沿用同一对初稿和反馈改稿，分别用速度优先和时间内存兼顾的规则选一次。在 {first['n']} 道有效题上，提速但更占内存的题数从 {first['cost']} 道变为 {second['cost']} 道，中位加速比从 {ratio(first['speed'])} 变为 {ratio(second['speed'])}。”
+“赵恩绅先在 ENAMEL 上做了 164 题复现。我们随后在同一题库上做了 60 题的配对实验，让模型从同一份代码出发比较通用优化和最慢大输入反馈，目前有 {len(valid)} 道有效配对，反馈组明显更快 {pair[0]} 道，通用组更快 {pair[1]} 道。王二锋完成了 EffiLearner 300 题复现，其中 {by_status["ok"]} 题通过，最终解相对初始解中位加速 {ratio(first["speed"])}。第二项优化在同一批候选上加入内存约束。每道题沿用同一对初稿和反馈改稿，分别用速度优先和时间内存兼顾的规则选一次。在 {first['n']} 道有效题上，提速但更占内存的题数从 {first['cost']} 道变为 {second['cost']} 道，中位加速比从 {ratio(first['speed'])} 变为 {ratio(second['speed'])}。”
 """
     (OUT/"两组优化与实验结果.md").write_text(doc,encoding="utf-8")
     print(f"ENAMEL {len(rows)}/{len(ids)}, {len(valid)} paired; EffiBench {sum(by_status.values())}/{len(eff_ids)}, {first['n']} eligible")

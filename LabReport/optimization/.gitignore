@@ -8,3 +8,5 @@ results/tasks/
 !汇报/EffiLearner_逐行反馈前后.csv
 
 !汇报/PerfCodeGen_*.csv
+
+!汇报/EffiLearner_原复现300题.csv
