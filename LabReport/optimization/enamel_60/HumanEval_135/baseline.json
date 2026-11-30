@@ -1,0 +1,4 @@
+{
+  "prompt": "def can_arrange(arr):\r\n    \"\"\"Create a function which returns the largest index of an element which\r\n    is not greater than or equal to the element immediately preceding it. If\r\n    no such element exists then return -1. The given array will not contain\r\n    duplicate values.\r\n\r\n    Examples:\r\n    can_arrange([1,2,4,3,5]) = 3\r\n    can_arrange([1,2,3]) = -1\r\n    \"\"\"\n# 请补全这个函数（保留函数名和签名），只输出代码，用 ```python 代码块包裹，不要解释。\n",
+  "code": "def can_arrange(arr):\n    for i in range(len(arr) - 1, 0, -1):\n        if arr[i] < arr[i - 1]:\n            return i\n    return -1"
+}

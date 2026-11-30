@@ -1,0 +1,163 @@
+{
+  "task_id": "HumanEval/9",
+  "codes": {
+    "baseline": "from typing import List, Tuple\n\nfrom typing import List\n\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    \"\"\" From a given list of integers, generate a list of rolling maximum element found until given moment\n    in the sequence.\n    >>> rolling_max([1, 2, 3, 2, 3, 4, 2])\n    [1, 2, 3, 3, 3, 4, 4]\n    \"\"\"\n    if not numbers:\n        return []\n\n    result = []\n    current_max = numbers[0]\n\n    for number in numbers:\n        if number > current_max:\n            current_max = number\n        result.append(current_max)\n\n    return result",
+    "rd0": "from typing import List, Tuple\n\nfrom typing import List\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    if not numbers:\n        return []\n\n    it = iter(numbers)\n    current_max = next(it)\n    result = [current_max]\n    append = result.append\n\n    for number in it:\n        if number > current_max:\n            current_max = number\n        append(current_max)\n\n    return result",
+    "rd1_small": "from typing import List, Tuple\n\nfrom typing import List\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    current_max = -1e10000\n    return [(current_max := x) if x > current_max else current_max for x in numbers]",
+    "rd1_large": "from typing import List, Tuple\n\nfrom typing import List\nfrom itertools import accumulate\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    return list(accumulate(numbers, max))"
+  },
+  "validation": {
+    "baseline": {
+      "status": "ok",
+      "seconds": 0.0004109033333333333,
+      "detail": ""
+    },
+    "rd0": {
+      "status": "ok",
+      "seconds": 0.00042495,
+      "detail": ""
+    },
+    "rd1_small": {
+      "status": "ok",
+      "seconds": 0.00029573333333333333,
+      "detail": ""
+    },
+    "rd1_large": {
+      "status": "ok",
+      "seconds": 0.0003796133333333333,
+      "detail": ""
+    }
+  },
+  "feedback": {
+    "small": {
+      "status": "ok",
+      "detail": "",
+      "case": "L0/C9",
+      "seconds": 1.1864e-06,
+      "preview": "Size parameter: 20; argument shapes: list(len=20)\nPreview: ([-293, -302, -318, -329, -312, -292, -287, -287, ...],)"
+    },
+    "large": {
+      "status": "ok",
+      "detail": "",
+      "case": "L2/C3",
+      "seconds": 0.00045756000000000003,
+      "preview": "Size parameter: 10000; argument shapes: list(len=10000)\nPreview: ([-95563318, -95568595, -95564263, -95561683, -95566474, -95562891, -95570251, -95562299, ...],)"
+    }
+  },
+  "cases": {
+    "correctness": [
+      "L0/C0",
+      "L0/C1",
+      "L0/C2"
+    ],
+    "feedback_small": [
+      "L0/C3",
+      "L0/C6",
+      "L0/C9"
+    ],
+    "feedback_large": [
+      "L2/C0",
+      "L2/C3",
+      "L2/C6"
+    ],
+    "selection_small": [
+      "L0/C4",
+      "L0/C7",
+      "L0/C10"
+    ],
+    "selection_large": [
+      "L2/C1",
+      "L2/C4",
+      "L2/C7"
+    ],
+    "evaluation_small": [
+      "L0/C5",
+      "L0/C8",
+      "L0/C11"
+    ],
+    "evaluation_large": [
+      "L2/C2",
+      "L2/C5",
+      "L2/C8"
+    ]
+  },
+  "rd1_start": "rd0",
+  "rows": [
+    {
+      "task_id": "HumanEval/9",
+      "feedback_scale": "small",
+      "evaluation_scale": "small",
+      "feedback_size": 20,
+      "evaluation_size": 20,
+      "feedback_case": "L0/C9",
+      "feedback_seconds": 1.1864e-06,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 1.0568622900088418e-06,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.00029573333333333333,
+      "final_source": "rd1",
+      "final_status": "ok",
+      "final_seconds": 8.358622563664817e-07,
+      "reference_seconds": 1.2086166666666667e-06,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/9",
+      "feedback_scale": "small",
+      "evaluation_scale": "large",
+      "feedback_size": 20,
+      "evaluation_size": 10000,
+      "feedback_case": "L0/C9",
+      "feedback_seconds": 1.1864e-06,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 0.00042313333333333334,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.00029573333333333333,
+      "final_source": "rd1",
+      "final_status": "ok",
+      "final_seconds": 0.0003048766666666667,
+      "reference_seconds": 0.00041898666666666663,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/9",
+      "feedback_scale": "large",
+      "evaluation_scale": "small",
+      "feedback_size": 10000,
+      "evaluation_size": 20,
+      "feedback_case": "L2/C3",
+      "feedback_seconds": 0.00045756000000000003,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 1.0568622900088418e-06,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.0003796133333333333,
+      "final_source": "rd1",
+      "final_status": "ok",
+      "final_seconds": 1.162273236282195e-06,
+      "reference_seconds": 1.2086166666666667e-06,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/9",
+      "feedback_scale": "large",
+      "evaluation_scale": "large",
+      "feedback_size": 10000,
+      "evaluation_size": 10000,
+      "feedback_case": "L2/C3",
+      "feedback_seconds": 0.00045756000000000003,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 0.00042313333333333334,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.0003796133333333333,
+      "final_source": "rd1",
+      "final_status": "ok",
+      "final_seconds": 0.00039081,
+      "reference_seconds": 0.00041898666666666663,
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "prompt": "Good job! You generated the correct solution. Now let's optimize its time performance.\nHere is your current solution:\n```python\ndef add_elements(arr, k):\n    total = 0\n    for i in range(k):\n        if abs(arr[i]) <= 99:\n            total += arr[i]\n    return total\n```\n\nCould you please refine it so that it consumes less time in execution? Make sure it is functionally equivalent and keeps the same function name and input-output format. Wrap it with ```python```.\n",
+  "code": "def add_elements(arr, k):\n    return sum([arr[i] for i in range(k) if abs(arr[i]) <= 99])"
+}

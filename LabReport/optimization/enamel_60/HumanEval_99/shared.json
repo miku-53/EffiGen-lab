@@ -1,0 +1,52 @@
+{
+  "task_id": "HumanEval/99",
+  "rd1_start": "rd0",
+  "codes": {
+    "rd0": "def closest_integer(value):\n    if 'e' in value or 'E' in value:\n        from decimal import Decimal, ROUND_HALF_UP\n        return int(Decimal(value).quantize(Decimal('1'), rounding=ROUND_HALF_UP))\n\n    dot = value.find('.')\n    if dot == -1:\n        return int(value)\n\n    whole = value[:dot]\n    frac = value[dot + 1:]\n\n    n = int(whole) if whole not in ('', '+', '-') else 0\n\n    if frac and frac[0] >= '5':\n        n += -1 if value[0] == '-' else 1\n\n    return n",
+    "baseline": "def closest_integer(value):\n    from decimal import Decimal, ROUND_HALF_UP\n    return int(Decimal(value).quantize(Decimal('1'), rounding=ROUND_HALF_UP))",
+    "rd1_large": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef closest_integer(value):\n    L = len(value)\n\n    # Fast path for plain decimals with exactly one fractional digit.\n    if L >= 3 and value[-2] == '.':\n        round_up = value[-1] >= '5'\n        first = value[0]\n\n        if first == '-':\n            return (int(value[:-2]) if L > 3 else 0) - round_up\n        if first == '+':\n            return (int(value[:-2]) if L > 3 else 0) + round_up\n\n        return int(value[:-2]) + round_up\n\n    if 'e' in value or 'E' in value:\n        return int(Decimal(value).quantize(Decimal('1'), rounding=ROUND_HALF_UP))\n\n    dot = value.find('.')\n    if dot == -1:\n        return int(value)\n\n    whole = value[:dot]\n    n = int(whole) if whole not in ('', '+', '-') else 0\n\n    if dot + 1 < L and value[dot + 1] >= '5':\n        n += -1 if value[0] == '-' else 1\n\n    return n"
+  },
+  "feedback": {
+    "large": {
+      "case": "L2/C3",
+      "seconds": 8.608620689655172e-07
+    }
+  },
+  "cases": {
+    "correctness": [
+      "L0/C0",
+      "L0/C1",
+      "L0/C2"
+    ],
+    "feedback_small": [
+      "L0/C3",
+      "L0/C6",
+      "L0/C9"
+    ],
+    "feedback_large": [
+      "L2/C0",
+      "L2/C3",
+      "L2/C6"
+    ],
+    "selection_small": [
+      "L0/C4",
+      "L0/C7",
+      "L0/C10"
+    ],
+    "selection_large": [
+      "L2/C1",
+      "L2/C4",
+      "L2/C7"
+    ],
+    "evaluation_small": [
+      "L0/C5",
+      "L0/C8",
+      "L0/C11"
+    ],
+    "evaluation_large": [
+      "L2/C2",
+      "L2/C5",
+      "L2/C8"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "task_id": "HumanEval/24",
+  "start": "rd0",
+  "generic_candidate": "ok",
+  "generic_source": "refined",
+  "generic_status": "ok",
+  "generic_seconds": 7.581666666666668e-05,
+  "feedback_candidate": "ok",
+  "feedback_source": "refined",
+  "feedback_status": "ok",
+  "feedback_seconds": 0.00017075666666666666,
+  "generic_over_feedback": 0.4440041384426182,
+  "detail": ""
+}

@@ -1,0 +1,163 @@
+{
+  "task_id": "HumanEval/16",
+  "codes": {
+    "baseline": "def count_distinct_characters(string: str) -> int:\n    \"\"\" Given a string, find out how many distinct characters (regardless of case) does it consist of\n    >>> count_distinct_characters('xyzXYZ')\n    3\n    >>> count_distinct_characters('Jerry')\n    4\n    \"\"\"\n    return len(set(string.lower()))",
+    "rd0": "def count_distinct_characters(string: str) -> int:\n    return len(set(string.lower()))",
+    "rd1_small": "def count_distinct_characters(string: str) -> int:\n    return len(set(string.lower()))",
+    "rd1_large": "def count_distinct_characters(string: str) -> int:\n    if string.isascii():\n        return len({c.lower() for c in set(string)})\n    return len(set(string.lower()))"
+  },
+  "validation": {
+    "baseline": {
+      "status": "ok",
+      "seconds": 9.328666666666667e-05,
+      "detail": ""
+    },
+    "rd0": {
+      "status": "ok",
+      "seconds": 0.00010309333333333333,
+      "detail": ""
+    },
+    "rd1_small": {
+      "status": "ok",
+      "seconds": 0.00010309333333333333,
+      "detail": ""
+    },
+    "rd1_large": {
+      "status": "ok",
+      "seconds": 0.00016078666666666667,
+      "detail": ""
+    }
+  },
+  "feedback": {
+    "small": {
+      "status": "ok",
+      "detail": "",
+      "case": "L0/C3",
+      "seconds": 1.3623076923076924e-06,
+      "preview": "Size parameter: 100; argument shapes: str(len=100)\nPreview: ('yPDOBoNGHmBWoagcZEeJAbxbYyDIONcfBOWmWNJInBaKukosAnyucZdxMVYDkGFBWjlhVgNEOHMurdKxrVSyAvOMzYzQjwYISHtR',)"
+    },
+    "large": {
+      "status": "ok",
+      "detail": "",
+      "case": "L2/C3",
+      "seconds": 0.00014944,
+      "preview": "Size parameter: 15000; argument shapes: str(len=15000)\nPreview: ('KIixGLvnTdzRDLbNnEGpaZKnoyJirBegEHKQTsjDYmskxPIeKjlZoIoAOvTNzmIKBDAhACNqlERtC...UZAuEAwDJvffaCjABcHmUWQNzqxoHAwjKbvZQeQJodvBsNxCCNzNDXjzyoHkdHFbHrlyakOofgrpQi',)"
+    }
+  },
+  "cases": {
+    "correctness": [
+      "L0/C0",
+      "L0/C1",
+      "L0/C2"
+    ],
+    "feedback_small": [
+      "L0/C3",
+      "L0/C6",
+      "L0/C9"
+    ],
+    "feedback_large": [
+      "L2/C0",
+      "L2/C3",
+      "L2/C6"
+    ],
+    "selection_small": [
+      "L0/C4",
+      "L0/C7",
+      "L0/C10"
+    ],
+    "selection_large": [
+      "L2/C1",
+      "L2/C4",
+      "L2/C7"
+    ],
+    "evaluation_small": [
+      "L0/C5",
+      "L0/C8",
+      "L0/C11"
+    ],
+    "evaluation_large": [
+      "L2/C2",
+      "L2/C5",
+      "L2/C8"
+    ]
+  },
+  "rd1_start": "rd0",
+  "rows": [
+    {
+      "task_id": "HumanEval/16",
+      "feedback_scale": "small",
+      "evaluation_scale": "small",
+      "feedback_size": 100,
+      "evaluation_size": 100,
+      "feedback_case": "L0/C3",
+      "feedback_seconds": 1.3623076923076924e-06,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 1.3249453831711896e-06,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.00010309333333333333,
+      "final_source": "baseline",
+      "final_status": "ok",
+      "final_seconds": 1.3249453831711896e-06,
+      "reference_seconds": 1.1680112044817926e-06,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/16",
+      "feedback_scale": "small",
+      "evaluation_scale": "large",
+      "feedback_size": 100,
+      "evaluation_size": 15000,
+      "feedback_case": "L0/C3",
+      "feedback_seconds": 1.3623076923076924e-06,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 0.00010268333333333333,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.00010309333333333333,
+      "final_source": "baseline",
+      "final_status": "ok",
+      "final_seconds": 0.00010268333333333333,
+      "reference_seconds": 0.00014445,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/16",
+      "feedback_scale": "large",
+      "evaluation_scale": "small",
+      "feedback_size": 15000,
+      "evaluation_size": 100,
+      "feedback_case": "L2/C3",
+      "feedback_seconds": 0.00014944,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 1.3249453831711896e-06,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.00016078666666666667,
+      "final_source": "baseline",
+      "final_status": "ok",
+      "final_seconds": 1.3249453831711896e-06,
+      "reference_seconds": 1.1680112044817926e-06,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/16",
+      "feedback_scale": "large",
+      "evaluation_scale": "large",
+      "feedback_size": 15000,
+      "evaluation_size": 15000,
+      "feedback_case": "L2/C3",
+      "feedback_seconds": 0.00014944,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 0.00010268333333333333,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.00016078666666666667,
+      "final_source": "baseline",
+      "final_status": "ok",
+      "final_seconds": 0.00010268333333333333,
+      "reference_seconds": 0.00014445,
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "task_id": "HumanEval/8",
+  "codes": {
+    "baseline": "from typing import List, Tuple\n\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    \"\"\" For a given list of integers, return a tuple consisting of a sum and a product of all the integers in a list.\n    Empty sum should be equal to 0 and empty product should be equal to 1.\n    >>> sum_product([])\n    (0, 1)\n    >>> sum_product([1, 2, 3, 4])\n    (10, 24)\n    \"\"\"\n    total_sum = 0\n    product = 1\n    for number in numbers:\n        total_sum += number\n        product *= number\n    return total_sum, product",
+    "rd0": "from typing import List, Tuple\nfrom math import prod\n\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    \"\"\" For a given list of integers, return a tuple consisting of a sum and a product of all the integers in a list.\n    Empty sum should be equal to 0 and empty product should be equal to 1.\n    >>> sum_product([])\n    (0, 1)\n    >>> sum_product([1, 2, 3, 4])\n    (10, 24)\n    \"\"\"\n    return sum(numbers), prod(numbers)",
+    "rd1_small": "from typing import List, Tuple\nfrom math import prod\n\n\ndef sum_product(\n    numbers: List[int], _sum=sum, _prod=prod\n) -> Tuple[int, int]:\n    \"\"\" For a given list of integers, return a tuple consisting of a sum and a product of all the integers in a list.\n    Empty sum should be equal to 0 and empty product should be equal to 1.\n    >>> sum_product([])\n    (0, 1)\n    >>> sum_product([1, 2, 3, 4])\n    (10, 24)\n    \"\"\"\n    return _sum(numbers), _prod(numbers)",
+    "rd1_large": "from typing import List, Tuple\nfrom math import prod\n\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    \"\"\"For a given list of integers, return a tuple of their sum and product.\n\n    Empty sum is 0 and empty product is 1.\n    \"\"\"\n    return sum(numbers), prod([number for number in numbers if number != 1])"
+  },
+  "validation": {
+    "baseline": {
+      "status": "ok",
+      "seconds": 0.00489162,
+      "detail": ""
+    },
+    "rd0": {
+      "status": "ok",
+      "seconds": 0.00459101,
+      "detail": ""
+    },
+    "rd1_small": {
+      "status": "ok",
+      "seconds": 0.0045494333333333335,
+      "detail": ""
+    },
+    "rd1_large": {
+      "status": "ok",
+      "seconds": 0.003718166666666667,
+      "detail": ""
+    }
+  },
+  "feedback": {
+    "small": {
+      "status": "ok",
+      "detail": "",
+      "case": "L0/C3",
+      "seconds": 3.241818181818182e-06,
+      "preview": "Size parameter: 100; argument shapes: list(len=100)\nPreview: ([2, 2, 2, 1, 3, 1, 2, 2, ...],)"
+    },
+    "large": {
+      "status": "ok",
+      "detail": "",
+      "case": "L2/C0",
+      "seconds": 0.0049637299999999995,
+      "preview": "Size parameter: 15000; argument shapes: list(len=15000)\nPreview: ([3, 1, 1, 1, 1, 3, 2, 1, ...],)"
+    }
+  },
+  "cases": {
+    "correctness": [
+      "L0/C0",
+      "L0/C1",
+      "L0/C2"
+    ],
+    "feedback_small": [
+      "L0/C3",
+      "L0/C6",
+      "L0/C9"
+    ],
+    "feedback_large": [
+      "L2/C0",
+      "L2/C3",
+      "L2/C6"
+    ],
+    "selection_small": [
+      "L0/C4",
+      "L0/C7",
+      "L0/C10"
+    ],
+    "selection_large": [
+      "L2/C1",
+      "L2/C4",
+      "L2/C7"
+    ],
+    "evaluation_small": [
+      "L0/C5",
+      "L0/C8",
+      "L0/C11"
+    ],
+    "evaluation_large": [
+      "L2/C2",
+      "L2/C5",
+      "L2/C8"
+    ]
+  },
+  "rd1_start": "rd0",
+  "rows": [
+    {
+      "task_id": "HumanEval/8",
+      "feedback_scale": "small",
+      "evaluation_scale": "small",
+      "feedback_size": 100,
+      "evaluation_size": 100,
+      "feedback_case": "L0/C3",
+      "feedback_seconds": 3.241818181818182e-06,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 4.719071455505279e-06,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.0045494333333333335,
+      "final_source": "rd1",
+      "final_status": "ok",
+      "final_seconds": 3.0411167227833897e-06,
+      "reference_seconds": 4.4903246187363835e-06,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/8",
+      "feedback_scale": "small",
+      "evaluation_scale": "large",
+      "feedback_size": 100,
+      "evaluation_size": 15000,
+      "feedback_case": "L0/C3",
+      "feedback_seconds": 3.241818181818182e-06,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 0.0049742499999999995,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.0045494333333333335,
+      "final_source": "rd1",
+      "final_status": "ok",
+      "final_seconds": 0.004605823333333333,
+      "reference_seconds": 0.00470632,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/8",
+      "feedback_scale": "large",
+      "evaluation_scale": "small",
+      "feedback_size": 15000,
+      "evaluation_size": 100,
+      "feedback_case": "L2/C0",
+      "feedback_seconds": 0.0049637299999999995,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 4.719071455505279e-06,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.003718166666666667,
+      "final_source": "rd1",
+      "final_status": "ok",
+      "final_seconds": 6.12517094017094e-06,
+      "reference_seconds": 4.4903246187363835e-06,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/8",
+      "feedback_scale": "large",
+      "evaluation_scale": "large",
+      "feedback_size": 15000,
+      "evaluation_size": 15000,
+      "feedback_case": "L2/C0",
+      "feedback_seconds": 0.0049637299999999995,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 0.0049742499999999995,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.003718166666666667,
+      "final_source": "rd1",
+      "final_status": "ok",
+      "final_seconds": 0.0036399333333333333,
+      "reference_seconds": 0.00470632,
+      "detail": ""
+    }
+  ]
+}

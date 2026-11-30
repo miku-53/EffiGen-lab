@@ -1,0 +1,4 @@
+{
+  "prompt": "def next_smallest(lst):\r\n    \"\"\"\r\n    You are given a list of integers.\r\n    Write a function next_smallest() that returns the 2nd smallest element of the list.\r\n    Return None if there is no such element.\r\n    \r\n    next_smallest([1, 2, 3, 4, 5]) == 2\r\n    next_smallest([5, 1, 4, 3, 2]) == 2\r\n    next_smallest([]) == None\r\n    next_smallest([1, 1]) == None\r\n    \"\"\"\n# 请补全这个函数（保留函数名和签名），只输出代码，用 ```python 代码块包裹，不要解释。\n",
+  "code": "def next_smallest(lst):\n    unique = sorted(set(lst))\n    return unique[1] if len(unique) >= 2 else None"
+}

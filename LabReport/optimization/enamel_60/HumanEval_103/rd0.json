@@ -1,0 +1,4 @@
+{
+  "prompt": "Good job! You generated the correct solution. Now let's optimize its time performance.\nHere is your current solution:\n```python\ndef rounded_avg(n, m):\n    if n > m:\n        return -1\n    return bin((n + m) // 2)\n```\n\nCould you please refine it so that it consumes less time in execution? Make sure it is functionally equivalent and keeps the same function name and input-output format. Wrap it with ```python```.\n",
+  "code": "def rounded_avg(n, m):\n    if n <= m:\n        return bin((n + m) >> 1)\n    return -1"
+}

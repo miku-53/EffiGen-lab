@@ -1,0 +1,4 @@
+{
+  "prompt": "Good job! You generated the correct solution. Now let's optimize its time performance.\nHere is your current solution:\n```python\ndef add_elements(arr, k):\n    return sum([arr[i] for i in range(k) if abs(arr[i]) <= 99])\n```\n\nThe following input took the most time among the cases we tested. An ellipsis marks an abbreviated preview, not an input literal.\nSize parameter: 20000; argument shapes: list(len=20000), int\nPreview: ([-68, 42, -95, 55, -90, 21, -38, 60, ...], 20000)\n\nOptimize for inputs like this while preserving correctness, the function name and its API. Return a complete implementation inside a Python code block.",
+  "code": "def add_elements(arr, k):\n    if k < 0:\n        return 0\n    if k > len(arr):\n        arr[k - 1]  # preserve the original IndexError behavior\n    return sum([x for x in arr[:k] if -99 <= x <= 99])"
+}

@@ -1,0 +1,52 @@
+{
+  "task_id": "HumanEval/163",
+  "rd1_start": "baseline",
+  "codes": {
+    "rd0": "def generate_integers(a, b):\n    lower, upper = (a, b) if a < b else (b, a)\n    return [d for d in (2, 4, 6, 8) if lower <= d <= upper]",
+    "baseline": "def generate_integers(a, b):\n    \"\"\"\n    Given two positive integers a and b, return the even digits between a\n    and b, in ascending order.\n\n    For example:\n    generate_integers(2, 8) => [2, 4, 6, 8]\n    generate_integers(8, 2) => [2, 4, 6, 8]\n    generate_integers(10, 14) => []\n    \"\"\"\n    lower = min(a, b)\n    upper = max(a, b)\n    return [i for i in range(lower, upper + 1) if i % 2 == 0 and i < 10]",
+    "rd1_large": "def generate_integers(a, b):\n    lower = min(a, b)\n    upper = max(a, b)\n\n    if lower >= 0:\n        return [d for d in (0, 2, 4, 6, 8) if lower <= d <= upper]\n\n    stop = min(upper, 8)\n    start = lower if lower % 2 == 0 else lower + 1\n    return list(range(start, stop + 1, 2))"
+  },
+  "feedback": {
+    "large": {
+      "case": "L2/C3",
+      "seconds": 1.29625e-06
+    }
+  },
+  "cases": {
+    "correctness": [
+      "L0/C0",
+      "L0/C1",
+      "L0/C2"
+    ],
+    "feedback_small": [
+      "L0/C3",
+      "L0/C6",
+      "L0/C9"
+    ],
+    "feedback_large": [
+      "L2/C0",
+      "L2/C3",
+      "L2/C6"
+    ],
+    "selection_small": [
+      "L0/C4",
+      "L0/C7",
+      "L0/C10"
+    ],
+    "selection_large": [
+      "L2/C1",
+      "L2/C4",
+      "L2/C7"
+    ],
+    "evaluation_small": [
+      "L0/C5",
+      "L0/C8",
+      "L0/C11"
+    ],
+    "evaluation_large": [
+      "L2/C2",
+      "L2/C5",
+      "L2/C8"
+    ]
+  }
+}

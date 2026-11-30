@@ -1,0 +1,4 @@
+{
+  "prompt": "def add(lst):\r\n    \"\"\"Given a non-empty list of integers lst. add the even elements that are at odd indices..\r\n\r\n\r\n    Examples:\r\n        add([4, 2, 6, 7]) ==> 2 \r\n    \"\"\"\n# 请补全这个函数（保留函数名和签名），只输出代码，用 ```python 代码块包裹，不要解释。\n",
+  "code": "def add(lst):\n    return sum(x for i, x in enumerate(lst) if i % 2 == 1 and x % 2 == 0)"
+}

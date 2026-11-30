@@ -1,0 +1,4 @@
+{
+  "prompt": "def is_simple_power(x, n):\r\n    \"\"\"Your task is to write a function that returns true if a number x is a simple\r\n    power of n and false in other cases.\r\n    x is a simple power of n if n**int=x\r\n    For example:\r\n    is_simple_power(1, 4) => true\r\n    is_simple_power(2, 2) => true\r\n    is_simple_power(8, 2) => true\r\n    is_simple_power(3, 2) => false\r\n    is_simple_power(3, 1) => false\r\n    is_simple_power(5, 3) => false\r\n    \"\"\"\n# 请补全这个函数（保留函数名和签名），只输出代码，用 ```python 代码块包裹，不要解释。\n",
+  "code": "def is_simple_power(x, n):\n    if x == 1:\n        return True\n    if n == 1 or n <= 0:\n        return False\n    while x > 1 and x % n == 0:\n        x //= n\n    return x == 1"
+}

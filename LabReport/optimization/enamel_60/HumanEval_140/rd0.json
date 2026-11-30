@@ -1,0 +1,4 @@
+{
+  "prompt": "Good job! You generated the correct solution. Now let's optimize its time performance.\nHere is your current solution:\n```python\ndef fix_spaces(text):\n    result = []\n    i = 0\n    while i < len(text):\n        if text[i] == ' ':\n            j = i\n            while j < len(text) and text[j] == ' ':\n                j += 1\n            count = j - i\n            result.append('-' if count > 2 else '_' * count)\n            i = j\n        else:\n            result.append(text[i])\n            i += 1\n    return ''.join(result)\n```\n\nCould you please refine it so that it consumes less time in execution? Make sure it is functionally equivalent and keeps the same function name and input-output format. Wrap it with ```python```.\n",
+  "code": "import re\n\n_LONG_SPACES = re.compile(r' {3,}')\n\ndef fix_spaces(text):\n    return _LONG_SPACES.sub('-', text).replace(' ', '_')"
+}

@@ -1,0 +1,163 @@
+{
+  "task_id": "HumanEval/7",
+  "codes": {
+    "baseline": "from typing import List\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    return [s for s in strings if substring in s]",
+    "rd0": "from typing import List\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    if substring == \"\":\n        return strings[:]\n    return [s for s in strings if substring in s]",
+    "rd1_small": "from typing import List\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    if not substring:\n        return strings[:]\n\n    n = len(strings)\n    if n == 2:\n        a, b = strings\n        if substring in a:\n            if substring in b:\n                return [a, b]\n            return [a]\n        if substring in b:\n            return [b]\n        return []\n    if n == 1:\n        s = strings[0]\n        return [s] if substring in s else []\n    if n == 0:\n        return []\n\n    return [s for s in strings if substring in s]",
+    "rd1_large": "from typing import List\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    if not substring:\n        return strings[:]\n    # For long substrings, a prefix check is often much faster than the\n    # general substring search and succeeds early when the substring is\n    # at the beginning (as in the slow test case).\n    if len(substring) > 100:\n        return [\n            s for s in strings\n            if s.startswith(substring) or substring in s\n        ]\n    return [s for s in strings if substring in s]"
+  },
+  "validation": {
+    "baseline": {
+      "status": "ok",
+      "seconds": 5.947333333333333e-05,
+      "detail": ""
+    },
+    "rd0": {
+      "status": "ok",
+      "seconds": 5.9959999999999995e-05,
+      "detail": ""
+    },
+    "rd1_small": {
+      "status": "ok",
+      "seconds": 5.969e-05,
+      "detail": ""
+    },
+    "rd1_large": {
+      "status": "ok",
+      "seconds": 6.179333333333333e-05,
+      "detail": ""
+    }
+  },
+  "feedback": {
+    "small": {
+      "status": "ok",
+      "detail": "",
+      "case": "L0/C6",
+      "seconds": 1.045818181818182e-06,
+      "preview": "Size parameter: 100; argument shapes: list(len=2), str(len=51)\nPreview: (['llllllllllllllllllllllllllllllllllllllllllllllllllullllllllllllllllllllllllllllllllllllllllllllllllll', 'lllllllllllllllllllllllllllllllllllllllllllllllllluullllllllllllllllllllllllllllllllllllllllllllllllll'], 'lllllllllllllllllllllllllulllllllllllllllllllllllll')"
+    },
+    "large": {
+      "status": "ok",
+      "detail": "",
+      "case": "L2/C3",
+      "seconds": 6.492e-05,
+      "preview": "Size parameter: 10000; argument shapes: list(len=2), str(len=5001)\nPreview: (['jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj...jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj', 'jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj...jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj'], 'jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj...jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj')"
+    }
+  },
+  "cases": {
+    "correctness": [
+      "L0/C0",
+      "L0/C1",
+      "L0/C2"
+    ],
+    "feedback_small": [
+      "L0/C3",
+      "L0/C6",
+      "L0/C9"
+    ],
+    "feedback_large": [
+      "L2/C0",
+      "L2/C3",
+      "L2/C6"
+    ],
+    "selection_small": [
+      "L0/C4",
+      "L0/C7",
+      "L0/C10"
+    ],
+    "selection_large": [
+      "L2/C1",
+      "L2/C4",
+      "L2/C7"
+    ],
+    "evaluation_small": [
+      "L0/C5",
+      "L0/C8",
+      "L0/C11"
+    ],
+    "evaluation_large": [
+      "L2/C2",
+      "L2/C5",
+      "L2/C8"
+    ]
+  },
+  "rd1_start": "rd0",
+  "rows": [
+    {
+      "task_id": "HumanEval/7",
+      "feedback_scale": "small",
+      "evaluation_scale": "small",
+      "feedback_size": 100,
+      "evaluation_size": 100,
+      "feedback_case": "L0/C6",
+      "feedback_seconds": 1.045818181818182e-06,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 1.003077925658571e-06,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 5.969e-05,
+      "final_source": "baseline",
+      "final_status": "ok",
+      "final_seconds": 1.003077925658571e-06,
+      "reference_seconds": 1.098111888111888e-06,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/7",
+      "feedback_scale": "small",
+      "evaluation_scale": "large",
+      "feedback_size": 100,
+      "evaluation_size": 10000,
+      "feedback_case": "L0/C6",
+      "feedback_seconds": 1.045818181818182e-06,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 6.223333333333333e-05,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 5.969e-05,
+      "final_source": "baseline",
+      "final_status": "ok",
+      "final_seconds": 6.223333333333333e-05,
+      "reference_seconds": 6.340666666666666e-05,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/7",
+      "feedback_scale": "large",
+      "evaluation_scale": "small",
+      "feedback_size": 10000,
+      "evaluation_size": 100,
+      "feedback_case": "L2/C3",
+      "feedback_seconds": 6.492e-05,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 1.003077925658571e-06,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 6.179333333333333e-05,
+      "final_source": "baseline",
+      "final_status": "ok",
+      "final_seconds": 1.003077925658571e-06,
+      "reference_seconds": 1.098111888111888e-06,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/7",
+      "feedback_scale": "large",
+      "evaluation_scale": "large",
+      "feedback_size": 10000,
+      "evaluation_size": 10000,
+      "feedback_case": "L2/C3",
+      "feedback_seconds": 6.492e-05,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 6.223333333333333e-05,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 6.179333333333333e-05,
+      "final_source": "baseline",
+      "final_status": "ok",
+      "final_seconds": 6.223333333333333e-05,
+      "reference_seconds": 6.340666666666666e-05,
+      "detail": ""
+    }
+  ]
+}

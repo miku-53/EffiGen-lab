@@ -1,0 +1,4 @@
+{
+  "prompt": "def digits(n):\r\n    \"\"\"Given a positive integer n, return the product of the odd digits.\r\n    Return 0 if all digits are even.\r\n    For example:\r\n    digits(1)  == 1\r\n    digits(4)  == 0\r\n    digits(235) == 15\r\n    \"\"\"\n# 请补全这个函数（保留函数名和签名），只输出代码，用 ```python 代码块包裹，不要解释。\n",
+  "code": "def digits(n):\n    \"\"\"Given a positive integer n, return the product of the odd digits.\n    Return 0 if all digits are even.\n    For example:\n    digits(1)  == 1\n    digits(4)  == 0\n    digits(235) == 15\n    \"\"\"\n    product = 1\n    found_odd = False\n    while n > 0:\n        digit = n % 10\n        if digit % 2 == 1:\n            product *= digit\n            found_odd = True\n        n //= 10\n    return product if found_odd else 0"
+}

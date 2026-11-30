@@ -1,0 +1,4 @@
+{
+  "prompt": "def generate_integers(a, b):\r\n    \"\"\"\r\n    Given two positive integers a and b, return the even digits between a\r\n    and b, in ascending order.\r\n\r\n    For example:\r\n    generate_integers(2, 8) => [2, 4, 6, 8]\r\n    generate_integers(8, 2) => [2, 4, 6, 8]\r\n    generate_integers(10, 14) => []\r\n    \"\"\"\n# 请补全这个函数（保留函数名和签名），只输出代码，用 ```python 代码块包裹，不要解释。\n",
+  "code": "def generate_integers(a, b):\n    \"\"\"\n    Given two positive integers a and b, return the even digits between a\n    and b, in ascending order.\n\n    For example:\n    generate_integers(2, 8) => [2, 4, 6, 8]\n    generate_integers(8, 2) => [2, 4, 6, 8]\n    generate_integers(10, 14) => []\n    \"\"\"\n    lower = min(a, b)\n    upper = max(a, b)\n    return [i for i in range(lower, upper + 1) if i % 2 == 0 and i < 10]"
+}

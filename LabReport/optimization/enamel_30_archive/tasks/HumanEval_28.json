@@ -1,0 +1,163 @@
+{
+  "task_id": "HumanEval/28",
+  "codes": {
+    "baseline": "from typing import List\n\ndef concatenate(strings: List[str]) -> str:\n    return ''.join(strings)",
+    "rd0": "from typing import List\n\n_JOIN = ''.join\n\ndef concatenate(strings: List[str]) -> str:\n    return _JOIN(strings)",
+    "rd1_small": "from typing import List\n\ndef concatenate(strings: List[str], _join=''.join) -> str:\n    return _join(strings)",
+    "rd1_large": "from typing import List\n\n_JOIN = ''.join\n\ndef concatenate(strings: List[str]) -> str:\n    return _JOIN(strings)"
+  },
+  "validation": {
+    "baseline": {
+      "status": "ok",
+      "seconds": 0.00017364666666666668,
+      "detail": ""
+    },
+    "rd0": {
+      "status": "ok",
+      "seconds": 0.00017977333333333334,
+      "detail": ""
+    },
+    "rd1_small": {
+      "status": "ok",
+      "seconds": 0.00017752,
+      "detail": ""
+    },
+    "rd1_large": {
+      "status": "ok",
+      "seconds": 0.00017977333333333334,
+      "detail": ""
+    }
+  },
+  "feedback": {
+    "small": {
+      "status": "ok",
+      "detail": "",
+      "case": "L0/C6",
+      "seconds": 8.208695652173913e-07,
+      "preview": "Size parameter: 100; argument shapes: list(len=100)\nPreview: (['ZVjjw', 'Y', 'Zq', 'SO', 'HPTqPlClfZ', 'qpx', 'SS', 'ppehuRrvcR', ...],)"
+    },
+    "large": {
+      "status": "ok",
+      "detail": "",
+      "case": "L2/C6",
+      "seconds": 0.00017868,
+      "preview": "Size parameter: 10000; argument shapes: list(len=10000)\nPreview: (['CIHDOTnNv', 'BrZbsPK', 'bAdGFoOF', 'Z', 'BQUw', 'OnY', 'kSPvh', 'qdraUXCZ', ...],)"
+    }
+  },
+  "cases": {
+    "correctness": [
+      "L0/C0",
+      "L0/C1",
+      "L0/C2"
+    ],
+    "feedback_small": [
+      "L0/C3",
+      "L0/C6",
+      "L0/C9"
+    ],
+    "feedback_large": [
+      "L2/C0",
+      "L2/C3",
+      "L2/C6"
+    ],
+    "selection_small": [
+      "L0/C4",
+      "L0/C7",
+      "L0/C10"
+    ],
+    "selection_large": [
+      "L2/C1",
+      "L2/C4",
+      "L2/C7"
+    ],
+    "evaluation_small": [
+      "L0/C5",
+      "L0/C8",
+      "L0/C11"
+    ],
+    "evaluation_large": [
+      "L2/C2",
+      "L2/C5",
+      "L2/C8"
+    ]
+  },
+  "rd1_start": "rd0",
+  "rows": [
+    {
+      "task_id": "HumanEval/28",
+      "feedback_scale": "small",
+      "evaluation_scale": "small",
+      "feedback_size": 100,
+      "evaluation_size": 100,
+      "feedback_case": "L0/C6",
+      "feedback_seconds": 8.208695652173913e-07,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 7.987314269694421e-07,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.00017752,
+      "final_source": "baseline",
+      "final_status": "ok",
+      "final_seconds": 7.987314269694421e-07,
+      "reference_seconds": 8.109877157346378e-07,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/28",
+      "feedback_scale": "small",
+      "evaluation_scale": "large",
+      "feedback_size": 100,
+      "evaluation_size": 10000,
+      "feedback_case": "L0/C6",
+      "feedback_seconds": 8.208695652173913e-07,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 0.00018345333333333333,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.00017752,
+      "final_source": "baseline",
+      "final_status": "ok",
+      "final_seconds": 0.00018345333333333333,
+      "reference_seconds": 0.00017878333333333333,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/28",
+      "feedback_scale": "large",
+      "evaluation_scale": "small",
+      "feedback_size": 10000,
+      "evaluation_size": 100,
+      "feedback_case": "L2/C6",
+      "feedback_seconds": 0.00017868,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 7.987314269694421e-07,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.00017977333333333334,
+      "final_source": "baseline",
+      "final_status": "ok",
+      "final_seconds": 7.987314269694421e-07,
+      "reference_seconds": 8.109877157346378e-07,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/28",
+      "feedback_scale": "large",
+      "evaluation_scale": "large",
+      "feedback_size": 10000,
+      "evaluation_size": 10000,
+      "feedback_case": "L2/C6",
+      "feedback_seconds": 0.00017868,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 0.00018345333333333333,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.00017977333333333334,
+      "final_source": "baseline",
+      "final_status": "ok",
+      "final_seconds": 0.00018345333333333333,
+      "reference_seconds": 0.00017878333333333333,
+      "detail": ""
+    }
+  ]
+}

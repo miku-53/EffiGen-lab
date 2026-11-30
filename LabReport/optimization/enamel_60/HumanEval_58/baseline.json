@@ -1,0 +1,4 @@
+{
+  "prompt": "def common(l1: list, l2: list):\r\n    \"\"\"Return sorted unique common elements for two lists.\r\n    >>> common([1, 4, 3, 34, 653, 2, 5], [5, 7, 1, 5, 9, 653, 121])\r\n    [1, 5, 653]\r\n    >>> common([5, 3, 2, 8], [3, 2])\r\n    [2, 3]\r\n\r\n    \"\"\"\n# 请补全这个函数（保留函数名和签名），只输出代码，用 ```python 代码块包裹，不要解释。\n",
+  "code": "def common(l1: list, l2: list):\n    \"\"\"Return sorted unique common elements for two lists.\n    >>> common([1, 4, 3, 34, 653, 2, 5], [5, 7, 1, 5, 9, 653, 121])\n    [1, 5, 653]\n    >>> common([5, 3, 2, 8], [3, 2])\n    [2, 3]\n    \"\"\"\n    return sorted(set(l1) & set(l2))"
+}

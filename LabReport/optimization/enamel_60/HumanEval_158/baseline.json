@@ -1,0 +1,4 @@
+{
+  "prompt": "def find_max(words):\r\n    \"\"\"Write a function that accepts a list of strings.\r\n    The list contains different words. Return the word with maximum number\r\n    of unique characters. If multiple strings have maximum number of unique\r\n    characters, return the one which comes first in lexicographical order.\r\n\r\n    find_max([\"name\", \"of\", \"string\"]) == \"string\"\r\n    find_max([\"name\", \"enam\", \"game\"]) == \"enam\"\r\n    find_max([\"aaaaaaa\", \"bb\" ,\"cc\"]) == \"\"aaaaaaa\"\r\n    \"\"\"\n# 请补全这个函数（保留函数名和签名），只输出代码，用 ```python 代码块包裹，不要解释。\n",
+  "code": "def find_max(words):\n    if not words:\n        return \"\"\n    return min(words, key=lambda w: (-len(set(w)), w))"
+}

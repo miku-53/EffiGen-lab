@@ -1,0 +1,4 @@
+{
+  "prompt": "Good job! You generated the correct solution. Now let's optimize its time performance.\nHere is your current solution:\n```python\nfrom typing import List\n\n\ndef rescale_to_unit(numbers: List[float]) -> List[float]:\n    min_num = min(numbers)\n    scale = max(numbers) - min_num\n    return [(num - min_num) / scale for num in numbers]\n```\n\nOptimize its time performance while preserving correctness, the function name and its API. Return a complete implementation inside a Python code block.",
+  "code": "from typing import List\n\n\ndef rescale_to_unit(numbers: List[float]) -> List[float]:\n    min_num = min(numbers)\n    scale = max(numbers) - min_num\n    return [(num - min_num) / scale for num in numbers]"
+}

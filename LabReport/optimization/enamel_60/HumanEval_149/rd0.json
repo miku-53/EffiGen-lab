@@ -1,0 +1,4 @@
+{
+  "prompt": "Good job! You generated the correct solution. Now let's optimize its time performance.\nHere is your current solution:\n```python\ndef sorted_list_sum(lst):\n    return sorted([word for word in lst if len(word) % 2 == 0], key=lambda word: (len(word), word))\n```\n\nCould you please refine it so that it consumes less time in execution? Make sure it is functionally equivalent and keeps the same function name and input-output format. Wrap it with ```python```.\n",
+  "code": "def sorted_list_sum(lst):\n    _len = len\n    pairs = [(n, word) for word in lst if (n := _len(word)) % 2 == 0]\n    pairs.sort()\n    return [p[1] for p in pairs]"
+}

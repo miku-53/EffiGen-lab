@@ -1,0 +1,4 @@
+{
+  "prompt": "Good job! You generated the correct solution. Now let's optimize its time performance.\nHere is your current solution:\n```python\nfrom math import sqrt\n\ndef triangle_area(a, b, c):\n    if a + b > c and a + c > b and b + c > a:\n        s = (a + b + c) / 2\n        return round(sqrt(s * (s - a) * (s - b) * (s - c)), 2)\n    return -1\n```\n\nThe following input took the most time among the cases we tested. An ellipsis marks an abbreviated preview, not an input literal.\nSize parameter: 1; argument shapes: int, int, int\nPreview: (12, 5, 16)\n\nOptimize for inputs like this while preserving correctness, the function name and its API. Return a complete implementation inside a Python code block.",
+  "code": "from math import sqrt\n\ndef triangle_area(a, b, c):\n    x = a + b + c\n    y = b + c - a\n    z = a + c - b\n    w = a + b - c\n    if y <= 0 or z <= 0 or w <= 0:\n        return -1\n    return round(sqrt(x * y * z * w) * 0.25, 2)"
+}

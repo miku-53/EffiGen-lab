@@ -1,0 +1,163 @@
+{
+  "task_id": "HumanEval/25",
+  "codes": {
+    "baseline": "from typing import List\n\n\ndef factorize(n: int) -> List[int]:\n    factors = []\n    divisor = 2\n\n    while divisor * divisor <= n:\n        while n % divisor == 0:\n            factors.append(divisor)\n            n //= divisor\n        divisor += 1\n\n    if n > 1:\n        factors.append(n)\n\n    return factors",
+    "rd0": "from typing import List\n\n\ndef factorize(n: int) -> List[int]:\n    factors = []\n    if n <= 1:\n        return factors\n\n    append = factors.append\n\n    while n % 2 == 0:\n        append(2)\n        n //= 2\n\n    while n % 3 == 0:\n        append(3)\n        n //= 3\n\n    divisor = 5\n    step = 2\n\n    while divisor * divisor <= n:\n        while n % divisor == 0:\n            append(divisor)\n            n //= divisor\n\n        divisor += step\n        step = 6 - step\n\n    if n > 1:\n        append(n)\n\n    return factors",
+    "rd1_small": "from typing import List\n\n# Precompute the smallest prime factor for all numbers up to a limit.\n# This makes factorization for small inputs (like 121) extremely fast.\n_LIMIT = 100000\n_spf = list(range(_LIMIT + 1))\nfor i in range(2, int(_LIMIT ** 0.5) + 1):\n    if _spf[i] == i:\n        for j in range(i * i, _LIMIT + 1, i):\n            if _spf[j] == j:\n                _spf[j] = i\n\n\ndef factorize(n: int) -> List[int]:\n    if n <= 1:\n        return []\n\n    factors = []\n\n    # Fast path for small numbers using the precomputed SPF table.\n    if n <= _LIMIT:\n        while n > 1:\n            p = _spf[n]\n            factors.append(p)\n            n //= p\n        return factors\n\n    # Fallback for larger numbers: trial division with a 2-3-5 wheel.\n    while n % 2 == 0:\n        factors.append(2)\n        n //= 2\n\n    while n % 3 == 0:\n        factors.append(3)\n        n //= 3\n\n    # If the remaining number has become small, finish with the SPF table.\n    if n <= _LIMIT:\n        while n > 1:\n            p = _spf[n]\n            factors.append(p)\n            n //= p\n        return factors\n\n    divisor = 5\n    step = 2\n    while divisor * divisor <= n:\n        while n % divisor == 0:\n            factors.append(divisor)\n            n //= divisor\n        divisor += step\n        step = 6 - step\n\n    if n > 1:\n        factors.append(n)\n\n    return factors",
+    "rd1_large": "from typing import List\n\n_SMALL_PRIMES = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37)\n_MR_BASES_64 = (2, 325, 9375, 28178, 450775, 9780504, 1795265022)\n\n\ndef _is_prime(n: int) -> bool:\n    if n < 2:\n        return False\n\n    for p in _SMALL_PRIMES:\n        if n % p == 0:\n            return n == p\n\n    # Conservative fallback for integers outside the deterministic 64-bit range.\n    if n >= (1 << 64):\n        return False\n\n    d = n - 1\n    s = 0\n    while (d & 1) == 0:\n        s += 1\n        d >>= 1\n\n    if n < 4_759_123_141:\n        bases = (2, 7, 61)\n    else:\n        bases = _MR_BASES_64\n\n    for a in bases:\n        if a % n == 0:\n            continue\n\n        x = pow(a, d, n)\n        if x == 1 or x == n - 1:\n            continue\n\n        for _ in range(s - 1):\n            x = (x * x) % n\n            if x == n - 1:\n                break\n        else:\n            return False\n\n    return True\n\n\ndef factorize(n: int) -> List[int]:\n    factors: List[int] = []\n    if n <= 1:\n        return factors\n\n    if _is_prime(n):\n        factors.append(n)\n        return factors\n\n    original = n\n    append = factors.append\n\n    for p in _SMALL_PRIMES:\n        while n % p == 0:\n            append(p)\n            n //= p\n\n        if n == 1:\n            return factors\n\n        if p * p > n:\n            append(n)\n            return factors\n\n    if n != original and _is_prime(n):\n        append(n)\n        return factors\n\n    divisor = 41\n    step = 2\n\n    while divisor * divisor <= n:\n        while n % divisor == 0:\n            append(divisor)\n            n //= divisor\n\n        divisor += step\n        step = 6 - step\n\n    if n > 1:\n        append(n)\n\n    return factors"
+  },
+  "validation": {
+    "baseline": {
+      "status": "ok",
+      "seconds": 0.0014422933333333335,
+      "detail": ""
+    },
+    "rd0": {
+      "status": "ok",
+      "seconds": 0.00052827,
+      "detail": ""
+    },
+    "rd1_small": {
+      "status": "ok",
+      "seconds": 0.0005254433333333334,
+      "detail": ""
+    },
+    "rd1_large": {
+      "status": "ok",
+      "seconds": 0.00054179,
+      "detail": ""
+    }
+  },
+  "feedback": {
+    "small": {
+      "status": "ok",
+      "detail": "",
+      "case": "L0/C7",
+      "seconds": 7.026923076923077e-07,
+      "preview": "Size parameter: 100; argument shapes: int\nPreview: (121,)"
+    },
+    "large": {
+      "status": "ok",
+      "detail": "",
+      "case": "L2/C0",
+      "seconds": 0.00064946,
+      "preview": "Size parameter: 500000000; argument shapes: int\nPreview: (346379039,)"
+    }
+  },
+  "cases": {
+    "correctness": [
+      "L0/C0",
+      "L0/C1",
+      "L0/C2"
+    ],
+    "feedback_small": [
+      "L0/C3",
+      "L0/C7",
+      "L0/C12"
+    ],
+    "feedback_large": [
+      "L2/C0",
+      "L2/C3",
+      "L2/C6"
+    ],
+    "selection_small": [
+      "L0/C4",
+      "L0/C9",
+      "L0/C14"
+    ],
+    "selection_large": [
+      "L2/C1",
+      "L2/C4",
+      "L2/C7"
+    ],
+    "evaluation_small": [
+      "L0/C6",
+      "L0/C11",
+      "L0/C15"
+    ],
+    "evaluation_large": [
+      "L2/C2",
+      "L2/C5",
+      "L2/C8"
+    ]
+  },
+  "rd1_start": "rd0",
+  "rows": [
+    {
+      "task_id": "HumanEval/25",
+      "feedback_scale": "small",
+      "evaluation_scale": "small",
+      "feedback_size": 100,
+      "evaluation_size": 100,
+      "feedback_case": "L0/C7",
+      "feedback_seconds": 7.026923076923077e-07,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 6.481979797979798e-07,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.0005254433333333334,
+      "final_source": "rd1",
+      "final_status": "ok",
+      "final_seconds": 2.499778439153439e-07,
+      "reference_seconds": 6.778131238403908e-07,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/25",
+      "feedback_scale": "small",
+      "evaluation_scale": "large",
+      "feedback_size": 100,
+      "evaluation_size": 500000000,
+      "feedback_case": "L0/C7",
+      "feedback_seconds": 7.026923076923077e-07,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 0.0016240366666666667,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.0005254433333333334,
+      "final_source": "rd1",
+      "final_status": "ok",
+      "final_seconds": 0.0005683999999999999,
+      "reference_seconds": 0.0004381733333333333,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/25",
+      "feedback_scale": "large",
+      "evaluation_scale": "small",
+      "feedback_size": 500000000,
+      "evaluation_size": 100,
+      "feedback_case": "L2/C0",
+      "feedback_seconds": 0.00064946,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 6.481979797979798e-07,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.00054179,
+      "final_source": "rd0",
+      "final_status": "ok",
+      "final_seconds": 4.929956989247312e-07,
+      "reference_seconds": 6.778131238403908e-07,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/25",
+      "feedback_scale": "large",
+      "evaluation_scale": "large",
+      "feedback_size": 500000000,
+      "evaluation_size": 500000000,
+      "feedback_case": "L2/C0",
+      "feedback_seconds": 0.00064946,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 0.0016240366666666667,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.00054179,
+      "final_source": "rd0",
+      "final_status": "ok",
+      "final_seconds": 0.0005984966666666667,
+      "reference_seconds": 0.0004381733333333333,
+      "detail": ""
+    }
+  ]
+}

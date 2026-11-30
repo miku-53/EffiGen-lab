@@ -1,0 +1,4 @@
+{
+  "prompt": "Good job! You generated the correct solution. Now let's optimize its time performance.\nHere is your current solution:\n```python\ndef max_element(l: list):\n    \"\"\"Return maximum element in the list.\n    >>> max_element([1, 2, 3])\n    3\n    >>> max_element([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10])\n    123\n    \"\"\"\n    return max(l)\n```\n\nCould you please refine it so that it consumes less time in execution? Make sure it is functionally equivalent and keeps the same function name and input-output format. Wrap it with ```python```.\n",
+  "code": "def max_element(l):\n    return max(l)"
+}

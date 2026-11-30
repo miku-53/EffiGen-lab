@@ -1,0 +1,52 @@
+{
+  "task_id": "HumanEval/90",
+  "rd1_start": "rd0",
+  "codes": {
+    "rd0": "def next_smallest(lst):\n    sentinel = object()\n    smallest = second = sentinel\n\n    for x in lst:\n        if smallest is sentinel or x < smallest:\n            second = smallest\n            smallest = x\n        elif x != smallest and (second is sentinel or x < second):\n            second = x\n\n    return None if second is sentinel else second",
+    "baseline": "def next_smallest(lst):\n    unique = sorted(set(lst))\n    return unique[1] if len(unique) >= 2 else None",
+    "rd1_large": "def next_smallest(lst):\n    if not lst:\n        return None\n\n    smallest = min(lst)\n\n    try:\n        return min(filter(smallest.__lt__, lst))\n    except ValueError:\n        return None"
+  },
+  "feedback": {
+    "large": {
+      "case": "L2/C6",
+      "seconds": 0.00139384
+    }
+  },
+  "cases": {
+    "correctness": [
+      "L0/C0",
+      "L0/C1",
+      "L0/C2"
+    ],
+    "feedback_small": [
+      "L0/C3",
+      "L0/C6",
+      "L0/C9"
+    ],
+    "feedback_large": [
+      "L2/C0",
+      "L2/C3",
+      "L2/C6"
+    ],
+    "selection_small": [
+      "L0/C4",
+      "L0/C7",
+      "L0/C10"
+    ],
+    "selection_large": [
+      "L2/C1",
+      "L2/C4",
+      "L2/C7"
+    ],
+    "evaluation_small": [
+      "L0/C5",
+      "L0/C8",
+      "L0/C11"
+    ],
+    "evaluation_large": [
+      "L2/C2",
+      "L2/C5",
+      "L2/C8"
+    ]
+  }
+}

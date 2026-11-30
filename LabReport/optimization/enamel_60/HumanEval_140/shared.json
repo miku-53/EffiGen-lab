@@ -1,0 +1,52 @@
+{
+  "task_id": "HumanEval/140",
+  "rd1_start": "rd0",
+  "codes": {
+    "rd0": "import re\n\n_LONG_SPACES = re.compile(r' {3,}')\n\ndef fix_spaces(text):\n    return _LONG_SPACES.sub('-', text).replace(' ', '_')",
+    "baseline": "def fix_spaces(text):\n    result = []\n    i = 0\n    while i < len(text):\n        if text[i] == ' ':\n            j = i\n            while j < len(text) and text[j] == ' ':\n                j += 1\n            count = j - i\n            result.append('-' if count > 2 else '_' * count)\n            i = j\n        else:\n            result.append(text[i])\n            i += 1\n    return ''.join(result)",
+    "rd1_large": "import re\n\n_LONG_SPACES = re.compile(r' {3,}')\n_SUB = _LONG_SPACES.sub\n\ndef fix_spaces(text):\n    return _SUB('-', text).replace(' ', '_')"
+  },
+  "feedback": {
+    "large": {
+      "case": "L2/C6",
+      "seconds": 0.0003352
+    }
+  },
+  "cases": {
+    "correctness": [
+      "L0/C0",
+      "L0/C1",
+      "L0/C2"
+    ],
+    "feedback_small": [
+      "L0/C3",
+      "L0/C6",
+      "L0/C9"
+    ],
+    "feedback_large": [
+      "L2/C0",
+      "L2/C3",
+      "L2/C6"
+    ],
+    "selection_small": [
+      "L0/C4",
+      "L0/C7",
+      "L0/C10"
+    ],
+    "selection_large": [
+      "L2/C1",
+      "L2/C4",
+      "L2/C7"
+    ],
+    "evaluation_small": [
+      "L0/C5",
+      "L0/C8",
+      "L0/C11"
+    ],
+    "evaluation_large": [
+      "L2/C2",
+      "L2/C5",
+      "L2/C8"
+    ]
+  }
+}

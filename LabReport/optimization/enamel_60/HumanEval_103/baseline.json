@@ -1,0 +1,4 @@
+{
+  "prompt": "def rounded_avg(n, m):\r\n    \"\"\"You are given two positive integers n and m, and your task is to compute the\r\n    average of the integers from n through m (including n and m). \r\n    Round the answer to the nearest integer and convert that to binary.\r\n    If n is greater than m, return -1.\r\n    Example:\r\n    rounded_avg(1, 5) => \"0b11\"\r\n    rounded_avg(7, 5) => -1\r\n    rounded_avg(10, 20) => \"0b1111\"\r\n    rounded_avg(20, 33) => \"0b11010\"\r\n    \"\"\"\n# 请补全这个函数（保留函数名和签名），只输出代码，用 ```python 代码块包裹，不要解释。\n",
+  "code": "def rounded_avg(n, m):\n    if n > m:\n        return -1\n    total = n + m\n    q, r = divmod(total, 2)\n    if r == 0:\n        avg = q\n    else:\n        avg = q if q % 2 == 0 else q + 1\n    return bin(avg)"
+}

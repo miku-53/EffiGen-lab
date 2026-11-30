@@ -1,0 +1,4 @@
+{
+  "prompt": "Good job! You generated the correct solution. Now let's optimize its time performance.\nHere is your current solution:\n```python\ndef can_arrange(arr):\n    for i in range(len(arr) - 1, 0, -1):\n        if arr[i] < arr[i - 1]:\n            return i\n    return -1\n```\n\nOptimize its time performance while preserving correctness, the function name and its API. Return a complete implementation inside a Python code block.",
+  "code": "def can_arrange(arr):\n    n = len(arr)\n    if n == 0:\n        return -1\n\n    it = reversed(arr)\n    right = next(it)\n    i = n - 1\n\n    for left in it:\n        if right < left:\n            return i\n        right = left\n        i -= 1\n\n    return -1"
+}

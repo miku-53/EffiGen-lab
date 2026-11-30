@@ -1,0 +1,4 @@
+{
+  "prompt": "def is_happy(s):\r\n    \"\"\"You are given a string s.\r\n    Your task is to check if the string is happy or not.\r\n    A string is happy if its length is at least 3 and every 3 consecutive letters are distinct\r\n    For example:\r\n    is_happy(a) => False\r\n    is_happy(aa) => False\r\n    is_happy(abcd) => True\r\n    is_happy(aabb) => False\r\n    is_happy(adb) => True\r\n    is_happy(xyy) => False\r\n    \"\"\"\n# 请补全这个函数（保留函数名和签名），只输出代码，用 ```python 代码块包裹，不要解释。\n",
+  "code": "def is_happy(s):\n    if len(s) < 3:\n        return False\n    for i in range(len(s) - 2):\n        if len({s[i], s[i + 1], s[i + 2]}) < 3:\n            return False\n    return True"
+}

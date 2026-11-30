@@ -1,0 +1,4 @@
+{
+  "prompt": "Good job! You generated the correct solution. Now let's optimize its time performance.\nHere is your current solution:\n```python\nfrom typing import List, Optional\n\n\ndef longest(strings: List[str]) -> Optional[str]:\n    return max(strings, key=len, default=None)\n```\n\nOptimize its time performance while preserving correctness, the function name and its API. Return a complete implementation inside a Python code block.",
+  "code": "from typing import List, Optional\n\n\ndef longest(strings: List[str]) -> Optional[str]:\n    return max(strings, key=len, default=None)"
+}

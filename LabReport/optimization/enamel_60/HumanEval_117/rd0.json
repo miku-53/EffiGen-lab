@@ -1,0 +1,4 @@
+{
+  "prompt": "Good job! You generated the correct solution. Now let's optimize its time performance.\nHere is your current solution:\n```python\ndef select_words(s, n):\n    vowels = set(\"aeiouAEIOU\")\n    result = []\n    for word in s.split():\n        count = sum(1 for ch in word if ch not in vowels)\n        if count == n:\n            result.append(word)\n    return result\n```\n\nCould you please refine it so that it consumes less time in execution? Make sure it is functionally equivalent and keeps the same function name and input-output format. Wrap it with ```python```.\n",
+  "code": "_VOWEL_TRANSLATION = str.maketrans(\"\", \"\", \"aeiouAEIOU\")\n\ndef select_words(s, n):\n    return [word for word in s.split() if len(word.translate(_VOWEL_TRANSLATION)) == n]"
+}

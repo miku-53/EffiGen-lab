@@ -1,0 +1,4 @@
+{
+  "prompt": "Good job! You generated the correct solution. Now let's optimize its time performance.\nHere is your current solution:\n```python\n_swapcase = str.swapcase\n\ndef flip_case(string: str) -> str:\n    \"\"\" For a given string, flip lowercase characters to uppercase and uppercase to lowercase.\n    >>> flip_case('Hello')\n    'hELLO'\n    \"\"\"\n    return _swapcase(string)\n```\n\nOptimize its time performance while preserving correctness, the function name and its API. Return a complete implementation inside a Python code block.",
+  "code": "def flip_case(string: str) -> str:\r\n    \"\"\" For a given string, flip lowercase characters to uppercase and uppercase to lowercase.\r\n    >>> flip_case('Hello')\r\n    'hELLO'\r\n    \"\"\"\nflip_case = str.swapcase"
+}

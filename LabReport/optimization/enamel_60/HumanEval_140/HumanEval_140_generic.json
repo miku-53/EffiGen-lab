@@ -1,0 +1,4 @@
+{
+  "prompt": "Good job! You generated the correct solution. Now let's optimize its time performance.\nHere is your current solution:\n```python\nimport re\n\n_LONG_SPACES = re.compile(r' {3,}')\n\ndef fix_spaces(text):\n    return _LONG_SPACES.sub('-', text).replace(' ', '_')\n```\n\nOptimize its time performance while preserving correctness, the function name and its API. Return a complete implementation inside a Python code block.",
+  "code": "import re\n\n_LONG_SPACES = re.compile(r' {3,}')\n\ndef fix_spaces(text):\n    if ' ' not in text:\n        return text\n    if '   ' not in text:\n        return text.replace(' ', '_')\n    return _LONG_SPACES.sub('-', text).replace(' ', '_')"
+}

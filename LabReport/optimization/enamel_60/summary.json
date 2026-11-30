@@ -1,0 +1,10 @@
+{
+  "completed": 60,
+  "paired": 58,
+  "feedback_wins": 18,
+  "generic_wins": 9,
+  "within_threshold": 31,
+  "median_generic_over_feedback": 1.0,
+  "generic_candidate_passes": 58,
+  "feedback_candidate_passes": 57
+}

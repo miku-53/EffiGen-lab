@@ -1,0 +1,4 @@
+{
+  "prompt": "Good job! You generated the correct solution. Now let's optimize its time performance.\nHere is your current solution:\n```python\ndef add(lst):\n    total = 0\n    for x in lst[1::2]:\n        if x % 2 == 0:\n            total += x\n    return total\n```\n\nThe following input took the most time among the cases we tested. An ellipsis marks an abbreviated preview, not an input literal.\nSize parameter: 15000; argument shapes: list(len=15000)\nPreview: ([-198624313, 121569012, 18907581, -37329118, 223113180, 155541244, -170913611, -191344237, ...],)\n\nOptimize for inputs like this while preserving correctness, the function name and its API. Return a complete implementation inside a Python code block.",
+  "code": "def add(lst):\n    return sum([x for x in lst[1::2] if not (x & 1)])"
+}

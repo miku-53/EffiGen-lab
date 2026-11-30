@@ -1,0 +1,4 @@
+{
+  "prompt": "def is_palindrome(text: str):\r\n    \"\"\"\r\n    Checks if given string is a palindrome\r\n    >>> is_palindrome('')\r\n    True\r\n    >>> is_palindrome('aba')\r\n    True\r\n    >>> is_palindrome('aaaaa')\r\n    True\r\n    >>> is_palindrome('zbcd')\r\n    False\r\n    \"\"\"\n# 请补全这个函数（保留函数名和签名），只输出代码，用 ```python 代码块包裹，不要解释。\n",
+  "code": "def is_palindrome(text: str):\n    \"\"\"\n    Checks if given string is a palindrome\n    >>> is_palindrome('')\n    True\n    >>> is_palindrome('aba')\n    True\n    >>> is_palindrome('aaaaa')\n    True\n    >>> is_palindrome('zbcd')\n    False\n    \"\"\"\n    return text == text[::-1]"
+}

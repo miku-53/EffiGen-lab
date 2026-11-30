@@ -1,0 +1,52 @@
+{
+  "task_id": "HumanEval/108",
+  "rd1_start": "rd0",
+  "codes": {
+    "rd0": "def count_nums(arr):\n    count = 0\n    for num in arr:\n        if num > 0:\n            count += 1\n        elif num < 0:\n            n = -num\n            rest_sum = 0\n            while n >= 10:\n                n, digit = divmod(n, 10)\n                rest_sum += digit\n            if rest_sum > n:\n                count += 1\n    return count",
+    "baseline": "def count_nums(arr):\n    count = 0\n    for num in arr:\n        if num >= 0:\n            digit_sum = sum(int(d) for d in str(num))\n        else:\n            s = str(num)\n            digit_sum = -int(s[1]) + sum(int(d) for d in s[2:])\n        if digit_sum > 0:\n            count += 1\n    return count",
+    "rd1_large": "def count_nums(arr):\n    count = 0\n    ord_ = ord\n\n    for num in arr:\n        if num < 0:\n            s = str(-num)\n            first = ord_(s[0]) - 48\n            rest_sum = 0\n\n            for ch in s[1:]:\n                rest_sum += ord_(ch) - 48\n                if rest_sum > first:\n                    count += 1\n                    break\n        elif num:\n            count += 1\n\n    return count"
+  },
+  "feedback": {
+    "large": {
+      "case": "L2/C0",
+      "seconds": 0.00886759
+    }
+  },
+  "cases": {
+    "correctness": [
+      "L0/C0",
+      "L0/C1",
+      "L0/C2"
+    ],
+    "feedback_small": [
+      "L0/C3",
+      "L0/C6",
+      "L0/C9"
+    ],
+    "feedback_large": [
+      "L2/C0",
+      "L2/C3",
+      "L2/C6"
+    ],
+    "selection_small": [
+      "L0/C4",
+      "L0/C7",
+      "L0/C10"
+    ],
+    "selection_large": [
+      "L2/C1",
+      "L2/C4",
+      "L2/C7"
+    ],
+    "evaluation_small": [
+      "L0/C5",
+      "L0/C8",
+      "L0/C11"
+    ],
+    "evaluation_large": [
+      "L2/C2",
+      "L2/C5",
+      "L2/C8"
+    ]
+  }
+}

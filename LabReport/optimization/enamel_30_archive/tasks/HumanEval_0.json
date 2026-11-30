@@ -1,0 +1,163 @@
+{
+  "task_id": "HumanEval/0",
+  "codes": {
+    "baseline": "from typing import List\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    numbers = sorted(numbers)\n    for i in range(1, len(numbers)):\n        if abs(numbers[i] - numbers[i - 1]) < threshold:\n            return True\n    return False",
+    "rd0": "from typing import List\nfrom math import floor\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    if len(numbers) < 2 or not (threshold > 0):\n        return False\n\n    buckets = {}\n\n    for num in numbers:\n        bucket = floor(num / threshold)\n\n        other = buckets.get(bucket - 1)\n        if other is not None and abs(num - other) < threshold:\n            return True\n\n        other = buckets.get(bucket)\n        if other is not None and abs(num - other) < threshold:\n            return True\n\n        other = buckets.get(bucket + 1)\n        if other is not None and abs(num - other) < threshold:\n            return True\n\n        buckets[bucket] = num\n\n    return False",
+    "rd1_small": "from typing import List\nfrom math import floor\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\"Check if any two numbers are closer to each other than threshold.\"\"\"\n    n = len(numbers)\n\n    if n < 2 or not (threshold > 0):\n        return False\n\n    # For small lists, sorting and checking adjacent values avoids dictionary overhead.\n    if n <= 64:\n        ordered = sorted(numbers)\n        it = iter(ordered)\n        prev = next(it)\n        for cur in it:\n            if cur - prev < threshold:\n                return True\n            prev = cur\n        return False\n\n    # For larger inputs, use bucketing for expected linear time.\n    buckets = {}\n    t = threshold\n\n    for num in numbers:\n        bucket = floor(num / t)\n\n        other = buckets.get(bucket - 1)\n        if other is not None and abs(num - other) < t:\n            return True\n\n        other = buckets.get(bucket)\n        if other is not None and abs(num - other) < t:\n            return True\n\n        other = buckets.get(bucket + 1)\n        if other is not None and abs(num - other) < t:\n            return True\n\n        buckets[bucket] = num\n\n    return False",
+    "rd1_large": "from typing import List\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    if len(numbers) < 2 or not (threshold > 0):\n        return False\n\n    buckets = {}\n    get = buckets.get\n    t = threshold\n    abs_ = abs\n\n    for num in numbers:\n        bucket = num // t\n\n        other = get(bucket)\n        if other is not None and abs_(num - other) < t:\n            return True\n\n        other = get(bucket - 1)\n        if other is not None and abs_(num - other) < t:\n            return True\n\n        other = get(bucket + 1)\n        if other is not None and abs_(num - other) < t:\n            return True\n\n        buckets[bucket] = num\n\n    return False"
+  },
+  "validation": {
+    "baseline": {
+      "status": "ok",
+      "seconds": 0.00131387,
+      "detail": ""
+    },
+    "rd0": {
+      "status": "ok",
+      "seconds": 0.0024004566666666668,
+      "detail": ""
+    },
+    "rd1_small": {
+      "status": "ok",
+      "seconds": 0.0035374399999999998,
+      "detail": ""
+    },
+    "rd1_large": {
+      "status": "ok",
+      "seconds": 0.0038254933333333333,
+      "detail": ""
+    }
+  },
+  "feedback": {
+    "small": {
+      "status": "ok",
+      "detail": "",
+      "case": "L0/C6",
+      "seconds": 3.979285714285714e-06,
+      "preview": "Size parameter: 20; argument shapes: list(len=20), float\nPreview: ([3.463564637719609, -0.7036723774509875, 3.9213036067497344, 2.984944914052406, 5.769407405904539, -1.5932667550982806, 1.5996589643630041, 5.320076402670375, ...], 0.4029700692656252)"
+    },
+    "large": {
+      "status": "ok",
+      "detail": "",
+      "case": "L2/C3",
+      "seconds": 0.003726,
+      "preview": "Size parameter: 10000; argument shapes: list(len=10000), float\nPreview: ([822.2803070228521, 287.0336325841075, 73.38973169608725, -430.65508673453564, -764.3631806572206, -1677.7553382364893, 1073.607040289589, 819.3649630281944, ...], 0.31425687806414415)"
+    }
+  },
+  "cases": {
+    "correctness": [
+      "L0/C0",
+      "L0/C1",
+      "L0/C2"
+    ],
+    "feedback_small": [
+      "L0/C3",
+      "L0/C6",
+      "L0/C9"
+    ],
+    "feedback_large": [
+      "L2/C0",
+      "L2/C3",
+      "L2/C6"
+    ],
+    "selection_small": [
+      "L0/C4",
+      "L0/C7",
+      "L0/C10"
+    ],
+    "selection_large": [
+      "L2/C1",
+      "L2/C4",
+      "L2/C7"
+    ],
+    "evaluation_small": [
+      "L0/C5",
+      "L0/C8",
+      "L0/C11"
+    ],
+    "evaluation_large": [
+      "L2/C2",
+      "L2/C5",
+      "L2/C8"
+    ]
+  },
+  "rd1_start": "rd0",
+  "rows": [
+    {
+      "task_id": "HumanEval/0",
+      "feedback_scale": "small",
+      "evaluation_scale": "small",
+      "feedback_size": 20,
+      "evaluation_size": 20,
+      "feedback_case": "L0/C6",
+      "feedback_seconds": 3.979285714285714e-06,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 1.5542777777777777e-06,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.0035374399999999998,
+      "final_source": "baseline",
+      "final_status": "ok",
+      "final_seconds": 1.5542777777777777e-06,
+      "reference_seconds": 1.0448108964206525e-06,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/0",
+      "feedback_scale": "small",
+      "evaluation_scale": "large",
+      "feedback_size": 20,
+      "evaluation_size": 10000,
+      "feedback_case": "L0/C6",
+      "feedback_seconds": 3.979285714285714e-06,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 0.0021370333333333336,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.0035374399999999998,
+      "final_source": "baseline",
+      "final_status": "ok",
+      "final_seconds": 0.0021370333333333336,
+      "reference_seconds": 0.0014771433333333334,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/0",
+      "feedback_scale": "large",
+      "evaluation_scale": "small",
+      "feedback_size": 10000,
+      "evaluation_size": 20,
+      "feedback_case": "L2/C3",
+      "feedback_seconds": 0.003726,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 1.5542777777777777e-06,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.0038254933333333333,
+      "final_source": "baseline",
+      "final_status": "ok",
+      "final_seconds": 1.5542777777777777e-06,
+      "reference_seconds": 1.0448108964206525e-06,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/0",
+      "feedback_scale": "large",
+      "evaluation_scale": "large",
+      "feedback_size": 10000,
+      "evaluation_size": 10000,
+      "feedback_case": "L2/C3",
+      "feedback_seconds": 0.003726,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 0.0021370333333333336,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.0038254933333333333,
+      "final_source": "baseline",
+      "final_status": "ok",
+      "final_seconds": 0.0021370333333333336,
+      "reference_seconds": 0.0014771433333333334,
+      "detail": ""
+    }
+  ]
+}

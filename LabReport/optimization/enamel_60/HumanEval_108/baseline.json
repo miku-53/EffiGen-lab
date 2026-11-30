@@ -1,0 +1,4 @@
+{
+  "prompt": "def count_nums(arr):\r\n    \"\"\"\r\n    Write a function count_nums which takes an array of integers and returns\r\n    the number of elements which has a sum of digits > 0.\r\n    If a number is negative, then its first signed digit will be negative:\r\n    e.g. -123 has signed digits -1, 2, and 3.\r\n    >>> count_nums([]) == 0\r\n    >>> count_nums([-1, 11, -11]) == 1\r\n    >>> count_nums([1, 1, 2]) == 3\r\n    \"\"\"\n# 请补全这个函数（保留函数名和签名），只输出代码，用 ```python 代码块包裹，不要解释。\n",
+  "code": "def count_nums(arr):\n    count = 0\n    for num in arr:\n        if num >= 0:\n            digit_sum = sum(int(d) for d in str(num))\n        else:\n            s = str(num)\n            digit_sum = -int(s[1]) + sum(int(d) for d in s[2:])\n        if digit_sum > 0:\n            count += 1\n    return count"
+}

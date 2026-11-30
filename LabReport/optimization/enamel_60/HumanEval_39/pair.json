@@ -1,0 +1,14 @@
+{
+  "task_id": "HumanEval/39",
+  "start": "",
+  "generic_candidate": "skipped",
+  "feedback_candidate": "skipped",
+  "generic_source": "",
+  "feedback_source": "",
+  "generic_status": "skipped",
+  "feedback_status": "skipped",
+  "generic_seconds": null,
+  "feedback_seconds": null,
+  "generic_over_feedback": null,
+  "detail": "HumanEval/39: could not generate enough distinct inputs at level 0."
+}

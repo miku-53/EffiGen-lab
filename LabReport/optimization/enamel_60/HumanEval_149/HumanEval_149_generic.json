@@ -1,0 +1,4 @@
+{
+  "prompt": "Good job! You generated the correct solution. Now let's optimize its time performance.\nHere is your current solution:\n```python\ndef sorted_list_sum(lst):\n    _len = len\n    pairs = [(n, word) for word in lst if (n := _len(word)) % 2 == 0]\n    pairs.sort()\n    return [p[1] for p in pairs]\n```\n\nOptimize its time performance while preserving correctness, the function name and its API. Return a complete implementation inside a Python code block.",
+  "code": "from operator import itemgetter\n\n_get_word = itemgetter(1)\n\ndef sorted_list_sum(lst):\n    _len = len\n    pairs = [(n, word) for word in lst if not ((n := _len(word)) & 1)]\n    pairs.sort()\n    return list(map(_get_word, pairs))"
+}

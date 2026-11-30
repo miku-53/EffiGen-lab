@@ -1,0 +1,52 @@
+{
+  "task_id": "HumanEval/103",
+  "rd1_start": "rd0",
+  "codes": {
+    "rd0": "def rounded_avg(n, m):\n    if n <= m:\n        return bin((n + m) >> 1)\n    return -1",
+    "baseline": "def rounded_avg(n, m):\n    if n > m:\n        return -1\n    return bin((n + m) // 2)",
+    "rd1_large": "def rounded_avg(n, m, _bin=bin):\n    if n <= m:\n        return _bin((n + m) >> 1)\n    return -1"
+  },
+  "feedback": {
+    "large": {
+      "case": "L2/C0",
+      "seconds": 3.268e-07
+    }
+  },
+  "cases": {
+    "correctness": [
+      "L0/C0",
+      "L0/C1",
+      "L0/C2"
+    ],
+    "feedback_small": [
+      "L0/C3",
+      "L0/C6",
+      "L0/C9"
+    ],
+    "feedback_large": [
+      "L2/C0",
+      "L2/C3",
+      "L2/C6"
+    ],
+    "selection_small": [
+      "L0/C4",
+      "L0/C7",
+      "L0/C10"
+    ],
+    "selection_large": [
+      "L2/C1",
+      "L2/C4",
+      "L2/C7"
+    ],
+    "evaluation_small": [
+      "L0/C5",
+      "L0/C8",
+      "L0/C11"
+    ],
+    "evaluation_large": [
+      "L2/C2",
+      "L2/C5",
+      "L2/C8"
+    ]
+  }
+}

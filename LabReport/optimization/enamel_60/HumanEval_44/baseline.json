@@ -1,0 +1,4 @@
+{
+  "prompt": "def change_base(x: int, base: int):\r\n    \"\"\"Change numerical base of input number x to base.\r\n    return string representation after the conversion.\r\n    base numbers are less than 10.\r\n    >>> change_base(8, 3)\r\n    '22'\r\n    >>> change_base(8, 2)\r\n    '1000'\r\n    >>> change_base(7, 2)\r\n    '111'\r\n    \"\"\"\n# 请补全这个函数（保留函数名和签名），只输出代码，用 ```python 代码块包裹，不要解释。\n",
+  "code": "def change_base(x: int, base: int):\n    \"\"\"Change numerical base of input number x to base.\n    return string representation after the conversion.\n    base numbers are less than 10.\n    >>> change_base(8, 3)\n    '22'\n    >>> change_base(8, 2)\n    '1000'\n    >>> change_base(7, 2)\n    '111'\n    \"\"\"\n    if x == 0:\n        return \"0\"\n    sign = \"-\" if x < 0 else \"\"\n    x = abs(x)\n    digits = []\n    while x > 0:\n        digits.append(str(x % base))\n        x //= base\n    return sign + \"\".join(reversed(digits))"
+}

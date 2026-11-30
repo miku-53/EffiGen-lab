@@ -1,0 +1,14 @@
+{
+  "task_id": "HumanEval/76",
+  "start": "",
+  "generic_candidate": "skipped",
+  "feedback_candidate": "skipped",
+  "generic_source": "",
+  "feedback_source": "",
+  "generic_status": "skipped",
+  "feedback_status": "skipped",
+  "generic_seconds": null,
+  "feedback_seconds": null,
+  "generic_over_feedback": null,
+  "detail": "baseline_failed"
+}

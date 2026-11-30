@@ -1,0 +1,4 @@
+{
+  "prompt": "Good job! You generated the correct solution. Now let's optimize its time performance.\nHere is your current solution:\n```python\nimport re\n\ndef fruit_distribution(s, n):\n    apples = int(re.search(r'(\\d+)\\s+apples?', s).group(1))\n    oranges = int(re.search(r'(\\d+)\\s+oranges?', s).group(1))\n    return n - apples - oranges\n```\n\nCould you please refine it so that it consumes less time in execution? Make sure it is functionally equivalent and keeps the same function name and input-output format. Wrap it with ```python```.\n",
+  "code": "def fruit_distribution(s, n):\n    words = s.split()\n    apples = oranges = 0\n\n    for i in range(1, len(words)):\n        word = words[i]\n        if word.startswith('apple'):\n            apples = int(words[i - 1])\n        elif word.startswith('orange'):\n            oranges = int(words[i - 1])\n\n    return n - apples - oranges"
+}

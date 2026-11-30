@@ -1,0 +1,4 @@
+{
+  "prompt": "def get_positive(l: list):\r\n    \"\"\"Return only positive numbers in the list.\r\n    >>> get_positive([-1, 2, -4, 5, 6])\r\n    [2, 5, 6]\r\n    >>> get_positive([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10])\r\n    [5, 3, 2, 3, 9, 123, 1]\r\n    \"\"\"\n# 请补全这个函数（保留函数名和签名），只输出代码，用 ```python 代码块包裹，不要解释。\n",
+  "code": "def get_positive(l: list):\n    \"\"\"Return only positive numbers in the list.\n    >>> get_positive([-1, 2, -4, 5, 6])\n    [2, 5, 6]\n    >>> get_positive([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10])\n    [5, 3, 2, 3, 9, 123, 1]\n    \"\"\"\n    return [x for x in l if x > 0]"
+}

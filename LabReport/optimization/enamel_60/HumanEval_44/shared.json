@@ -1,0 +1,52 @@
+{
+  "task_id": "HumanEval/44",
+  "rd1_start": "rd0",
+  "codes": {
+    "rd0": "def change_base(x: int, base: int):\n    \"\"\"Change numerical base of input number x to base.\n    return string representation after the conversion.\n    base numbers are less than 10.\n    >>> change_base(8, 3)\n    '22'\n    >>> change_base(8, 2)\n    '1000'\n    >>> change_base(7, 2)\n    '111'\n    \"\"\"\n    if x == 0:\n        return \"0\"\n\n    negative = x < 0\n    if negative:\n        x = -x\n\n    digits = bytearray()\n    append = digits.append\n\n    while x:\n        x, rem = divmod(x, base)\n        append(48 + rem)\n\n    digits.reverse()\n    result = digits.decode()\n    return \"-\" + result if negative else result",
+    "baseline": "def change_base(x: int, base: int):\n    \"\"\"Change numerical base of input number x to base.\n    return string representation after the conversion.\n    base numbers are less than 10.\n    >>> change_base(8, 3)\n    '22'\n    >>> change_base(8, 2)\n    '1000'\n    >>> change_base(7, 2)\n    '111'\n    \"\"\"\n    if x == 0:\n        return \"0\"\n    sign = \"-\" if x < 0 else \"\"\n    x = abs(x)\n    digits = []\n    while x > 0:\n        digits.append(str(x % base))\n        x //= base\n    return sign + \"\".join(reversed(digits))",
+    "rd1_large": "def change_base(x: int, base: int):\n    \"\"\"Change numerical base of input number x to base.\n    return string representation after the conversion.\n    base numbers are less than 10.\n    >>> change_base(8, 3)\n    '22'\n    >>> change_base(8, 2)\n    '1000'\n    >>> change_base(7, 2)\n    '111'\n    \"\"\"\n    if x == 0:\n        return \"0\"\n\n    negative = x < 0\n    if negative:\n        x = -x\n\n    if base == 2:\n        result = bin(x)[2:]\n    elif base == 8:\n        result = oct(x)[2:]\n    else:\n        # Convert in large chunks.  Using a power of base that fits in one\n        # CPython digit makes each big-integer divmod cheaper and reduces the\n        # number of big-integer divisions by the chunk size.\n        limit = 1 << 30\n        chunk_base = base\n        chunk_digits = 1\n\n        while chunk_base * base < limit:\n            chunk_base *= base\n            chunk_digits += 1\n\n        positions = range(chunk_digits - 1, -1, -1)\n        dm = divmod\n        chunks = []\n        append = chunks.append\n\n        while x:\n            x, remainder = dm(x, chunk_base)\n\n            chunk = bytearray(chunk_digits)\n            for i in positions:\n                remainder, digit = dm(remainder, base)\n                chunk[i] = 48 + digit\n\n            append(chunk)\n\n        chunks.reverse()\n\n        first = chunks[0]\n        start = 0\n        while start < len(first) and first[start] == 48:\n            start += 1\n        if start:\n            chunks[0] = first[start:]\n\n        result = b\"\".join(chunks).decode()\n\n    return \"-\" + result if negative else result"
+  },
+  "feedback": {
+    "large": {
+      "case": "L2/C6",
+      "seconds": 0.00111243
+    }
+  },
+  "cases": {
+    "correctness": [
+      "L0/C0",
+      "L0/C1",
+      "L0/C2"
+    ],
+    "feedback_small": [
+      "L0/C3",
+      "L0/C6",
+      "L0/C9"
+    ],
+    "feedback_large": [
+      "L2/C0",
+      "L2/C3",
+      "L2/C6"
+    ],
+    "selection_small": [
+      "L0/C4",
+      "L0/C7",
+      "L0/C10"
+    ],
+    "selection_large": [
+      "L2/C1",
+      "L2/C4",
+      "L2/C7"
+    ],
+    "evaluation_small": [
+      "L0/C5",
+      "L0/C8",
+      "L0/C11"
+    ],
+    "evaluation_large": [
+      "L2/C2",
+      "L2/C5",
+      "L2/C8"
+    ]
+  }
+}

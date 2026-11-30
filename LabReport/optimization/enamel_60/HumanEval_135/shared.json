@@ -1,0 +1,52 @@
+{
+  "task_id": "HumanEval/135",
+  "rd1_start": "rd0",
+  "codes": {
+    "rd0": "def can_arrange(arr):\n    for i in range(len(arr) - 1, 0, -1):\n        if arr[i] < arr[i - 1]:\n            return i\n    return -1",
+    "baseline": "def can_arrange(arr):\n    for i in range(len(arr) - 1, 0, -1):\n        if arr[i] < arr[i - 1]:\n            return i\n    return -1",
+    "rd1_large": "from operator import le\n\ndef can_arrange(arr):\n    # Fast path: if the array is already non-decreasing, return -1.\n    # This uses a C-level iteration and stops at the first descent.\n    if all(map(le, arr, arr[1:])):\n        return -1\n    # Otherwise, find the rightmost descent.\n    for i in range(len(arr) - 1, 0, -1):\n        if arr[i] < arr[i - 1]:\n            return i\n    return -1"
+  },
+  "feedback": {
+    "large": {
+      "case": "L2/C6",
+      "seconds": 0.00124833
+    }
+  },
+  "cases": {
+    "correctness": [
+      "L0/C0",
+      "L0/C1",
+      "L0/C2"
+    ],
+    "feedback_small": [
+      "L0/C3",
+      "L0/C6",
+      "L0/C9"
+    ],
+    "feedback_large": [
+      "L2/C0",
+      "L2/C3",
+      "L2/C6"
+    ],
+    "selection_small": [
+      "L0/C4",
+      "L0/C7",
+      "L0/C10"
+    ],
+    "selection_large": [
+      "L2/C1",
+      "L2/C4",
+      "L2/C7"
+    ],
+    "evaluation_small": [
+      "L0/C5",
+      "L0/C8",
+      "L0/C11"
+    ],
+    "evaluation_large": [
+      "L2/C2",
+      "L2/C5",
+      "L2/C8"
+    ]
+  }
+}

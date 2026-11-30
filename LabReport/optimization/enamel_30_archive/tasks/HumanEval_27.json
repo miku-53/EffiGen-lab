@@ -1,0 +1,163 @@
+{
+  "task_id": "HumanEval/27",
+  "codes": {
+    "baseline": "def flip_case(string: str) -> str:\n    \"\"\" For a given string, flip lowercase characters to uppercase and uppercase to lowercase.\n    >>> flip_case('Hello')\n    'hELLO'\n    \"\"\"\n    return string.swapcase()",
+    "rd0": "_swapcase = str.swapcase\n\ndef flip_case(string: str) -> str:\n    \"\"\" For a given string, flip lowercase characters to uppercase and uppercase to lowercase.\n    >>> flip_case('Hello')\n    'hELLO'\n    \"\"\"\n    return _swapcase(string)",
+    "rd1_small": "def flip_case(string: str, _swapcase=str.swapcase) -> str:\n    \"\"\" For a given string, flip lowercase characters to uppercase and uppercase to lowercase.\n    >>> flip_case('Hello')\n    'hELLO'\n    \"\"\"\n    return _swapcase(string)",
+    "rd1_large": "def flip_case(string: str, _swapcase=str.swapcase) -> str:\n    \"\"\" For a given string, flip lowercase characters to uppercase and uppercase to lowercase.\n    >>> flip_case('Hello')\n    'hELLO'\n    \"\"\"\n    return _swapcase(string)"
+  },
+  "validation": {
+    "baseline": {
+      "status": "ok",
+      "seconds": 0.00023192666666666667,
+      "detail": ""
+    },
+    "rd0": {
+      "status": "ok",
+      "seconds": 0.00023422666666666667,
+      "detail": ""
+    },
+    "rd1_small": {
+      "status": "ok",
+      "seconds": 0.00023817333333333335,
+      "detail": ""
+    },
+    "rd1_large": {
+      "status": "ok",
+      "seconds": 0.00023817333333333335,
+      "detail": ""
+    }
+  },
+  "feedback": {
+    "small": {
+      "status": "ok",
+      "detail": "",
+      "case": "L0/C6",
+      "seconds": 8.728e-07,
+      "preview": "Size parameter: 100; argument shapes: str(len=100)\nPreview: ('jarItXVDnuxXMKliepLWKArKSplyCrMbUjQxJIssRKwhWWlLmLNeJQIpCOqJuwMfTprdceOkCVxdAwdsBNhMyZFLXegJIqNnVCcZ',)"
+    },
+    "large": {
+      "status": "ok",
+      "detail": "",
+      "case": "L2/C0",
+      "seconds": 0.00025229,
+      "preview": "Size parameter: 20000; argument shapes: str(len=20000)\nPreview: ('dPlcFeQvveeKLjZQRCyAaJutYpKrJBbSALKdOWTRYUeNceumagoDLwXeQIonSjYfBqUJbrvvkmpYV...CEtxNKgkAzSCoSLjhfFErjfEmnVxyzIEbZFajQiewqBlXJQEEIgJhxTyDTwsaPFCXhniobtYqujqKW',)"
+    }
+  },
+  "cases": {
+    "correctness": [
+      "L0/C0",
+      "L0/C1",
+      "L0/C2"
+    ],
+    "feedback_small": [
+      "L0/C3",
+      "L0/C6",
+      "L0/C9"
+    ],
+    "feedback_large": [
+      "L2/C0",
+      "L2/C3",
+      "L2/C6"
+    ],
+    "selection_small": [
+      "L0/C4",
+      "L0/C7",
+      "L0/C10"
+    ],
+    "selection_large": [
+      "L2/C1",
+      "L2/C4",
+      "L2/C7"
+    ],
+    "evaluation_small": [
+      "L0/C5",
+      "L0/C8",
+      "L0/C11"
+    ],
+    "evaluation_large": [
+      "L2/C2",
+      "L2/C5",
+      "L2/C8"
+    ]
+  },
+  "rd1_start": "rd0",
+  "rows": [
+    {
+      "task_id": "HumanEval/27",
+      "feedback_scale": "small",
+      "evaluation_scale": "small",
+      "feedback_size": 100,
+      "evaluation_size": 100,
+      "feedback_case": "L0/C6",
+      "feedback_seconds": 8.728e-07,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 7.460758620689655e-07,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.00023817333333333335,
+      "final_source": "baseline",
+      "final_status": "ok",
+      "final_seconds": 7.460758620689655e-07,
+      "reference_seconds": 7.622371158392435e-07,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/27",
+      "feedback_scale": "small",
+      "evaluation_scale": "large",
+      "feedback_size": 100,
+      "evaluation_size": 20000,
+      "feedback_case": "L0/C6",
+      "feedback_seconds": 8.728e-07,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 0.00023373,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.00023817333333333335,
+      "final_source": "baseline",
+      "final_status": "ok",
+      "final_seconds": 0.00023373,
+      "reference_seconds": 0.00023966333333333333,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/27",
+      "feedback_scale": "large",
+      "evaluation_scale": "small",
+      "feedback_size": 20000,
+      "evaluation_size": 100,
+      "feedback_case": "L2/C0",
+      "feedback_seconds": 0.00025229,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 7.460758620689655e-07,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.00023817333333333335,
+      "final_source": "baseline",
+      "final_status": "ok",
+      "final_seconds": 7.460758620689655e-07,
+      "reference_seconds": 7.622371158392435e-07,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/27",
+      "feedback_scale": "large",
+      "evaluation_scale": "large",
+      "feedback_size": 20000,
+      "evaluation_size": 20000,
+      "feedback_case": "L2/C0",
+      "feedback_seconds": 0.00025229,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 0.00023373,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.00023817333333333335,
+      "final_source": "baseline",
+      "final_status": "ok",
+      "final_seconds": 0.00023373,
+      "reference_seconds": 0.00023966333333333333,
+      "detail": ""
+    }
+  ]
+}

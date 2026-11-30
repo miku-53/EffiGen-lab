@@ -1,0 +1,4 @@
+{
+  "prompt": "Good job! You generated the correct solution. Now let's optimize its time performance.\nHere is your current solution:\n```python\ndef max_element(l):\n    return max(l)\n```\n\nThe following input took the most time among the cases we tested. An ellipsis marks an abbreviated preview, not an input literal.\nSize parameter: 15000; argument shapes: list(len=15000)\nPreview: ([44263594, -46221878, 142824027, -168515531, 213651157, 91079601, 83754025, -81191330, ...],)\n\nOptimize for inputs like this while preserving correctness, the function name and its API. Return a complete implementation inside a Python code block.",
+  "code": "def max_element(l):\n    return max(l)"
+}

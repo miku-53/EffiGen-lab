@@ -1,0 +1,4 @@
+{
+  "prompt": "Good job! You generated the correct solution. Now let's optimize its time performance.\nHere is your current solution:\n```python\ndef add(x, y):\n    return x + y\n```\n\nOptimize its time performance while preserving correctness, the function name and its API. Return a complete implementation inside a Python code block.",
+  "code": "def add(x: int, y: int):\r\n    \"\"\"Add two numbers x and y\r\n    >>> add(2, 3)\r\n    5\r\n    >>> add(5, 7)\r\n    12\r\n    \"\"\"\nfrom operator import add"
+}

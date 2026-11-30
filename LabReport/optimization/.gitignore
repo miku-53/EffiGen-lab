@@ -1,3 +1,10 @@
 demo_results/
 results/tasks/
 !results/results.csv
+
+!enamel_60/results.csv
+!汇报/EffiBench_逐题策略对照.csv
+
+!汇报/EffiLearner_逐行反馈前后.csv
+
+!汇报/PerfCodeGen_*.csv

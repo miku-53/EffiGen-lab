@@ -1,0 +1,163 @@
+{
+  "task_id": "HumanEval/6",
+  "codes": {
+    "baseline": "from typing import List\n\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    result = []\n    for group in paren_string.split():\n        depth = 0\n        max_depth = 0\n        for char in group:\n            if char == '(':\n                depth += 1\n                max_depth = max(max_depth, depth)\n            elif char == ')':\n                depth -= 1\n        result.append(max_depth)\n    return result",
+    "rd0": "from typing import List\n\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    result = []\n    append = result.append\n\n    for group in paren_string.split():\n        depth = 0\n        max_depth = 0\n\n        for char in group:\n            if char == '(':\n                depth += 1\n                if depth > max_depth:\n                    max_depth = depth\n            else:\n                depth -= 1\n\n        append(max_depth)\n\n    return result",
+    "rd1_small": "from typing import List\n\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    result = []\n    append = result.append\n\n    for group in paren_string.encode().split():\n        depth = 0\n        max_depth = 0\n\n        for char in group:\n            if char == 40:  # ord('(')\n                depth += 1\n                if depth > max_depth:\n                    max_depth = depth\n            else:\n                depth -= 1\n\n        append(max_depth)\n\n    return result",
+    "rd1_large": "from typing import List\nfrom itertools import accumulate\n\n_TRANS = bytes.maketrans(b'()', b'\\x01\\xff')\n\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    result = []\n    append = result.append\n    trans = _TRANS\n    acc = accumulate\n    mv = memoryview\n    max_ = max\n\n    for group in paren_string.encode().split():\n        n = len(group)\n        if n > 32:\n            translated = group.translate(trans)\n            append(max_(acc(mv(translated).cast('b'))))\n        else:\n            depth = 0\n            max_depth = 0\n            for c in group:\n                if c == 40:  # '('\n                    depth += 1\n                    if depth > max_depth:\n                        max_depth = depth\n                else:        # ')'\n                    depth -= 1\n            append(max_depth)\n\n    return result"
+  },
+  "validation": {
+    "baseline": {
+      "status": "ok",
+      "seconds": 0.00101947,
+      "detail": ""
+    },
+    "rd0": {
+      "status": "ok",
+      "seconds": 0.0007367866666666667,
+      "detail": ""
+    },
+    "rd1_small": {
+      "status": "ok",
+      "seconds": 0.00076562,
+      "detail": ""
+    },
+    "rd1_large": {
+      "status": "ok",
+      "seconds": 0.0004394,
+      "detail": ""
+    }
+  },
+  "feedback": {
+    "small": {
+      "status": "ok",
+      "detail": "",
+      "case": "L0/C3",
+      "seconds": 6.9499999999999995e-06,
+      "preview": "Size parameter: 100; argument shapes: str(len=113)\nPreview: ('() () () ((()((()()())()))) (()) (()) ((())(((((())()(((())))))))) ((()()())) () (((())(())())()()) () (()) () ()',)"
+    },
+    "large": {
+      "status": "ok",
+      "detail": "",
+      "case": "L2/C0",
+      "seconds": 0.0007712400000000001,
+      "preview": "Size parameter: 15000; argument shapes: str(len=15169)\nPreview: ('() (()) () (()((())()(()())()(((()()(()(((()(()(((())))(((()))((()())()()((((...()(((((()))))())(())))) ((())()()) (()) ((())((()(()))((((((()())))))()(()))))',)"
+    }
+  },
+  "cases": {
+    "correctness": [
+      "L0/C0",
+      "L0/C1",
+      "L0/C2"
+    ],
+    "feedback_small": [
+      "L0/C3",
+      "L0/C6",
+      "L0/C9"
+    ],
+    "feedback_large": [
+      "L2/C0",
+      "L2/C3",
+      "L2/C6"
+    ],
+    "selection_small": [
+      "L0/C4",
+      "L0/C7",
+      "L0/C10"
+    ],
+    "selection_large": [
+      "L2/C1",
+      "L2/C4",
+      "L2/C7"
+    ],
+    "evaluation_small": [
+      "L0/C5",
+      "L0/C8",
+      "L0/C11"
+    ],
+    "evaluation_large": [
+      "L2/C2",
+      "L2/C5",
+      "L2/C8"
+    ]
+  },
+  "rd1_start": "rd0",
+  "rows": [
+    {
+      "task_id": "HumanEval/6",
+      "feedback_scale": "small",
+      "evaluation_scale": "small",
+      "feedback_size": 100,
+      "evaluation_size": 100,
+      "feedback_case": "L0/C3",
+      "feedback_seconds": 6.9499999999999995e-06,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 7.806964285714286e-06,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.00076562,
+      "final_source": "rd0",
+      "final_status": "ok",
+      "final_seconds": 6.120487012987013e-06,
+      "reference_seconds": 5.956818181818182e-06,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/6",
+      "feedback_scale": "small",
+      "evaluation_scale": "large",
+      "feedback_size": 100,
+      "evaluation_size": 15000,
+      "feedback_case": "L0/C3",
+      "feedback_seconds": 6.9499999999999995e-06,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 0.0010409566666666667,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.00076562,
+      "final_source": "rd0",
+      "final_status": "ok",
+      "final_seconds": 0.0007487133333333333,
+      "reference_seconds": 0.0007208466666666667,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/6",
+      "feedback_scale": "large",
+      "evaluation_scale": "small",
+      "feedback_size": 15000,
+      "evaluation_size": 100,
+      "feedback_case": "L2/C0",
+      "feedback_seconds": 0.0007712400000000001,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 7.806964285714286e-06,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.0004394,
+      "final_source": "rd1",
+      "final_status": "ok",
+      "final_seconds": 6.025222222222222e-06,
+      "reference_seconds": 5.956818181818182e-06,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/6",
+      "feedback_scale": "large",
+      "evaluation_scale": "large",
+      "feedback_size": 15000,
+      "evaluation_size": 15000,
+      "feedback_case": "L2/C0",
+      "feedback_seconds": 0.0007712400000000001,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 0.0010409566666666667,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.0004394,
+      "final_source": "rd1",
+      "final_status": "ok",
+      "final_seconds": 0.0004591833333333333,
+      "reference_seconds": 0.0007208466666666667,
+      "detail": ""
+    }
+  ]
+}

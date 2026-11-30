@@ -1,0 +1,4 @@
+{
+  "prompt": "Good job! You generated the correct solution. Now let's optimize its time performance.\nHere is your current solution:\n```python\ndef add_elements(arr, k):\n    return sum([arr[i] for i in range(k) if abs(arr[i]) <= 99])\n```\n\nOptimize its time performance while preserving correctness, the function name and its API. Return a complete implementation inside a Python code block.",
+  "code": "def add_elements(arr, k):\n    if k <= 0:\n        return 0\n    if k > len(arr):\n        arr[len(arr)]  # Preserve IndexError behavior for out-of-range k\n    return sum([x for x in arr[:k] if -99 <= x <= 99])"
+}

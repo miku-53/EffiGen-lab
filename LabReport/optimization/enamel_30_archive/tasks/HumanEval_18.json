@@ -1,0 +1,163 @@
+{
+  "task_id": "HumanEval/18",
+  "codes": {
+    "baseline": "def how_many_times(string: str, substring: str) -> int:\n    \"\"\" Find how many times a given substring can be found in the original string. Count overlaping cases.\n    >>> how_many_times('', 'a')\n    0\n    >>> how_many_times('aaa', 'a')\n    3\n    >>> how_many_times('aaaa', 'aa')\n    3\n    \"\"\"\n    if substring == \"\":\n        return 0\n\n    count = 0\n    for i in range(len(string) - len(substring) + 1):\n        if string[i:i + len(substring)] == substring:\n            count += 1\n\n    return count",
+    "rd0": "def how_many_times(string: str, substring: str) -> int:\n    \"\"\" Find how many times a given substring can be found in the original string. Count overlapping cases.\n    >>> how_many_times('', 'a')\n    0\n    >>> how_many_times('aaa', 'a')\n    3\n    >>> how_many_times('aaaa', 'aa')\n    3\n    \"\"\"\n    if substring == \"\":\n        return 0\n\n    n = len(string)\n    m = len(substring)\n\n    if m > n:\n        return 0\n\n    # Single-character substrings cannot overlap differently, so str.count is optimal.\n    if m == 1:\n        return string.count(substring)\n\n    count = 0\n    start = 0\n    find = string.find\n\n    while True:\n        idx = find(substring, start)\n        if idx == -1:\n            break\n        count += 1\n        start = idx + 1  # +1 preserves overlapping matches\n\n    return count",
+    "rd1_small": "def how_many_times(string: str, substring: str) -> int:\n    \"\"\" Find how many times a given substring can be found in the original string. Count overlapping cases.\n    >>> how_many_times('', 'a')\n    0\n    >>> how_many_times('aaa', 'a')\n    3\n    >>> how_many_times('aaaa', 'aa')\n    3\n    \"\"\"\n    if substring == \"\":\n        return 0\n\n    count = 0\n    start = 0\n    find = string.find\n\n    while True:\n        index = find(substring, start)\n        if index == -1:\n            break\n        count += 1\n        start = index + 1\n\n    return count",
+    "rd1_large": "def how_many_times(string: str, substring: str) -> int:\n    \"\"\" Find how many times a given substring can be found in the original string.\n    Count overlapping cases.\n\n    >>> how_many_times('', 'a')\n    0\n    >>> how_many_times('aaa', 'a')\n    3\n    >>> how_many_times('aaaa', 'aa')\n    3\n    \"\"\"\n    if substring == \"\":\n        return 0\n\n    n = len(string)\n    m = len(substring)\n\n    if m > n:\n        return 0\n\n    # Build KMP longest prefix-suffix table.\n    lps = [0] * m\n    length = 0\n    i = 1\n\n    while i < m:\n        if substring[i] == substring[length]:\n            length += 1\n            lps[i] = length\n            i += 1\n        elif length:\n            length = lps[length - 1]\n        else:\n            lps[i] = 0\n            i += 1\n\n    count = 0\n    j = 0\n\n    for ch in string:\n        while j and ch != substring[j]:\n            j = lps[j - 1]\n\n        if ch == substring[j]:\n            j += 1\n\n        if j == m:\n            count += 1\n            j = lps[j - 1]\n\n    return count"
+  },
+  "validation": {
+    "baseline": {
+      "status": "ok",
+      "seconds": 0.26248160333333337,
+      "detail": ""
+    },
+    "rd0": {
+      "status": "timeout",
+      "seconds": null,
+      "detail": "selection_large: measurement worker exceeded 120 s"
+    },
+    "rd1_small": {
+      "status": "timeout",
+      "seconds": null,
+      "detail": "selection_large: measurement worker exceeded 120 s"
+    },
+    "rd1_large": {
+      "status": "ok",
+      "seconds": 0.015824603333333333,
+      "detail": ""
+    }
+  },
+  "feedback": {
+    "small": {
+      "status": "ok",
+      "detail": "",
+      "case": "L0/C9",
+      "seconds": 9.194444444444444e-06,
+      "preview": "Size parameter: 100; argument shapes: str(len=103), str(len=25)\nPreview: ('BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBTPIBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB', 'BBBBBBBBBBBBBBBBBBBBBBBBB')"
+    },
+    "large": {
+      "status": "ok",
+      "detail": "",
+      "case": "L2/C6",
+      "seconds": 0.32173306,
+      "preview": "Size parameter: 100000; argument shapes: str(len=100000), str(len=50000)\nPreview: ('mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm...mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm', 'mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm...mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm')"
+    }
+  },
+  "cases": {
+    "correctness": [
+      "L0/C0",
+      "L0/C1",
+      "L0/C2"
+    ],
+    "feedback_small": [
+      "L0/C3",
+      "L0/C6",
+      "L0/C9"
+    ],
+    "feedback_large": [
+      "L2/C0",
+      "L2/C3",
+      "L2/C6"
+    ],
+    "selection_small": [
+      "L0/C4",
+      "L0/C7",
+      "L0/C10"
+    ],
+    "selection_large": [
+      "L2/C1",
+      "L2/C4",
+      "L2/C7"
+    ],
+    "evaluation_small": [
+      "L0/C5",
+      "L0/C8",
+      "L0/C11"
+    ],
+    "evaluation_large": [
+      "L2/C2",
+      "L2/C5",
+      "L2/C8"
+    ]
+  },
+  "rd1_start": "baseline",
+  "rows": [
+    {
+      "task_id": "HumanEval/18",
+      "feedback_scale": "small",
+      "evaluation_scale": "small",
+      "feedback_size": 100,
+      "evaluation_size": 100,
+      "feedback_case": "L0/C9",
+      "feedback_seconds": 9.194444444444444e-06,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 9.778814814814814e-06,
+      "rd1_status": "timeout",
+      "rd1_validation_seconds": null,
+      "final_source": "baseline",
+      "final_status": "ok",
+      "final_seconds": 9.778814814814814e-06,
+      "reference_seconds": 5.3193529411764706e-06,
+      "detail": "selection_large: measurement worker exceeded 120 s"
+    },
+    {
+      "task_id": "HumanEval/18",
+      "feedback_scale": "small",
+      "evaluation_scale": "large",
+      "feedback_size": 100,
+      "evaluation_size": 100000,
+      "feedback_case": "L0/C9",
+      "feedback_seconds": 9.194444444444444e-06,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 0.26942165333333334,
+      "rd1_status": "timeout",
+      "rd1_validation_seconds": null,
+      "final_source": "baseline",
+      "final_status": "ok",
+      "final_seconds": 0.26942165333333334,
+      "reference_seconds": 0.019304556666666667,
+      "detail": "selection_large: measurement worker exceeded 120 s"
+    },
+    {
+      "task_id": "HumanEval/18",
+      "feedback_scale": "large",
+      "evaluation_scale": "small",
+      "feedback_size": 100000,
+      "evaluation_size": 100,
+      "feedback_case": "L2/C6",
+      "feedback_seconds": 0.32173306,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 9.778814814814814e-06,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.015824603333333333,
+      "final_source": "rd1",
+      "final_status": "ok",
+      "final_seconds": 1.2260119047619049e-05,
+      "reference_seconds": 5.3193529411764706e-06,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/18",
+      "feedback_scale": "large",
+      "evaluation_scale": "large",
+      "feedback_size": 100000,
+      "evaluation_size": 100000,
+      "feedback_case": "L2/C6",
+      "feedback_seconds": 0.32173306,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 0.26942165333333334,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.015824603333333333,
+      "final_source": "rd1",
+      "final_status": "ok",
+      "final_seconds": 0.01582556,
+      "reference_seconds": 0.019304556666666667,
+      "detail": ""
+    }
+  ]
+}

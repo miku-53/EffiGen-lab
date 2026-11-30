@@ -1,0 +1,4 @@
+{
+  "prompt": "def add(x: int, y: int):\r\n    \"\"\"Add two numbers x and y\r\n    >>> add(2, 3)\r\n    5\r\n    >>> add(5, 7)\r\n    12\r\n    \"\"\"\n# 请补全这个函数（保留函数名和签名），只输出代码，用 ```python 代码块包裹，不要解释。\n",
+  "code": "def add(x: int, y: int):\n    \"\"\"Add two numbers x and y\n    >>> add(2, 3)\n    5\n    >>> add(5, 7)\n    12\n    \"\"\"\n    return x + y"
+}

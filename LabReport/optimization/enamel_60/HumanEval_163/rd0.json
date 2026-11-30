@@ -1,0 +1,4 @@
+{
+  "prompt": "Good job! You generated the correct solution. Now let's optimize its time performance.\nHere is your current solution:\n```python\ndef generate_integers(a, b):\n    \"\"\"\n    Given two positive integers a and b, return the even digits between a\n    and b, in ascending order.\n\n    For example:\n    generate_integers(2, 8) => [2, 4, 6, 8]\n    generate_integers(8, 2) => [2, 4, 6, 8]\n    generate_integers(10, 14) => []\n    \"\"\"\n    lower = min(a, b)\n    upper = max(a, b)\n    return [i for i in range(lower, upper + 1) if i % 2 == 0 and i < 10]\n```\n\nCould you please refine it so that it consumes less time in execution? Make sure it is functionally equivalent and keeps the same function name and input-output format. Wrap it with ```python```.\n",
+  "code": "def generate_integers(a, b):\n    lower, upper = (a, b) if a < b else (b, a)\n    return [d for d in (2, 4, 6, 8) if lower <= d <= upper]"
+}

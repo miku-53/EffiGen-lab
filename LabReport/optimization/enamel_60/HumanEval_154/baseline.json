@@ -1,0 +1,4 @@
+{
+  "prompt": "def cycpattern_check(a , b):\r\n    \"\"\"You are given 2 words. You need to return True if the second word or any of its rotations is a substring in the first word\r\n    cycpattern_check(\"abcd\",\"abd\") => False\r\n    cycpattern_check(\"hello\",\"ell\") => True\r\n    cycpattern_check(\"whassup\",\"psus\") => False\r\n    cycpattern_check(\"abab\",\"baa\") => True\r\n    cycpattern_check(\"efef\",\"eeff\") => False\r\n    cycpattern_check(\"himenss\",\"simen\") => True\r\n\r\n    \"\"\"\n# 请补全这个函数（保留函数名和签名），只输出代码，用 ```python 代码块包裹，不要解释。\n",
+  "code": "def cycpattern_check(a , b):\n    if len(b) > len(a):\n        return False\n    n = len(b)\n    if n == 0:\n        return True\n    doubled = b + b\n    for i in range(n):\n        if doubled[i:i + n] in a:\n            return True\n    return False"
+}

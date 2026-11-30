@@ -1,0 +1,163 @@
+{
+  "task_id": "HumanEval/10",
+  "codes": {
+    "baseline": "def make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string. \"\"\"\n    for i in range(len(string)):\n        suffix = string[i:]\n        if suffix == suffix[::-1]:\n            return string + string[:i][::-1]\n    return \"\"",
+    "rd0": "def make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string. \"\"\"\n    n = len(string)\n    if n == 0:\n        return \"\"\n\n    rev = string[::-1]\n\n    # Build KMP prefix function for rev.\n    pi = [0] * n\n    j = 0\n    for i in range(1, n):\n        c = rev[i]\n        while j > 0 and c != rev[j]:\n            j = pi[j - 1]\n        if c == rev[j]:\n            j += 1\n        pi[i] = j\n\n    # Find the longest prefix of rev that is a suffix of string.\n    j = 0\n    for c in string:\n        while j > 0 and c != rev[j]:\n            j = pi[j - 1]\n        if c == rev[j]:\n            j += 1\n\n    return string + string[:n - j][::-1]",
+    "rd1_small": "def make_palindrome(string: str) -> str:\n    \"\"\"Return the shortest palindrome that begins with the supplied string.\"\"\"\n    n = len(string)\n    if n <= 1:\n        return string\n\n    # Fast path for small strings: use C-level slicing to find the longest\n    # palindromic suffix. The first such suffix gives the shortest result.\n    if n <= 512:\n        s = string\n        for i in range(n):\n            suffix = s[i:]\n            if suffix == suffix[::-1]:\n                return s + s[:i][::-1]\n\n    # KMP-based O(n) fallback for larger strings.\n    s = string\n    rev = s[::-1]\n\n    pi = [0] * n\n    j = 0\n    for i in range(1, n):\n        c = rev[i]\n        while j > 0 and c != rev[j]:\n            j = pi[j - 1]\n        if c == rev[j]:\n            j += 1\n        pi[i] = j\n\n    j = 0\n    for c in s:\n        while j > 0 and c != rev[j]:\n            j = pi[j - 1]\n        if c == rev[j]:\n            j += 1\n\n    return s + s[:n - j][::-1]",
+    "rd1_large": "def make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string. \"\"\"\n    n = len(string)\n    if n <= 1:\n        return string\n\n    # Fast path for the common worst-case input: all characters are identical.\n    first = string[0]\n    if string.count(first) == n:\n        return string\n\n    rev = string[::-1]\n\n    # If already a palindrome, no characters need to be appended.\n    if string == rev:\n        return string\n\n    # Build KMP prefix function for rev.\n    pi = [0] * n\n    j = 0\n    for i in range(1, n):\n        c = rev[i]\n        while j and c != rev[j]:\n            j = pi[j - 1]\n        if c == rev[j]:\n            j += 1\n        pi[i] = j\n\n    # Find the longest prefix of rev that is a suffix of string.\n    j = 0\n    for c in string:\n        while j and c != rev[j]:\n            j = pi[j - 1]\n        if c == rev[j]:\n            j += 1\n\n    return string + string[:n - j][::-1]"
+  },
+  "validation": {
+    "baseline": {
+      "status": "ok",
+      "seconds": 0.03091077,
+      "detail": ""
+    },
+    "rd0": {
+      "status": "ok",
+      "seconds": 0.00275522,
+      "detail": ""
+    },
+    "rd1_small": {
+      "status": "ok",
+      "seconds": 0.0027114599999999997,
+      "detail": ""
+    },
+    "rd1_large": {
+      "status": "ok",
+      "seconds": 0.0024534333333333332,
+      "detail": ""
+    }
+  },
+  "feedback": {
+    "small": {
+      "status": "ok",
+      "detail": "",
+      "case": "L0/C6",
+      "seconds": 1.3984e-05,
+      "preview": "Size parameter: 100; argument shapes: str(len=100)\nPreview: ('jtodtuylfyhimcvlnzwqrvtugoqmmdywpqkuvvfhnxvdomkqhqkebpsbsllqzftdrpvzueupympuzxdgeoxflzmrfwqlwukdbgjz',)"
+    },
+    "large": {
+      "status": "ok",
+      "detail": "",
+      "case": "L2/C8",
+      "seconds": 0.0027887,
+      "preview": "Size parameter: 10000; argument shapes: str(len=10000)\nPreview: ('kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk...kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk',)"
+    }
+  },
+  "cases": {
+    "correctness": [
+      "L0/C0",
+      "L0/C1",
+      "L0/C2"
+    ],
+    "feedback_small": [
+      "L0/C3",
+      "L0/C6",
+      "L0/C9"
+    ],
+    "feedback_large": [
+      "L2/C0",
+      "L2/C3",
+      "L2/C8"
+    ],
+    "selection_small": [
+      "L0/C4",
+      "L0/C7",
+      "L0/C10"
+    ],
+    "selection_large": [
+      "L2/C1",
+      "L2/C4",
+      "L2/C9"
+    ],
+    "evaluation_small": [
+      "L0/C5",
+      "L0/C8",
+      "L0/C11"
+    ],
+    "evaluation_large": [
+      "L2/C2",
+      "L2/C7",
+      "L2/C11"
+    ]
+  },
+  "rd1_start": "rd0",
+  "rows": [
+    {
+      "task_id": "HumanEval/10",
+      "feedback_scale": "small",
+      "evaluation_scale": "small",
+      "feedback_size": 100,
+      "evaluation_size": 100,
+      "feedback_case": "L0/C6",
+      "feedback_seconds": 1.3984e-05,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 2.160083333333333e-05,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.0027114599999999997,
+      "final_source": "rd1",
+      "final_status": "ok",
+      "final_seconds": 2.1538333333333334e-05,
+      "reference_seconds": 2.0546944444444444e-05,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/10",
+      "feedback_scale": "small",
+      "evaluation_scale": "large",
+      "feedback_size": 100,
+      "evaluation_size": 10000,
+      "feedback_case": "L0/C6",
+      "feedback_seconds": 1.3984e-05,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 0.03104737,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.0027114599999999997,
+      "final_source": "rd1",
+      "final_status": "ok",
+      "final_seconds": 0.0027329299999999997,
+      "reference_seconds": 0.0032321466666666667,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/10",
+      "feedback_scale": "large",
+      "evaluation_scale": "small",
+      "feedback_size": 10000,
+      "evaluation_size": 100,
+      "feedback_case": "L2/C8",
+      "feedback_seconds": 0.0027887,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 2.160083333333333e-05,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.0024534333333333332,
+      "final_source": "rd1",
+      "final_status": "ok",
+      "final_seconds": 1.1948253968253967e-05,
+      "reference_seconds": 2.0546944444444444e-05,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/10",
+      "feedback_scale": "large",
+      "evaluation_scale": "large",
+      "feedback_size": 10000,
+      "evaluation_size": 10000,
+      "feedback_case": "L2/C8",
+      "feedback_seconds": 0.0027887,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 0.03104737,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.0024534333333333332,
+      "final_source": "rd1",
+      "final_status": "ok",
+      "final_seconds": 0.002475213333333333,
+      "reference_seconds": 0.0032321466666666667,
+      "detail": ""
+    }
+  ]
+}

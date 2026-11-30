@@ -1,0 +1,4 @@
+{
+  "prompt": "Good job! You generated the correct solution. Now let's optimize its time performance.\nHere is your current solution:\n```python\ndef is_happy(s):\n    if len(s) < 3:\n        return False\n    for i in range(len(s) - 2):\n        if len({s[i], s[i + 1], s[i + 2]}) < 3:\n            return False\n    return True\n```\n\nCould you please refine it so that it consumes less time in execution? Make sure it is functionally equivalent and keeps the same function name and input-output format. Wrap it with ```python```.\n",
+  "code": "def is_happy(s):\n    if len(s) < 3:\n        return False\n\n    it = iter(s)\n    prev2 = next(it)\n    prev1 = next(it)\n\n    if prev2 == prev1:\n        return False\n\n    for ch in it:\n        if ch == prev1 or ch == prev2:\n            return False\n        prev2, prev1 = prev1, ch\n\n    return True"
+}

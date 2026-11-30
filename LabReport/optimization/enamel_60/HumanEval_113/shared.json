@@ -1,0 +1,52 @@
+{
+  "task_id": "HumanEval/113",
+  "rd1_start": "rd0",
+  "codes": {
+    "rd0": "def odd_count(lst):\n    template = \"the number of odd elements {0}n the str{0}ng {0} of the {0}nput.\".format\n    result = []\n    append = result.append\n\n    for s in lst:\n        count_digit = s.count\n        count = (\n            count_digit('1') +\n            count_digit('3') +\n            count_digit('5') +\n            count_digit('7') +\n            count_digit('9')\n        )\n        append(template(count))\n\n    return result",
+    "baseline": "def odd_count(lst):\n    result = []\n    for s in lst:\n        count = sum(int(ch) % 2 for ch in s)\n        result.append(f\"the number of odd elements {count}n the str{count}ng {count} of the {count}nput.\")\n    return result",
+    "rd1_large": "_DELETE_NON_ODD = bytes(i for i in range(256) if i not in (49, 51, 53, 55, 57))\n_THRESHOLD = 128\n\ndef odd_count(lst):\n    result = []\n    append = result.append\n    delete = _DELETE_NON_ODD\n    threshold = _THRESHOLD\n\n    for s in lst:\n        if len(s) >= threshold:\n            try:\n                count = len(s.encode().translate(None, delete))\n            except UnicodeEncodeError:\n                cd = s.count\n                count = cd('1') + cd('3') + cd('5') + cd('7') + cd('9')\n        else:\n            cd = s.count\n            count = cd('1') + cd('3') + cd('5') + cd('7') + cd('9')\n\n        c = str(count)\n        append(f\"the number of odd elements {c}n the str{c}ng {c} of the {c}nput.\")\n\n    return result"
+  },
+  "feedback": {
+    "large": {
+      "case": "L2/C3",
+      "seconds": 0.00024623
+    }
+  },
+  "cases": {
+    "correctness": [
+      "L0/C0",
+      "L0/C1",
+      "L0/C2"
+    ],
+    "feedback_small": [
+      "L0/C3",
+      "L0/C6",
+      "L0/C9"
+    ],
+    "feedback_large": [
+      "L2/C0",
+      "L2/C3",
+      "L2/C6"
+    ],
+    "selection_small": [
+      "L0/C4",
+      "L0/C7",
+      "L0/C10"
+    ],
+    "selection_large": [
+      "L2/C1",
+      "L2/C4",
+      "L2/C7"
+    ],
+    "evaluation_small": [
+      "L0/C5",
+      "L0/C8",
+      "L0/C11"
+    ],
+    "evaluation_large": [
+      "L2/C2",
+      "L2/C5",
+      "L2/C8"
+    ]
+  }
+}

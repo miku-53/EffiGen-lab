@@ -1,0 +1,4 @@
+{
+  "prompt": "Good job! You generated the correct solution. Now let's optimize its time performance.\nHere is your current solution:\n```python\nfrom typing import List\n\n_VALUES = {'o': 4, 'o|': 2, '.|': 1}\n_GET_VALUE = _VALUES.__getitem__\n\n\ndef parse_music(music_string: str) -> List[int]:\n    return list(map(_GET_VALUE, music_string.split()))\n```\n\nOptimize its time performance while preserving correctness, the function name and its API. Return a complete implementation inside a Python code block.",
+  "code": "from typing import List\n\n_TRANS = bytes.maketrans(b'o.', b'\\x04\\x01')\n_DELETE = b'| \\t\\n\\r\\x0b\\x0c'\n\n\ndef parse_music(music_string: str) -> List[int]:\n    return list(\n        music_string.replace('o|', '\\x02')\n        .encode()\n        .translate(_TRANS, _DELETE)\n    )"
+}

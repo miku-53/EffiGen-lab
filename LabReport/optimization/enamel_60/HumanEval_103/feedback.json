@@ -1,0 +1,4 @@
+{
+  "prompt": "Good job! You generated the correct solution. Now let's optimize its time performance.\nHere is your current solution:\n```python\ndef rounded_avg(n, m):\n    if n <= m:\n        return bin((n + m) >> 1)\n    return -1\n```\n\nThe following input took the most time among the cases we tested. An ellipsis marks an abbreviated preview, not an input literal.\nSize parameter: 1000000; argument shapes: int, int\nPreview: (859947, 1751858)\n\nOptimize for inputs like this while preserving correctness, the function name and its API. Return a complete implementation inside a Python code block.",
+  "code": "def rounded_avg(n, m, _bin=bin):\n    if n <= m:\n        return _bin((n + m) >> 1)\n    return -1"
+}

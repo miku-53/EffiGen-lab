@@ -1,0 +1,4 @@
+{
+  "prompt": "Good job! You generated the correct solution. Now let's optimize its time performance.\nHere is your current solution:\n```python\nfrom itertools import accumulate, repeat\nfrom operator import lt\nfrom typing import List\n\n\ndef below_zero(operations: List[int]) -> bool:\n    return any(map(lt, accumulate(operations), repeat(0)))\n```\n\nOptimize its time performance while preserving correctness, the function name and its API. Return a complete implementation inside a Python code block.",
+  "code": "from typing import List\n\n\ndef below_zero(operations: List[int]) -> bool:\n    balance = 0\n    for operation in operations:\n        balance += operation\n        if balance < 0:\n            return True\n    return False"
+}

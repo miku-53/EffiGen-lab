@@ -1,0 +1,163 @@
+{
+  "task_id": "HumanEval/13",
+  "codes": {
+    "baseline": "def greatest_common_divisor(a: int, b: int) -> int:\n    a, b = abs(a), abs(b)\n    while b:\n        a, b = b, a % b\n    return a",
+    "rd0": "from math import gcd\n\ndef greatest_common_divisor(a: int, b: int) -> int:\n    return gcd(a, b)",
+    "rd1_small": "def greatest_common_divisor(a: int, b: int) -> int:\n    \"\"\" Return a greatest common divisor of two integers a and b\n    >>> greatest_common_divisor(3, 5)\n    1\n    >>> greatest_common_divisor(25, 15)\n    5\n    \"\"\"\nfrom math import gcd as greatest_common_divisor",
+    "rd1_large": "def greatest_common_divisor(a: int, b: int) -> int:\n    \"\"\" Return a greatest common divisor of two integers a and b\n    >>> greatest_common_divisor(3, 5)\n    1\n    >>> greatest_common_divisor(25, 15)\n    5\n    \"\"\"\nfrom math import gcd\n\ngreatest_common_divisor = gcd"
+  },
+  "validation": {
+    "baseline": {
+      "status": "ok",
+      "seconds": 1.489918807071207e-06,
+      "detail": ""
+    },
+    "rd0": {
+      "status": "ok",
+      "seconds": 2.3196213362068965e-07,
+      "detail": ""
+    },
+    "rd1_small": {
+      "status": "ok",
+      "seconds": 2.037064393939394e-07,
+      "detail": ""
+    },
+    "rd1_large": {
+      "status": "ok",
+      "seconds": 1.990402233935743e-07,
+      "detail": ""
+    }
+  },
+  "feedback": {
+    "small": {
+      "status": "ok",
+      "detail": "",
+      "case": "L0/C3",
+      "seconds": 9.730769230769231e-08,
+      "preview": "Size parameter: 20; argument shapes: int, int\nPreview: (35, 21)"
+    },
+    "large": {
+      "status": "ok",
+      "detail": "",
+      "case": "L2/C6",
+      "seconds": 2.47890625e-07,
+      "preview": "Size parameter: 1000000; argument shapes: int, int\nPreview: (33385282, 20633239)"
+    }
+  },
+  "cases": {
+    "correctness": [
+      "L0/C0",
+      "L0/C1",
+      "L0/C2"
+    ],
+    "feedback_small": [
+      "L0/C3",
+      "L0/C6",
+      "L0/C9"
+    ],
+    "feedback_large": [
+      "L2/C0",
+      "L2/C3",
+      "L2/C6"
+    ],
+    "selection_small": [
+      "L0/C4",
+      "L0/C7",
+      "L0/C10"
+    ],
+    "selection_large": [
+      "L2/C1",
+      "L2/C4",
+      "L2/C7"
+    ],
+    "evaluation_small": [
+      "L0/C5",
+      "L0/C8",
+      "L0/C11"
+    ],
+    "evaluation_large": [
+      "L2/C2",
+      "L2/C5",
+      "L2/C8"
+    ]
+  },
+  "rd1_start": "rd0",
+  "rows": [
+    {
+      "task_id": "HumanEval/13",
+      "feedback_scale": "small",
+      "evaluation_scale": "small",
+      "feedback_size": 20,
+      "evaluation_size": 20,
+      "feedback_case": "L0/C3",
+      "feedback_seconds": 9.730769230769231e-08,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 2.8084440476190477e-07,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 2.037064393939394e-07,
+      "final_source": "rd1",
+      "final_status": "ok",
+      "final_seconds": 5.013524865591398e-08,
+      "reference_seconds": 2.310497485632184e-07,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/13",
+      "feedback_scale": "small",
+      "evaluation_scale": "large",
+      "feedback_size": 20,
+      "evaluation_size": 1000000,
+      "feedback_case": "L0/C3",
+      "feedback_seconds": 9.730769230769231e-08,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 1.5638142189932538e-06,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 2.037064393939394e-07,
+      "final_source": "rd1",
+      "final_status": "ok",
+      "final_seconds": 2.089020497311828e-07,
+      "reference_seconds": 1.4748762754518418e-06,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/13",
+      "feedback_scale": "large",
+      "evaluation_scale": "small",
+      "feedback_size": 1000000,
+      "evaluation_size": 20,
+      "feedback_case": "L2/C6",
+      "feedback_seconds": 2.47890625e-07,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 2.8084440476190477e-07,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 1.990402233935743e-07,
+      "final_source": "rd1",
+      "final_status": "ok",
+      "final_seconds": 5.0703125e-08,
+      "reference_seconds": 2.310497485632184e-07,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/13",
+      "feedback_scale": "large",
+      "evaluation_scale": "large",
+      "feedback_size": 1000000,
+      "evaluation_size": 1000000,
+      "feedback_case": "L2/C6",
+      "feedback_seconds": 2.47890625e-07,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 1.5638142189932538e-06,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 1.990402233935743e-07,
+      "final_source": "rd1",
+      "final_status": "ok",
+      "final_seconds": 2.0929777298850576e-07,
+      "reference_seconds": 1.4748762754518418e-06,
+      "detail": ""
+    }
+  ]
+}

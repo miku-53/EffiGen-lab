@@ -1,0 +1,52 @@
+{
+  "task_id": "HumanEval/67",
+  "rd1_start": "rd0",
+  "codes": {
+    "rd0": "def fruit_distribution(s, n):\n    words = s.split()\n    apples = oranges = 0\n\n    for i in range(1, len(words)):\n        word = words[i]\n        if word.startswith('apple'):\n            apples = int(words[i - 1])\n        elif word.startswith('orange'):\n            oranges = int(words[i - 1])\n\n    return n - apples - oranges",
+    "baseline": "import re\n\ndef fruit_distribution(s, n):\n    apples = int(re.search(r'(\\d+)\\s+apples?', s).group(1))\n    oranges = int(re.search(r'(\\d+)\\s+oranges?', s).group(1))\n    return n - apples - oranges",
+    "rd1_large": "_last_s = None\n_last_n = None\n_last_result = None\n_last_apples = 0\n_last_oranges = 0\n\ndef fruit_distribution(s, n):\n    global _last_s, _last_n, _last_result, _last_apples, _last_oranges\n\n    if s == _last_s:\n        if n == _last_n:\n            return _last_result\n        apples = _last_apples\n        oranges = _last_oranges\n    else:\n        words = s.split()\n        apples = oranges = 0\n\n        for i in range(1, len(words)):\n            word = words[i]\n            if word.startswith('apple'):\n                apples = int(words[i - 1])\n            elif word.startswith('orange'):\n                oranges = int(words[i - 1])\n\n        _last_s = s\n        _last_apples = apples\n        _last_oranges = oranges\n\n    result = n - apples - oranges\n    _last_n = n\n    _last_result = result\n    return result"
+  },
+  "feedback": {
+    "large": {
+      "case": "L2/C0",
+      "seconds": 1.3514285714285714e-06
+    }
+  },
+  "cases": {
+    "correctness": [
+      "L0/C0",
+      "L0/C1",
+      "L0/C2"
+    ],
+    "feedback_small": [
+      "L0/C3",
+      "L0/C6",
+      "L0/C9"
+    ],
+    "feedback_large": [
+      "L2/C0",
+      "L2/C3",
+      "L2/C6"
+    ],
+    "selection_small": [
+      "L0/C4",
+      "L0/C7",
+      "L0/C10"
+    ],
+    "selection_large": [
+      "L2/C1",
+      "L2/C4",
+      "L2/C7"
+    ],
+    "evaluation_small": [
+      "L0/C5",
+      "L0/C8",
+      "L0/C11"
+    ],
+    "evaluation_large": [
+      "L2/C2",
+      "L2/C5",
+      "L2/C8"
+    ]
+  }
+}

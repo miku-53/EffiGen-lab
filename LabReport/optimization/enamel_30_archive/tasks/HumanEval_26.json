@@ -1,0 +1,163 @@
+{
+  "task_id": "HumanEval/26",
+  "codes": {
+    "baseline": "from typing import List\n\ndef remove_duplicates(numbers: List[int]) -> List[int]:\n    counts = {}\n    for number in numbers:\n        counts[number] = counts.get(number, 0) + 1\n    return [number for number in numbers if counts[number] == 1]",
+    "rd0": "from typing import List\nfrom collections import Counter\n\ndef remove_duplicates(numbers: List[int]) -> List[int]:\n    counts = Counter(numbers)\n    return [number for number, count in counts.items() if count == 1]",
+    "rd1_small": "from typing import List\nfrom collections import Counter\n\ndef remove_duplicates(numbers: List[int]) -> List[int]:\n    return [number for number, count in Counter(numbers).items() if count == 1]",
+    "rd1_large": "from typing import List\nfrom collections import Counter\n\ndef remove_duplicates(numbers: List[int]) -> List[int]:\n    # Fast path: in the common case where all numbers are already unique,\n    # avoid building counts and the filtering comprehension.\n    if len(set(numbers)) == len(numbers):\n        return numbers[:]\n\n    counts = Counter(numbers)\n    return [number for number, count in counts.items() if count == 1]"
+  },
+  "validation": {
+    "baseline": {
+      "status": "ok",
+      "seconds": 0.0008561199999999999,
+      "detail": ""
+    },
+    "rd0": {
+      "status": "ok",
+      "seconds": 0.00046004,
+      "detail": ""
+    },
+    "rd1_small": {
+      "status": "ok",
+      "seconds": 0.00046484,
+      "detail": ""
+    },
+    "rd1_large": {
+      "status": "ok",
+      "seconds": 0.0006711033333333333,
+      "detail": ""
+    }
+  },
+  "feedback": {
+    "small": {
+      "status": "ok",
+      "detail": "",
+      "case": "L0/C3",
+      "seconds": 1.091e-05,
+      "preview": "Size parameter: 100; argument shapes: list(len=100)\nPreview: ([-548870592, -820052827, 897963885, -820052827, -820052827, -823780205, 244605427, 585599412, ...],)"
+    },
+    "large": {
+      "status": "ok",
+      "detail": "",
+      "case": "L2/C6",
+      "seconds": 0.00046259000000000003,
+      "preview": "Size parameter: 5000; argument shapes: list(len=5000)\nPreview: ([850508156, 137320131, 394744278, 479367100, 816340813, 281011384, 872153254, -831790637, ...],)"
+    }
+  },
+  "cases": {
+    "correctness": [
+      "L0/C0",
+      "L0/C1",
+      "L0/C2"
+    ],
+    "feedback_small": [
+      "L0/C3",
+      "L0/C6",
+      "L0/C9"
+    ],
+    "feedback_large": [
+      "L2/C0",
+      "L2/C3",
+      "L2/C6"
+    ],
+    "selection_small": [
+      "L0/C4",
+      "L0/C7",
+      "L0/C10"
+    ],
+    "selection_large": [
+      "L2/C1",
+      "L2/C4",
+      "L2/C7"
+    ],
+    "evaluation_small": [
+      "L0/C5",
+      "L0/C8",
+      "L0/C11"
+    ],
+    "evaluation_large": [
+      "L2/C2",
+      "L2/C5",
+      "L2/C8"
+    ]
+  },
+  "rd1_start": "rd0",
+  "rows": [
+    {
+      "task_id": "HumanEval/26",
+      "feedback_scale": "small",
+      "evaluation_scale": "small",
+      "feedback_size": 100,
+      "evaluation_size": 100,
+      "feedback_case": "L0/C3",
+      "feedback_seconds": 1.091e-05,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 1.736233333333333e-05,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.00046484,
+      "final_source": "rd0",
+      "final_status": "ok",
+      "final_seconds": 1.0113095238095238e-05,
+      "reference_seconds": 1.054984126984127e-05,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/26",
+      "feedback_scale": "small",
+      "evaluation_scale": "large",
+      "feedback_size": 100,
+      "evaluation_size": 5000,
+      "feedback_case": "L0/C3",
+      "feedback_seconds": 1.091e-05,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 0.00085543,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.00046484,
+      "final_source": "rd0",
+      "final_status": "ok",
+      "final_seconds": 0.00045975666666666666,
+      "reference_seconds": 0.0004594133333333333,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/26",
+      "feedback_scale": "large",
+      "evaluation_scale": "small",
+      "feedback_size": 5000,
+      "evaluation_size": 100,
+      "feedback_case": "L2/C6",
+      "feedback_seconds": 0.00046259000000000003,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 1.736233333333333e-05,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.0006711033333333333,
+      "final_source": "rd0",
+      "final_status": "ok",
+      "final_seconds": 1.0113095238095238e-05,
+      "reference_seconds": 1.054984126984127e-05,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/26",
+      "feedback_scale": "large",
+      "evaluation_scale": "large",
+      "feedback_size": 5000,
+      "evaluation_size": 5000,
+      "feedback_case": "L2/C6",
+      "feedback_seconds": 0.00046259000000000003,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 0.00085543,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.0006711033333333333,
+      "final_source": "rd0",
+      "final_status": "ok",
+      "final_seconds": 0.00045975666666666666,
+      "reference_seconds": 0.0004594133333333333,
+      "detail": ""
+    }
+  ]
+}

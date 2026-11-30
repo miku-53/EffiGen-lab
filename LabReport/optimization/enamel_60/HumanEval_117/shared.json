@@ -1,0 +1,52 @@
+{
+  "task_id": "HumanEval/117",
+  "rd1_start": "rd0",
+  "codes": {
+    "rd0": "_VOWEL_TRANSLATION = str.maketrans(\"\", \"\", \"aeiouAEIOU\")\n\ndef select_words(s, n):\n    return [word for word in s.split() if len(word.translate(_VOWEL_TRANSLATION)) == n]",
+    "baseline": "def select_words(s, n):\n    vowels = set(\"aeiouAEIOU\")\n    result = []\n    for word in s.split():\n        count = sum(1 for ch in word if ch not in vowels)\n        if count == n:\n            result.append(word)\n    return result",
+    "rd1_large": "import re\n\n_PATTERN_CACHE = {}\n\ndef _get_pattern(n):\n    try:\n        return _PATTERN_CACHE[n]\n    except KeyError:\n        if n == 0:\n            pattern = re.compile(r'(?<!\\S)[aeiouAEIOU]+(?!\\S)')\n        else:\n            pattern = re.compile(\n                r'(?<!\\S)[aeiouAEIOU]*(?:[^aeiouAEIOU\\s][aeiouAEIOU]*){%d}(?!\\S)' % n\n            )\n        _PATTERN_CACHE[n] = pattern\n        return pattern\n\ndef select_words(s, n):\n    if n < 0 or n > len(s):\n        return []\n    return _get_pattern(n).findall(s)"
+  },
+  "feedback": {
+    "large": {
+      "case": "L2/C6",
+      "seconds": 0.02094966
+    }
+  },
+  "cases": {
+    "correctness": [
+      "L0/C0",
+      "L0/C1",
+      "L0/C2"
+    ],
+    "feedback_small": [
+      "L0/C3",
+      "L0/C6",
+      "L0/C9"
+    ],
+    "feedback_large": [
+      "L2/C0",
+      "L2/C3",
+      "L2/C6"
+    ],
+    "selection_small": [
+      "L0/C4",
+      "L0/C7",
+      "L0/C10"
+    ],
+    "selection_large": [
+      "L2/C1",
+      "L2/C4",
+      "L2/C7"
+    ],
+    "evaluation_small": [
+      "L0/C5",
+      "L0/C8",
+      "L0/C11"
+    ],
+    "evaluation_large": [
+      "L2/C2",
+      "L2/C5",
+      "L2/C8"
+    ]
+  }
+}

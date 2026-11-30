@@ -1,0 +1,163 @@
+{
+  "task_id": "HumanEval/19",
+  "codes": {
+    "baseline": "from typing import List\n\n\ndef sort_numbers(numbers: str) -> str:\n    \"\"\" Input is a space-delimited string of numberals from 'zero' to 'nine'.\n    Valid choices are 'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight' and 'nine'.\n    Return the string with numbers sorted from smallest to largest\n    >>> sort_numbers('three one five')\n    'one three five'\n    \"\"\"\n    order = {\n        'zero': 0,\n        'one': 1,\n        'two': 2,\n        'three': 3,\n        'four': 4,\n        'five': 5,\n        'six': 6,\n        'seven': 7,\n        'eight': 8,\n        'nine': 9,\n    }\n    return ' '.join(sorted(numbers.split(), key=lambda word: order[word]))",
+    "rd0": "from typing import List\n\n_NUMBER_WORDS = (\n    'zero', 'one', 'two', 'three', 'four',\n    'five', 'six', 'seven', 'eight', 'nine'\n)\n\n\ndef sort_numbers(numbers: str) -> str:\n    \"\"\" Input is a space-delimited string of numberals from 'zero' to 'nine'.\n    Valid choices are 'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight' and 'nine'.\n    Return the string with numbers sorted from smallest to largest\n    >>> sort_numbers('three one five')\n    'one three five'\n    \"\"\"\n    parts = []\n    for word in _NUMBER_WORDS:\n        count = numbers.count(word)\n        if count:\n            parts.append((word + ' ') * count)\n    return ''.join(parts)[:-1]",
+    "rd1_small": "from typing import List\n\n_NUMBER_WORDS = (\n    'zero', 'one', 'two', 'three', 'four',\n    'five', 'six', 'seven', 'eight', 'nine'\n)\n\n_NUMBER_WORDS_LEADING = tuple((word, ' ' + word) for word in _NUMBER_WORDS)\n\n\ndef sort_numbers(numbers: str) -> str:\n    \"\"\"Input is a space-delimited string of numerals from 'zero' to 'nine'.\n    Return the string with numbers sorted from smallest to largest.\n\n    >>> sort_numbers('three one five')\n    'one three five'\n    \"\"\"\n    count = numbers.count\n    parts = []\n    append = parts.append\n    first = True\n\n    for word, leading in _NUMBER_WORDS_LEADING:\n        c = count(word)\n        if c:\n            if first:\n                append(word)\n                first = False\n                c -= 1\n            if c:\n                append(leading * c)\n\n    return ''.join(parts)",
+    "rd1_large": "from typing import List\n\n_NUMBER_WORDS = (\n    'zero', 'one', 'two', 'three', 'four',\n    'five', 'six', 'seven', 'eight', 'nine'\n)\n\n_NUMBER_WORD_PARTS = tuple((word, word + ' ') for word in _NUMBER_WORDS)\n\n\ndef sort_numbers(numbers: str) -> str:\n    \"\"\" Input is a space-delimited string of numerals from 'zero' to 'nine'.\n    Return the string with numbers sorted from smallest to largest.\n\n    >>> sort_numbers('three one five')\n    'one three five'\n    \"\"\"\n    parts = []\n    append = parts.append\n    count = numbers.count\n\n    for word, spaced_word in _NUMBER_WORD_PARTS:\n        n = count(word)\n        if n:\n            append(spaced_word * (n - 1) + word)\n\n    return ' '.join(parts)"
+  },
+  "validation": {
+    "baseline": {
+      "status": "ok",
+      "seconds": 0.0033355900000000003,
+      "detail": ""
+    },
+    "rd0": {
+      "status": "ok",
+      "seconds": 0.0011208933333333334,
+      "detail": ""
+    },
+    "rd1_small": {
+      "status": "ok",
+      "seconds": 0.001131,
+      "detail": ""
+    },
+    "rd1_large": {
+      "status": "ok",
+      "seconds": 0.0011545133333333334,
+      "detail": ""
+    }
+  },
+  "feedback": {
+    "small": {
+      "status": "ok",
+      "detail": "",
+      "case": "L0/C3",
+      "seconds": 5.412e-06,
+      "preview": "Size parameter: 100; argument shapes: str(len=495)\nPreview: ('one four three nine nine two eight eight five one five eight seven seven seve... four four three nine five five nine one seven one seven two zero six zero two',)"
+    },
+    "large": {
+      "status": "ok",
+      "detail": "",
+      "case": "L2/C0",
+      "seconds": 0.00120375,
+      "preview": "Size parameter: 15000; argument shapes: str(len=74850)\nPreview: ('eight three two six one one five five zero eight seven zero nine eight zero e...x eight three nine one six eight seven four seven one nine nine eight four two',)"
+    }
+  },
+  "cases": {
+    "correctness": [
+      "L0/C0",
+      "L0/C1",
+      "L0/C2"
+    ],
+    "feedback_small": [
+      "L0/C3",
+      "L0/C6",
+      "L0/C9"
+    ],
+    "feedback_large": [
+      "L2/C0",
+      "L2/C3",
+      "L2/C6"
+    ],
+    "selection_small": [
+      "L0/C4",
+      "L0/C7",
+      "L0/C10"
+    ],
+    "selection_large": [
+      "L2/C1",
+      "L2/C4",
+      "L2/C7"
+    ],
+    "evaluation_small": [
+      "L0/C5",
+      "L0/C8",
+      "L0/C11"
+    ],
+    "evaluation_large": [
+      "L2/C2",
+      "L2/C5",
+      "L2/C8"
+    ]
+  },
+  "rd1_start": "rd0",
+  "rows": [
+    {
+      "task_id": "HumanEval/19",
+      "feedback_scale": "small",
+      "evaluation_scale": "small",
+      "feedback_size": 100,
+      "evaluation_size": 100,
+      "feedback_case": "L0/C3",
+      "feedback_seconds": 5.412e-06,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 2.0916666666666666e-05,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.001131,
+      "final_source": "rd0",
+      "final_status": "ok",
+      "final_seconds": 4.781238095238095e-06,
+      "reference_seconds": 1.4612166666666665e-05,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/19",
+      "feedback_scale": "small",
+      "evaluation_scale": "large",
+      "feedback_size": 100,
+      "evaluation_size": 15000,
+      "feedback_case": "L0/C3",
+      "feedback_seconds": 5.412e-06,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 0.003293983333333333,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.001131,
+      "final_source": "rd0",
+      "final_status": "ok",
+      "final_seconds": 0.00116208,
+      "reference_seconds": 0.0017335,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/19",
+      "feedback_scale": "large",
+      "evaluation_scale": "small",
+      "feedback_size": 15000,
+      "evaluation_size": 100,
+      "feedback_case": "L2/C0",
+      "feedback_seconds": 0.00120375,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 2.0916666666666666e-05,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.0011545133333333334,
+      "final_source": "rd0",
+      "final_status": "ok",
+      "final_seconds": 4.781238095238095e-06,
+      "reference_seconds": 1.4612166666666665e-05,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/19",
+      "feedback_scale": "large",
+      "evaluation_scale": "large",
+      "feedback_size": 15000,
+      "evaluation_size": 15000,
+      "feedback_case": "L2/C0",
+      "feedback_seconds": 0.00120375,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 0.003293983333333333,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.0011545133333333334,
+      "final_source": "rd0",
+      "final_status": "ok",
+      "final_seconds": 0.00116208,
+      "reference_seconds": 0.0017335,
+      "detail": ""
+    }
+  ]
+}

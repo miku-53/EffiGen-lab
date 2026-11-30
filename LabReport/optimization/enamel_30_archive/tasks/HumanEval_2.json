@@ -1,0 +1,163 @@
+{
+  "task_id": "HumanEval/2",
+  "codes": {
+    "baseline": "def truncate_number(number: float) -> float:\n    return number - int(number)",
+    "rd0": "def truncate_number(number: float) -> float:\n    return number % 1",
+    "rd1_small": "def truncate_number(number: float) -> float:\n    return number % 1.0",
+    "rd1_large": "def truncate_number(number: float) -> float:\n    return number % 1.0"
+  },
+  "validation": {
+    "baseline": {
+      "status": "ok",
+      "seconds": 1.3323703972868217e-07,
+      "detail": ""
+    },
+    "rd0": {
+      "status": "ok",
+      "seconds": 1.0472355769230769e-07,
+      "detail": ""
+    },
+    "rd1_small": {
+      "status": "ok",
+      "seconds": 9.800426136363637e-08,
+      "detail": ""
+    },
+    "rd1_large": {
+      "status": "ok",
+      "seconds": 9.800426136363637e-08,
+      "detail": ""
+    }
+  },
+  "feedback": {
+    "small": {
+      "status": "ok",
+      "detail": "",
+      "case": "L0/C3",
+      "seconds": 1.1057692307692308e-07,
+      "preview": "Size parameter: 100; argument shapes: float\nPreview: (83.90593711518017,)"
+    },
+    "large": {
+      "status": "ok",
+      "detail": "",
+      "case": "L2/C0",
+      "seconds": 1.042e-07,
+      "preview": "Size parameter: 1000000; argument shapes: float\nPreview: (69540.29902148074,)"
+    }
+  },
+  "cases": {
+    "correctness": [
+      "L0/C0",
+      "L0/C1",
+      "L0/C2"
+    ],
+    "feedback_small": [
+      "L0/C3",
+      "L0/C6",
+      "L0/C9"
+    ],
+    "feedback_large": [
+      "L2/C0",
+      "L2/C3",
+      "L2/C6"
+    ],
+    "selection_small": [
+      "L0/C4",
+      "L0/C7",
+      "L0/C10"
+    ],
+    "selection_large": [
+      "L2/C1",
+      "L2/C4",
+      "L2/C7"
+    ],
+    "evaluation_small": [
+      "L0/C5",
+      "L0/C8",
+      "L0/C11"
+    ],
+    "evaluation_large": [
+      "L2/C2",
+      "L2/C5",
+      "L2/C8"
+    ]
+  },
+  "rd1_start": "rd0",
+  "rows": [
+    {
+      "task_id": "HumanEval/2",
+      "feedback_scale": "small",
+      "evaluation_scale": "small",
+      "feedback_size": 100,
+      "evaluation_size": 100,
+      "feedback_case": "L0/C3",
+      "feedback_seconds": 1.1057692307692308e-07,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 1.2234375e-07,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 9.800426136363637e-08,
+      "final_source": "rd1",
+      "final_status": "ok",
+      "final_seconds": 9.842291666666667e-08,
+      "reference_seconds": 9.796875e-08,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/2",
+      "feedback_scale": "small",
+      "evaluation_scale": "large",
+      "feedback_size": 100,
+      "evaluation_size": 1000000,
+      "feedback_case": "L0/C3",
+      "feedback_seconds": 1.1057692307692308e-07,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 1.3174189814814814e-07,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 9.800426136363637e-08,
+      "final_source": "rd1",
+      "final_status": "ok",
+      "final_seconds": 9.835816375968992e-08,
+      "reference_seconds": 9.740816885964913e-08,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/2",
+      "feedback_scale": "large",
+      "evaluation_scale": "small",
+      "feedback_size": 1000000,
+      "evaluation_size": 100,
+      "feedback_case": "L2/C0",
+      "feedback_seconds": 1.042e-07,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 1.2234375e-07,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 9.800426136363637e-08,
+      "final_source": "rd1",
+      "final_status": "ok",
+      "final_seconds": 9.842291666666667e-08,
+      "reference_seconds": 9.796875e-08,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/2",
+      "feedback_scale": "large",
+      "evaluation_scale": "large",
+      "feedback_size": 1000000,
+      "evaluation_size": 1000000,
+      "feedback_case": "L2/C0",
+      "feedback_seconds": 1.042e-07,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 1.3174189814814814e-07,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 9.800426136363637e-08,
+      "final_source": "rd1",
+      "final_status": "ok",
+      "final_seconds": 9.835816375968992e-08,
+      "reference_seconds": 9.740816885964913e-08,
+      "detail": ""
+    }
+  ]
+}

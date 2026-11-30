@@ -1,0 +1,4 @@
+{
+  "prompt": "Good job! You generated the correct solution. Now let's optimize its time performance.\nHere is your current solution:\n```python\ndef next_smallest(lst):\n    unique = sorted(set(lst))\n    return unique[1] if len(unique) >= 2 else None\n```\n\nCould you please refine it so that it consumes less time in execution? Make sure it is functionally equivalent and keeps the same function name and input-output format. Wrap it with ```python```.\n",
+  "code": "def next_smallest(lst):\n    sentinel = object()\n    smallest = second = sentinel\n\n    for x in lst:\n        if smallest is sentinel or x < smallest:\n            second = smallest\n            smallest = x\n        elif x != smallest and (second is sentinel or x < second):\n            second = x\n\n    return None if second is sentinel else second"
+}

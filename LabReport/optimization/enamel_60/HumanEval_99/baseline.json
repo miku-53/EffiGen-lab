@@ -1,0 +1,4 @@
+{
+  "prompt": "def closest_integer(value):\r\n    '''\r\n    Create a function that takes a value (string) representing a number\r\n    and returns the closest integer to it. If the number is equidistant\r\n    from two integers, round it away from zero.\r\n\r\n    Examples\r\n    >>> closest_integer(\"10\")\r\n    10\r\n    >>> closest_integer(\"15.3\")\r\n    15\r\n\r\n    Note:\r\n    Rounding away from zero means that if the given number is equidistant\r\n    from two integers, the one you should return is the one that is the\r\n    farthest from zero. For example closest_integer(\"14.5\") should\r\n    return 15 and closest_integer(\"-14.5\") should return -15.\r\n    '''\n# 请补全这个函数（保留函数名和签名），只输出代码，用 ```python 代码块包裹，不要解释。\n",
+  "code": "def closest_integer(value):\n    from decimal import Decimal, ROUND_HALF_UP\n    return int(Decimal(value).quantize(Decimal('1'), rounding=ROUND_HALF_UP))"
+}

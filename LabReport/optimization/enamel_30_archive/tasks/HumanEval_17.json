@@ -1,0 +1,163 @@
+{
+  "task_id": "HumanEval/17",
+  "codes": {
+    "baseline": "from typing import List\n\n\ndef parse_music(music_string: str) -> List[int]:\n    values = {\n        'o': 4,\n        'o|': 2,\n        '.|': 1,\n    }\n    return [values[note] for note in music_string.split()]",
+    "rd0": "from typing import List\n\n_VALUES = {'o': 4, 'o|': 2, '.|': 1}\n_GET_VALUE = _VALUES.__getitem__\n\n\ndef parse_music(music_string: str) -> List[int]:\n    return list(map(_GET_VALUE, music_string.split()))",
+    "rd1_small": "from typing import List\n\n_TABLE = bytearray(range(256))\n_TABLE[ord('o')] = 4\n_TABLE[ord('.')] = 1\n_TABLE = bytes(_TABLE)\n_DELETE = b' \\t\\n\\r\\v\\f|'\n\n\ndef parse_music(music_string: str) -> List[int]:\n    return list(\n        music_string.encode()\n        .replace(b'o|', b'\\x02')\n        .translate(_TABLE, _DELETE)\n    )",
+    "rd1_large": "from typing import List\n\n_WHITESPACE = str.maketrans('', '', ' \\t\\n\\r\\v\\f')\n\n\ndef parse_music(music_string: str) -> List[int]:\n    music_string = music_string.translate(_WHITESPACE)\n    music_string = (\n        music_string.replace('o|', '\\x02')\n        .replace('.|', '\\x01')\n        .replace('o', '\\x04')\n    )\n    return list(music_string.encode())"
+  },
+  "validation": {
+    "baseline": {
+      "status": "ok",
+      "seconds": 0.0010651733333333334,
+      "detail": ""
+    },
+    "rd0": {
+      "status": "ok",
+      "seconds": 0.0010153900000000001,
+      "detail": ""
+    },
+    "rd1_small": {
+      "status": "ok",
+      "seconds": 0.00046958000000000004,
+      "detail": ""
+    },
+    "rd1_large": {
+      "status": "ok",
+      "seconds": 0.0006531666666666667,
+      "detail": ""
+    }
+  },
+  "feedback": {
+    "small": {
+      "status": "ok",
+      "detail": "",
+      "case": "L0/C3",
+      "seconds": 7.875e-06,
+      "preview": "Size parameter: 100; argument shapes: str(len=277)\nPreview: ('o .| .| .| o| .| .| .| .| .| o| .| .| o o o| o| o| o| o| .| .| o .| o| o .| o...o| o| o| o| .| .| o| o| o| o o o| o| .| o| o .| o o| o o .| o| .| o o o| .| .|',)"
+    },
+    "large": {
+      "status": "ok",
+      "detail": "",
+      "case": "L2/C3",
+      "seconds": 0.00117266,
+      "preview": "Size parameter: 15000; argument shapes: str(len=40095)\nPreview: ('o .| .| o .| o .| o .| o| o| .| o| .| o| .| .| o| .| .| o o| o .| o o| .| .| ...o o| o| o| o o o| .| o o| o o| o| o| o o| o o .| .| o .| o| o| o .| o o o| o o',)"
+    }
+  },
+  "cases": {
+    "correctness": [
+      "L0/C0",
+      "L0/C1",
+      "L0/C2"
+    ],
+    "feedback_small": [
+      "L0/C3",
+      "L0/C6",
+      "L0/C9"
+    ],
+    "feedback_large": [
+      "L2/C0",
+      "L2/C3",
+      "L2/C6"
+    ],
+    "selection_small": [
+      "L0/C4",
+      "L0/C7",
+      "L0/C10"
+    ],
+    "selection_large": [
+      "L2/C1",
+      "L2/C4",
+      "L2/C7"
+    ],
+    "evaluation_small": [
+      "L0/C5",
+      "L0/C8",
+      "L0/C11"
+    ],
+    "evaluation_large": [
+      "L2/C2",
+      "L2/C5",
+      "L2/C8"
+    ]
+  },
+  "rd1_start": "rd0",
+  "rows": [
+    {
+      "task_id": "HumanEval/17",
+      "feedback_scale": "small",
+      "evaluation_scale": "small",
+      "feedback_size": 100,
+      "evaluation_size": 100,
+      "feedback_case": "L0/C3",
+      "feedback_seconds": 7.875e-06,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 8.442777777777777e-06,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.00046958000000000004,
+      "final_source": "rd1",
+      "final_status": "ok",
+      "final_seconds": 1.9676719576719576e-06,
+      "reference_seconds": 8.196243386243386e-06,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/17",
+      "feedback_scale": "small",
+      "evaluation_scale": "large",
+      "feedback_size": 100,
+      "evaluation_size": 15000,
+      "feedback_case": "L0/C3",
+      "feedback_seconds": 7.875e-06,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 0.00120089,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.00046958000000000004,
+      "final_source": "rd1",
+      "final_status": "ok",
+      "final_seconds": 0.0004491466666666667,
+      "reference_seconds": 0.00105112,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/17",
+      "feedback_scale": "large",
+      "evaluation_scale": "small",
+      "feedback_size": 15000,
+      "evaluation_size": 100,
+      "feedback_case": "L2/C3",
+      "feedback_seconds": 0.00117266,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 8.442777777777777e-06,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.0006531666666666667,
+      "final_source": "rd1",
+      "final_status": "ok",
+      "final_seconds": 3.005003663003663e-06,
+      "reference_seconds": 8.196243386243386e-06,
+      "detail": ""
+    },
+    {
+      "task_id": "HumanEval/17",
+      "feedback_scale": "large",
+      "evaluation_scale": "large",
+      "feedback_size": 15000,
+      "evaluation_size": 15000,
+      "feedback_case": "L2/C3",
+      "feedback_seconds": 0.00117266,
+      "feedback_status": "ok",
+      "baseline_status": "ok",
+      "baseline_seconds": 0.00120089,
+      "rd1_status": "ok",
+      "rd1_validation_seconds": 0.0006531666666666667,
+      "final_source": "rd1",
+      "final_status": "ok",
+      "final_seconds": 0.0006335900000000001,
+      "reference_seconds": 0.00105112,
+      "detail": ""
+    }
+  ]
+}
